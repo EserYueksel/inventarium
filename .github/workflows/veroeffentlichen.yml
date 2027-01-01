@@ -1,0 +1,22 @@
+# Neue Nummer in VERSION hochladen -> Paket wird geprüft, gebaut und als Release veröffentlicht.
+# Danach meldet jede installierte App „Update da!“.
+name: Veröffentlichen
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+permissions:
+  contents: write
+jobs:
+  bauen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -v
+      - run: bash paket/bauen.sh
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(cat VERSION)
+          awk -v v="$V" '$0 ~ "^## " {an = ($2 == v); next} an' NEUES.md > /tmp/notizen.md
+          gh release create "v$V" "dist/inventarium_${V}_all.deb" --title "Inventarium $V" --notes-file /tmp/notizen.md
