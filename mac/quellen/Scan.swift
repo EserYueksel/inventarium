@@ -6,7 +6,8 @@ let quellenTitel = ["Programme-Ordner", "Homebrew", "Steam-Spiele", "Ordner zuor
 func allesScannen(_ melden: (Int, Int?) -> Void) -> Inventar {
     let voll = hatVollzugriff()
     var apps: [Programm] = []
-    for (i, hole) in [{ programmeScannen(voll) }, { homebrewScannen() }, { steamScannen() }].enumerated() {
+    let quellen: [() -> [Programm]] = [{ programmeScannen(voll) }, { homebrewScannen() }, { steamScannen() }]
+    for (i, hole) in quellen.enumerated() {
         melden(i, nil)
         let neu = hole()
         apps += neu
