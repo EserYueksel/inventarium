@@ -40,7 +40,7 @@ body{min-width:900px}
 .gesamt{font-size:34px;line-height:1;color:var(--gold);margin-bottom:6px}.legende{display:flex;justify-content:space-between;margin-top:6px;font-size:18px;color:var(--leise)}.legende span{display:grid;grid-template-columns:auto 1fr;gap:0 6px;align-items:center}.legende i{width:11px;height:11px;border-radius:2px}.legende b{grid-column:2;font-weight:400;color:var(--text);font-size:20px}
 .karte .angaben{font-size:20px}.karte .angaben dt{color:var(--leise)}
 select,textarea{width:100%;font:inherit;color:inherit;background:#05071f;border:2px solid #7c86b8;border-radius:5px;padding:5px 9px;resize:vertical;-webkit-appearance:none;appearance:none}select:focus,textarea:focus{outline:0;border-color:var(--gold)}select{cursor:pointer;background:#05071f linear-gradient(45deg,#0000 50%,#cfd4e8 50%) no-repeat right 20px center/8px 8px}textarea{user-select:text;-webkit-user-select:text;display:block}
-@media(max-width:1180px){html,body{font-size:19px}.regalseite{grid-template-columns:minmax(0,1fr) 250px}.kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}.listenseite{grid-template-columns:170px minmax(0,1fr) 274px}.sp-her{display:none}.sp-nutzung{width:118px}.liste .marke{display:block}}
+@media(max-width:1180px){html,body{font-size:19px}.regalseite{grid-template-columns:minmax(0,1fr) 250px}.kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}.listenseite{grid-template-columns:190px minmax(0,1fr) 284px}.sp-her{display:none}.sp-nutzung{width:118px}.liste .marke{display:block}}
 @media(max-height:690px){#haupt{grid-template-rows:auto minmax(0,1fr) 104px}#werte small{display:none}.kachel{padding:6px 12px;gap:4px}.k-kopf canvas{height:28px!important;width:auto!important}.k-apps{font-size:18px;gap:2px}}
 @media(max-height:730px){.k-apps div:nth-child(3){display:none}}
 @media(max-height:580px){.k-apps{display:none}}
@@ -53,3 +53,5 @@ body.ruhig *{animation:none}
 #titelhinweis{position:absolute;left:0;right:0;bottom:6%;text-align:center;color:var(--gold)}#titelmenue{width:460px}
 #dialog{width:min(640px,100%)}#dialog ol{padding-left:28px;display:grid;gap:5px}
 .liste .zeile>canvas{flex:none}
+.spalten i{display:inline-block;margin-left:7px;border:5px solid #0000;vertical-align:middle}.spalten .ab{border-top:7px solid;border-bottom:0}.spalten .auf{border-bottom:7px solid;border-top:0}
+@media(max-width:1180px) and (max-height:760px){.k-apps{display:none}}

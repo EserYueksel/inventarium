@@ -23,7 +23,7 @@ function gr(b) { const e = ["B", "KB", "MB", "GB", "TB"]; let i = 0; while (b >=
 const mehrzahl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 function vorZeit(t) { return t < 0 ? "unbekannt" : t === 0 ? "heute" : t === 1 ? "gestern" : t < 14 ? `vor ${t} Tagen` : t < 60 ? `vor ${Math.round(t / 7)} Wochen` : t < 365 ? `vor ${Math.round(t / 30)} Monaten` : t < 700 ? "vor über 1 Jahr" : `vor ${Math.floor(t / 365)} Jahren`; }
 const kurz = p => Z.heim && p.startsWith(Z.heim + "/") ? "~" + p.slice(Z.heim.length) : p;
-const datum = s => new Date(s * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+const datum = s => new Date(s * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" });
 const summe = l => l.reduce((s, a) => s + a.summe, 0);
 
 /* ---------- Zustand ---------- */
@@ -61,7 +61,7 @@ function balken(a, breite) {
 function regal() {
   Z.ort = "regal"; Object.assign(Z, { kat: "alle", blick: "", her: "", suche: "" }); kopf();
   const lange = BLICKE.lange[2]();
-  hilfe(lange.length ? `Kurbel meldet: ${mehrzahl(lange.length, "Programm hast", "Programme hast")} du über ein Jahr nicht geöffnet. Zusammen ${gr(summe(lange))}.` : "Kurbel meldet: Alles hier wurde im letzten Jahr benutzt.");
+  hilfe(lange.length ? `Kurbel meldet: ${mehrzahl(lange.length, "Programm hast", "Programme hast")} du über ein Jahr nicht geöffnet. Zusammen ${gr(summe(lange))}.` : "Kurbel meldet: Nichts liegt nachweislich länger als ein Jahr herum.");
   const je = Object.keys(KAT).slice(1).map(k => [k, APPS.filter(a => a.kat === k)]), max = Math.max(1, ...je.map(([, l]) => summe(l)));
   const kachel = (k, l, tun) => el("button", { klasse: "fenster kachel", stil: `--f:${KAT[k][1]}`, onclick: tun, onmouseenter: () => { werkstatt.wahl = k; }, onmouseleave: () => { werkstatt.wahl = ""; }, onfocus: () => { werkstatt.wahl = k; } },
     el("div", { klasse: "k-kopf" }, k === "alle" ? zeichenGross("alle") : stein(KAT[k][1], 2.4, l.length ? 1 : .2), el("div", {}, el("h3", {}, k === "alle" ? "Alles zeigen" : KAT[k][0]), el("small", {}, mehrzahl(l.length, "Programm", "Programme")))),
@@ -76,7 +76,7 @@ function regal() {
 function zeichenGross(k) { const c = zeichen(k, KAT[k][1]); c.style.cssText = "width:30px;height:30px"; return c; }
 
 /* ---------- Ebene 2: Liste ---------- */
-const SPALTEN = { name: "Name", her: "Herkunft", nutzung: "Zuletzt benutzt", summe: "Größe" };
+const SPALTEN = { name: "Name", her: "Herkunft", nutzung: "Zuletzt", summe: "Größe" };
 const grundmenge = () => Z.her === "macos" ? MACOS : Z.blick ? BLICKE[Z.blick][2]() : APPS;
 function treffer() {
   const s = Z.suche.toLowerCase(), l = grundmenge().filter(a => (Z.kat === "alle" || a.kat === Z.kat) && (!Z.her || a.her === Z.her)
@@ -96,7 +96,7 @@ function liste(neu) {
     filter.replaceChildren(...[["", ["Alle", "#f3f4ff"]], ...Object.entries(HERKUNFT).filter(([k]) => ALLE.some(a => a.her === k))].map(([k, [t, f]]) => el("button", { klasse: "chip" + (Z.her === k ? " aktiv" : ""), stil: `--q:${f}`, "aria-pressed": String(Z.her === k), onclick: () => { Ton.spiel("zeiger"); Z.her = k; if (k === "macos") { Z.blick = ""; Z.kat = "alle"; } zeichne(); } }, t)),
       el("button", { klasse: "chip dichte", title: "Wechselt zwischen wenig und viel je Zeile", onclick: () => { Ton.spiel("zeiger"); eigenes.voll = !eigenes.voll; merken(); zeichne(); } }, eigenes.voll ? "Ausführlich" : "Kompakt"));
     if (Z.blick && Z.her !== "macos") filter.prepend(el("button", { klasse: "chip blickchip", title: "Diesen Blick aufheben", onclick: () => { Ton.spiel("zurueck"); Z.blick = ""; zeichne(); kopf(); } }, BLICKE[Z.blick][0] + "  ×"));
-    spalten.replaceChildren(...Object.entries(SPALTEN).map(([k, t]) => el("button", { klasse: "sp-" + k + (Z.sort === k ? " gold" : ""), onclick: () => { Ton.spiel("zeiger"); if (Z.sort === k) Z.ab = !Z.ab; else { Z.sort = k; Z.ab = k === "summe" || k === "nutzung"; } zeichne(); } }, t + (Z.sort === k ? (Z.ab ? " ▼" : " ▲") : ""))));
+    spalten.replaceChildren(...Object.entries(SPALTEN).map(([k, t]) => el("button", { klasse: "sp-" + k + (Z.sort === k ? " gold" : ""), onclick: () => { Ton.spiel("zeiger"); if (Z.sort === k) Z.ab = !Z.ab; else { Z.sort = k; Z.ab = k === "summe" || k === "nutzung"; } zeichne(); } }, t, Z.sort === k && el("i", { klasse: Z.ab ? "ab" : "auf" }))));
     const l = treffer(), max = Math.max(1, ...l.map(a => a.summe)); if (!l.some(a => a.id === Z.wahl)) Z.wahl = l.length ? l[0].id : null;
     rolle.classList.toggle("voll", eigenes.voll);
     rolle.replaceChildren(...l.map(a => el("button", { klasse: "zeile" + (a.id === Z.wahl ? " an" : ""), "data-id": a.id, tabindex: "-1", onclick: () => waehl(a.id) },
@@ -110,7 +110,7 @@ function liste(neu) {
 
   /* ---------- Ebene 3: Karte ---------- */
   function zeigKarte() {
-    const a = APPS.find(x => x.id === Z.wahl); if (!a) { karte.replaceChildren(el("div", { klasse: "leer" }, "Kein Programm ausgewählt.")); return; }
+    const a = ALLE.find(x => x.id === Z.wahl); if (!a) { karte.replaceChildren(el("div", { klasse: "leer" }, "Kein Programm ausgewählt.")); return; }
     hilfe(a.text || [a.name, a.firma && "von " + a.firma].filter(Boolean).join(" ")); karte.scrollTop = 0;
     const notiz = el("textarea", { rows: 2, placeholder: "Zum Beispiel: brauche ich für die Arbeit", "aria-label": "Notiz", oninput: ev => { const t = ev.target.value.trim(); if (t) eigenes.notizen[a.id] = t; else delete eigenes.notizen[a.id]; merken(); }, onchange: zeichne }); notiz.value = eigenes.notizen[a.id] || "";
     const wahl = el("select", { "aria-label": "Kategorie ändern", onchange: ev => { a.kat = eigenes.kategorien[a.id] = ev.target.value; merken(); if (Z.kat !== "alle") Z.kat = a.kat; Ton.spiel("gut"); werte(); zeichne(); } }, Object.entries(KAT).slice(1).map(([k, [t]]) => el("option", { value: k, selected: k === a.kat }, t)));
@@ -118,7 +118,7 @@ function liste(neu) {
     karte.replaceChildren(
       el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, symbol(a, 64)), el("div", {}, el("h2", { klasse: a.name.split(" ").some(w => w.length > 11) ? "lang" : "" }, a.name), el("small", {}, a.firma || HERKUNFT[a.her][0]))),
       abschnitt("Speicher", el("div", { klasse: "gesamt" }, gr(a.summe)), balken(a), el("div", { klasse: "legende" }, [["p", "Programm"], ["d", "Daten"], ["c", "Cache"]].map(([k, t]) => el("span", {}, el("i", { klasse: "s-" + k }), t, el("b", {}, gr(a[k])))))),
-      abschnitt("Angaben", paar([["Herkunft", HERKUNFT[a.her][0]], ["Version", a.version || "–"], ["Installiert", a.seit ? datum(a.seit) : "unbekannt"], ["Zuletzt benutzt", vorZeit(a.nutzung)], ["Gebaut für", SCHNELL[a.chip]], ["Startet beim Anmelden", a.auto ? "ja" : "nicht erkannt"], ["Hintergrunddienst", a.dienst ? "ja" : "nein"]])),
+      abschnitt("Angaben", paar([["Herkunft", HERKUNFT[a.her][0]], ["Version", a.version || "–"], ["Installiert", a.seit ? datum(a.seit) : "unbekannt"], ["Zuletzt benutzt", vorZeit(a.nutzung)], ["Gebaut für", SCHNELL[a.chip]], ["Autostart", a.auto ? "ja" : "nicht erkannt"], ["Dienst", a.dienst ? "ja" : "nein"]])),
       abschnitt("Kategorie", wahl),
       abschnitt("Liegt in", a.orte.map(o => el("button", { klasse: "ort", title: "Im Finder zeigen", onclick: () => zeigen(o.pfad) }, el("b", {}, o.art, el("i", {}, o.gesperrt ? "verschlossen" : o.groesse ? gr(o.groesse) : "")), el("span", {}, kurz(o.pfad)), o.geteilt && el("em", {}, "Teilt es sich mit anderen Programmen, zählt hier nicht mit"))), a.kennung && el("div", { klasse: "kennung" }, a.kennung)),
       abschnitt("Deine Notiz", notiz));

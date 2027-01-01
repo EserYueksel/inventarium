@@ -124,9 +124,9 @@ private func lesen(_ pfad: String, _ cask: [String: String], _ alleDienste: [Die
     let datei = (pfad as NSString).lastPathComponent, ios = gibtEs(pfad + "/Wrapper")
     let info = ios ? plist(buendel(pfad + "/Wrapper", tiefe: 0).first.map { $0 + "/Info.plist" } ?? "") : plist(pfad + "/Contents/Info.plist")
     let wert = { (k: String) in info[k] as? String ?? "" }
-    let sys = pfad.hasPrefix("/System/")
     var a = Programm(id: pfad, name: dateien.displayName(atPath: pfad).replacingOccurrences(of: ".app", with: ""))
     a.kennung = wert("CFBundleIdentifier")
+    let sys = pfad.hasPrefix("/System/") || a.kennung == "com.apple.Safari"      // Safari liegt bei den eigenen Programmen, gehört aber zu macOS
     a.version = wert("CFBundleShortVersionString").isEmpty ? wert("CFBundleVersion") : wert("CFBundleShortVersionString")
     a.chip = ios ? "a" : chip(Bundle(path: pfad))
     a.benutzt = spotlight(pfad, "kMDItemLastUsedDate")
@@ -160,7 +160,7 @@ func zuordnen(_ apps: inout [Programm]) {
     var wer: [String: Int] = [:]
     for a in apps { for o in a.orte { wer[o.pfad.lowercased(), default: 0] += 1 } }
     for i in apps.indices {
-        for j in apps[i].orte.indices where apps[i].orte[j].art != "Programm" && apps[i].orte[j].art != "Spielordner" {
+        for j in apps[i].orte.indices where !["Programm", "Spielordner", "Sammelordner"].contains(apps[i].orte[j].art) {
             let o = apps[i].orte[j]
             if wer[o.pfad.lowercased()]! > 1 { apps[i].orte[j].geteilt = true; continue }
             if o.art == "Cache" || o.art == "Protokolle" { apps[i].c += o.groesse } else { apps[i].d += o.groesse }
@@ -169,7 +169,11 @@ func zuordnen(_ apps: inout [Programm]) {
 }
 
 func programmeScannen(_ voll: Bool) -> [Programm] {
-    let pfade = buendel("/Applications", tiefe: 2) + buendel(heim + "/Applications", tiefe: 2) + buendel("/System/Applications", tiefe: 1)
+    // Verknüpfungen auf ein Programm, das schon in der Liste steht, nicht noch einmal zählen
+    let gefunden = buendel("/Applications", tiefe: 2) + buendel(heim + "/Applications", tiefe: 2) + buendel("/System/Applications", tiefe: 1)
+    var gesehen = Set<String>()
+    let echte = gefunden.filter { aufgeloest($0) == $0 }, verknuepft = gefunden.filter { aufgeloest($0) != $0 }
+    let pfade = (echte + verknuepft).filter { gesehen.insert(aufgeloest($0)).inserted }
     let c = casks(), d = dienste()
     return gleichzeitig(pfade) { lesen($0, c, d, voll) }.filter { a in
         // Steam legt für Spiele kleine Starter an: die Spiele selbst kommen aus der Steam-Bibliothek

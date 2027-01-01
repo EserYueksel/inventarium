@@ -12,7 +12,7 @@ private let bekannt: [(String, String)] = [
     ("com.anthropic.", "werkzeuge"), ("com.openai.", "werkzeuge"), ("ai.lmstudio", "werkzeuge"), ("com.lmstudio", "werkzeuge"), ("com.electron.ollama", "werkzeuge"), ("com.ollama", "werkzeuge"),
     ("com.microsoft.VSCode", "entwicklung"), ("com.vscodium", "entwicklung"), ("com.github.", "entwicklung"), ("com.docker.", "entwicklung"), ("org.godotengine.", "entwicklung"),
     ("com.unity3d.", "entwicklung"), ("com.epicgames.Unreal", "entwicklung"), ("com.jetbrains.", "entwicklung"), ("com.apple.dt.", "entwicklung"), ("com.sublimetext.", "entwicklung"),
-    ("com.googlecode.iterm2", "entwicklung"), ("com.google.android.studio", "entwicklung"), ("org.cmake.", "entwicklung"), ("dev.zed.", "entwicklung"), ("com.todesktop.", "entwicklung"),
+    ("com.googlecode.iterm2", "entwicklung"), ("com.google.android.studio", "entwicklung"), ("org.cmake.", "entwicklung"), ("dev.zed.", "entwicklung"), ("org.python.", "entwicklung"), ("com.microsoft.powershell", "entwicklung"), ("com.todesktop.", "entwicklung"),
     ("org.videolan.", "medien"), ("com.spotify.", "medien"), ("com.colliderli.iina", "medien"), ("org.audacityteam.", "medien"), ("com.obsproject.", "medien"), ("fr.handbrake.", "medien"), ("tv.plex.", "medien"),
     ("org.gimp.", "grafik"), ("org.inkscape.", "grafik"), ("org.kde.krita", "grafik"), ("org.blenderfoundation.", "grafik"), ("com.adobe.", "grafik"), ("com.seriflabs.", "grafik"), ("com.figma.", "grafik"), ("com.aseprite", "grafik"),
     ("org.libreoffice.", "buero"), ("com.microsoft.Word", "buero"), ("com.microsoft.Excel", "buero"), ("com.microsoft.Powerpoint", "buero"), ("com.microsoft.Outlook", "buero"), ("com.microsoft.onenote", "buero"),

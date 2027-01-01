@@ -24,7 +24,7 @@ final class Fenster: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScript
         fenster.appearance = NSAppearance(named: .darkAqua)
         fenster.titlebarAppearsTransparent = true
         fenster.backgroundColor = NSColor(red: 5 / 255, green: 6 / 255, blue: 26 / 255, alpha: 1)
-        fenster.contentMinSize = NSSize(width: 960, height: 600)
+        fenster.contentMinSize = NSSize(width: 1100, height: 680)
         fenster.collectionBehavior = .fullScreenPrimary
         fenster.contentView = web
         fenster.center()
