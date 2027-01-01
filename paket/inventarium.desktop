@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Inventarium
+GenericName=Programmübersicht und Aufräumer
+Comment=Zeigt alle installierten Programme und entfernt sie samt Rückständen
+Exec=inventarium
+Icon=inventarium
+Terminal=false
+Categories=System;Utility;
+Keywords=deinstallieren;entfernen;aufräumen;programme;uninstall;cleaner;
+StartupNotify=true
+StartupWMClass=inventarium.py

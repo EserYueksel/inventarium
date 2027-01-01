@@ -1,0 +1,127 @@
+#!/usr/bin/python3 -I
+"""Der einzige Teil von Inventarium, der mit Root-Rechten läuft.
+
+Bekommt einen Auftrag als JSON auf stdin und traut ihm nicht: Jede Angabe wird hier
+noch einmal geprüft. Gestartet wird er nur über pkexec, also nach Passwort-Eingabe.
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+HIER = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, "/usr/share/inventarium" if HIER == "/usr/lib/inventarium" else os.path.join(HIER, "../app"))
+from kern import schutz  # noqa: E402
+
+UMGEBUNG = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C.UTF-8", "DEBIAN_FRONTEND": "noninteractive",
+            "HOME": "/root"}
+APT = ["/usr/bin/apt-get", "-o", "DPkg::Lock::Timeout=60"]
+
+
+def stopp(text):
+    print("FEHLER " + text, flush=True)
+    sys.exit(1)
+
+
+def lauf(args):
+    p = subprocess.Popen(args, env=UMGEBUNG, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, errors="replace")
+    letzte = ""
+    for z in p.stdout:
+        if z.strip():
+            letzte = z.strip()
+            print(letzte, flush=True)
+    return p.wait(), letzte
+
+
+def namen(liste):
+    if not isinstance(liste, list) or not all(isinstance(n, str) and schutz.PAKETNAME.match(n) for n in liste):
+        stopp("Ungültiger Paketname")
+    return liste
+
+
+def pakete(a):
+    weg, neu, behalten = namen(a["entfernen"]), namen(a["neu"]), namen(a["manuell"])
+    if not weg:
+        stopp("Nichts zu entfernen")
+    aus = subprocess.run(["dpkg-query", "-W", "-f", "${Package}\\t${binary:Package}\\t${Essential}\\t${Priority}\\n"],
+                         env=UMGEBUNG, capture_output=True, text=True).stdout
+    angaben = {}
+    for z in aus.splitlines():
+        t = z.split("\t")
+        angaben[t[0]] = angaben[t[1]] = (t[2], t[3])
+    for n in weg:
+        ess, prio = angaben.get(n) or angaben.get(schutz.ohne_arch(n)) or ("", "")
+        if schutz.geschuetzt(n, ess, prio):
+            stopp(f"{n} ist geschützt")
+    # Genau das tun, was in der Vorschau stand – sonst gar nichts
+    p = subprocess.run(APT + ["-s", "purge"] + weg, env=UMGEBUNG, capture_output=True, text=True)
+    echt = set(re.findall(r"^(?:Purg|Remv) (\S+)", p.stdout, re.M))
+    dazu = set(re.findall(r"^Inst (\S+)", p.stdout, re.M))
+    if p.returncode != 0:
+        stopp((p.stderr.strip().splitlines() or ["Probelauf fehlgeschlagen"])[-1])
+    if echt != set(weg) or dazu != set(neu):
+        stopp("Das System hat sich seit der Vorschau geändert. Bitte neu scannen")
+    if behalten:
+        if lauf(["/usr/bin/apt-mark", "manual"] + behalten)[0] != 0:
+            stopp("Konnte die übrigen Programme nicht als „behalten“ markieren")
+    code, letzte = lauf(APT + ["-y", "purge"] + weg)
+    if code != 0:
+        stopp(letzte)
+
+
+def ordner(a):
+    for p in a["pfade"]:
+        if not isinstance(p, str) or os.path.normpath(p) != p or not (
+                re.match(r"^/opt/[^/]+$", p) or re.match(r"^/usr/local/share/applications/[^/]+\.desktop$", p)):
+            stopp(f"{p} darf nicht entfernt werden")
+        if p == "/opt/containerd" or os.path.realpath(os.path.dirname(p)) != os.path.dirname(p):
+            stopp(f"{p} ist geschützt")
+        for muster in (p, p + "/*"):
+            if subprocess.run(["dpkg-query", "-S", muster], env=UMGEBUNG, capture_output=True).returncode == 0:
+                stopp(f"{p} gehört zu einem Paket")
+    for p in a["pfade"]:
+        print("Entferne: " + p, flush=True)
+        if os.path.islink(p) or os.path.isfile(p):
+            os.unlink(p)
+        elif os.path.isdir(p):
+            shutil.rmtree(p)
+
+
+def update(a):
+    # Erst in einen Ordner kopieren, in den nur root schreiben darf, dann die Kopie prüfen
+    with tempfile.TemporaryDirectory(prefix="inventarium-", dir="/var/tmp") as tmp:
+        ziel = os.path.join(tmp, "inventarium.deb")
+        with open(a["deb"], "rb") as quelle, open(ziel, "wb") as f:
+            shutil.copyfileobj(quelle, f)
+        with open(ziel, "rb") as f:
+            if hashlib.sha256(f.read()).hexdigest() != a["sha256"]:
+                stopp("Die Prüfsumme stimmt nicht")
+        feld = subprocess.run(["dpkg-deb", "-f", ziel, "Package"], env=UMGEBUNG, capture_output=True, text=True)
+        if feld.stdout.strip() != "inventarium":
+            stopp("Das ist kein Inventarium-Paket")
+        os.chmod(tmp, 0o755)
+        code, letzte = lauf(APT + ["install", "-y", "--allow-downgrades", "--reinstall", ziel])
+        if code != 0:
+            stopp(letzte)
+
+
+def main():
+    if os.geteuid() != 0:
+        stopp("Der Helfer braucht Root-Rechte")
+    try:
+        a = json.loads(sys.stdin.read(1_000_000))
+        {"pakete": pakete, "ordner": ordner, "update": update}[a["aktion"]](a)
+    except (KeyError, TypeError, ValueError) as f:
+        stopp(f"Ungültiger Auftrag ({type(f).__name__})")
+    except OSError as f:
+        stopp(str(f))
+    print("FERTIG", flush=True)
+
+
+main()
