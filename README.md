@@ -28,6 +28,7 @@ Irgendwann weiß niemand mehr, was alles auf dem Rechner liegt. Ein Spiel, das d
 <a href="#sicher">Sicherheit</a> ·
 <a href="#farben">Farben</a> ·
 <a href="#installieren"><b>Installieren</b></a> ·
+<a href="#mac">Mac</a> ·
 <a href="#quelltext">Quelltext</a></p>
 
 <h2 id="ablauf"><img src="docs/bilder/kristall-terminal.png" height="24" alt=""> Ein Abend mit Kurbel</h2>
@@ -168,6 +169,18 @@ inventarium --demo
 | `inventarium --version` | die Version |
 
 </details>
+
+<h2 id="mac"><img src="docs/bilder/kristall-system.png" height="24" alt=""> Kurbel zieht auf den Mac</h2>
+
+Für macOS gibt es eine **Vorabversion**. Sie zeigt Programme aus dem Programme-Ordner, dem App Store, Homebrew und Steam in einer gemeinsamen Übersicht, mit Speicherplatz, Ordnern, letzter Nutzung und eigenen Notizen. Sie **liest nur** und löscht noch nichts.
+
+<p align="center"><img src="docs/bilder/mac-regal.png" alt="Das Regal der Mac-Fassung: zwölf Kacheln mit Kristallen und den größten Programmen" width="100%"></p>
+
+1. `Inventarium-mac-….zip` aus den [Veröffentlichungen](https://github.com/EserYueksel/inventarium/releases) laden und öffnen.
+2. `Inventarium.app` in den Programme-Ordner ziehen und starten.
+3. macOS warnt beim ersten Mal, weil die App nicht bei Apple beglaubigt ist. Dann: Systemeinstellungen, „Datenschutz & Sicherheit“, ganz unten „Dennoch öffnen“.
+
+Ab macOS 13, für Apple-Chip und Intel. Der Mac-Teil liegt in `mac/` und teilt sich Kristalle, Schriften und Kurbel mit der Linux-Fassung.
 
 <h2 id="quelltext"><img src="docs/bilder/kristall-werkzeuge.png" height="24" alt=""> Unter der Haube</h2>
 

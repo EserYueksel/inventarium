@@ -23,7 +23,8 @@ body{min-width:900px}
 .blick{display:flex;gap:13px;align-items:center;padding:7px 8px;border-radius:5px;line-height:1.1;flex:1 0 auto;max-height:74px}.blick:hover,.blick:focus-visible{background:#ffffff1f}.blick small{display:block;color:var(--leise);font-size:18px;margin-top:2px}
 
 /* Liste */
-.listenseite{grid-template-columns:204px minmax(0,1fr) minmax(290px,350px)}
+.kachel>*{width:100%}      /* WebKit streckt Kinder eines Knopfs nicht von selbst */
+.listenseite{grid-template-columns:220px minmax(0,1fr) minmax(290px,350px)}
 .listenseite .werkzeug{border:0;padding-bottom:7px}
 .filter{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 7px 0}
 .chip{padding:2px 11px;border-radius:5px;background:#05071f8c;color:var(--q,var(--text));font-size:19px;border:2px solid #0000}.chip:hover{border-color:#7c86b8}.chip.aktiv{border-color:var(--q)}.blickchip{background:#6b4a12;color:var(--gold)}.dichte{margin-left:auto;color:var(--leise)}

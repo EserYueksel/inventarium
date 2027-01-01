@@ -74,6 +74,10 @@ Download `inventarium_…_all.deb` from the [latest release](https://github.com/
 
 Version 1.0 is young: Mint packages, Flatpak and AppImage removal have been tried for real, Steam and Wine only on rebuilt folders so far. Start with something unimportant.
 
+### On a Mac
+
+There is a **preview for macOS** 13 and later in the [releases](https://github.com/EserYueksel/inventarium/releases). It shows apps, App Store, Homebrew and Steam in one overview. It only reads and deletes nothing yet. It is not notarised by Apple, so the first start needs System Settings, Privacy & Security, "Open Anyway".
+
 <h3 id="practice">Practise first</h3>
 
 In practice mode every program is invented and nothing is deleted:
