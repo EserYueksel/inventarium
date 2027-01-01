@@ -1,6 +1,6 @@
 """Zeichnet das App-Symbol (Kristall in der Schatulle) als SVG aus Pixeln."""
 K = ["................", "......kkkk......", ".....kWggGk.....", "....kWWggGGk....", "...kWWgggGGGk...", "...kWgggggGGk...", "...kWgggggGGk...",
-     "...kgggggGGDk...", "....kggGGGDk....", ".kkkkkgGGDkkkkk.", "kLLLLLkGDkLLLBBk", "kHBBBBBkkBBBBSSk", "kkkkkkkyykkkkkkk", "kHBBBBkyykBBBSSk", "kBBBBBBkkBBBBSDk", ".kkkkkkkkkkkkkk."]
+     "...kgggggGGDk...", "....kggGGGDk....", ".kkkkkgGGDkkkkk.", "kLLLLLkGDkLLLBBk", "kHBBBBBkkBBBBSSk", "kkkkkkkyykkkkkkk", "kHBBBBkyykBBBSSk", "kBBBBBBkkBBBBSSk", ".kkkkkkkkkkkkkk."]
 F = dict(k="#22131a", W="#e9fff0", g="#86efa0", G="#3fb673", D="#1f7a4c", H="#ffe9ad", L="#efb65e", B="#cb8238", S="#8b4c25", y="#ffd66b")
 r = ['<rect width="160" height="160" rx="26" fill="#d9ddec"/><rect x="5" y="5" width="150" height="150" rx="22" fill="url(#v)"/>']
 for y, z in enumerate(K):
