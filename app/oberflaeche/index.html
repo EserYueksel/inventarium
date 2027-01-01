@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data: 'self' file:; font-src 'self' file:">
+<title>Inventarium</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<section id="titel" class="schirm">
+  <canvas id="titelbild"></canvas>
+  <div class="logo"><h1>Inventarium</h1><p>Was wohnt auf deinem Rechner?</p></div>
+  <nav id="titelmenue" class="fenster menue" aria-label="Hauptmenü"></nav>
+  <small id="version"></small>
+</section>
+
+<section id="suche" class="schirm" hidden>
+  <canvas id="scanbild"></canvas>
+  <div class="fenster scanfenster"><h2>Kurbel durchsucht dein System</h2><div id="scanliste"></div></div>
+</section>
+
+<section id="haupt" class="schirm" hidden>
+  <div id="hilfe" class="fenster" aria-live="polite"></div>
+  <nav id="befehle" class="fenster menue" aria-label="Bereiche"></nav>
+  <main id="buehne"></main>
+  <footer id="leiste">
+    <div class="fenster szene"><canvas id="werkstatt"></canvas></div>
+    <div class="fenster werte" id="werte"></div>
+  </footer>
+</section>
+
+<div id="schleier" hidden><div id="dialog" class="fenster" role="dialog" aria-modal="true"></div></div>
+<div id="scanlinien" hidden></div>
+<script src="ton.js"></script>
+<script src="bild.js"></script>
+<script src="haupt.js"></script>
+</body>
+</html>
