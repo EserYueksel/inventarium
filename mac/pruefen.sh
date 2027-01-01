@@ -23,7 +23,8 @@ assert any(x["her"] == "macos" for x in a) and any(x["her"] == "brew" and x["tex
 assert len({x["id"] for x in a}) == len(a), "doppelte Kennung"
 P
 PROBE_ZIEL="$PWD/pruefung" dist/Probe.app/Contents/MacOS/Inventarium & P=$!
-( sleep 420; kill $P 2>/dev/null ) &
+( sleep 420; kill $P ) >/dev/null 2>&1 & W=$!
 wait $P || true
+pkill -P $W; kill $W 2>/dev/null || true
 ls -la pruefung
 [ -s pruefung/3.png ]
