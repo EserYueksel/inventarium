@@ -118,6 +118,38 @@ class Dienst:
             chronik.inventar_merken(self.eintraege, int(time.time()))
         return dict(erg, **self._inventar())
 
+    def tu_plan_viele(self, a):
+        liste = [self._finden(i) for i in dict.fromkeys(a["eintraege"])]
+        if self.demo:
+            p = entfernen.planen_viele([dict(e, quelle="demo") for e in liste], [], lambda e, _: demo.plan(e))
+            p["hinweise"] = ["Übungsmodus: Es wird nichts wirklich gelöscht."]
+        else:
+            p = entfernen.planen_viele(liste, self.eintraege)
+        self.plaene = {p["id"]: p}
+        return {k: [{a: b for a, b in t.items() if a != "_apt"} for t in v] if k == "teile" else v for k, v in p.items() if k != "_apt"}
+
+    def tu_entfernen_viele(self, a):
+        p = self.plaene.pop(a["plan"], None)
+        if not p or "teile" not in p:
+            raise RuntimeError("Die Vorschau ist veraltet. Bitte noch einmal öffnen.")
+        melden = lambda z: self.ereignis("arbeit", {"zeile": z})  # noqa: E731
+        wahl = {k: [int(i) for i in v] for k, v in a["auswahl"].items()}
+        if self.demo:
+            erg = {"befreit": 0, "papierkorb": 0, "fehler": [], "weg": [t["eintrag"] for t in p["teile"]]}
+            for t in p["teile"]:
+                melden("Entferne: " + t["name"])
+                time.sleep(.6)
+                erg["befreit"] += sum(x["groesse"] for x in t["programm"]) + sum(t["reste"][i]["groesse"] for i in wahl.get(t["eintrag"], []))
+        else:
+            erg = entfernen.ausfuehren_viele(p, {t["eintrag"]: self._finden(t["eintrag"]) for t in p["teile"]}, wahl, bool(a.get("endgueltig")), melden)
+        weg, pakete = set(erg["weg"]), {x["name"] for x in p["pakete"]}
+        if not any(t["quelle"] == "apt" and t["eintrag"] in weg for t in p["teile"]):
+            pakete = set()
+        self.eintraege = [x for x in self.eintraege if x["id"] not in weg and not (x["quelle"] == "apt" and x["daten"].get("paket") in pakete)]
+        if not self.demo:
+            chronik.inventar_merken(self.eintraege, int(time.time()))
+        return dict(erg, anzahl=len(weg), **self._inventar())
+
     def tu_launcher(self, a):
         name = self._finden(a["eintrag"])["launcher"]
         ziel = {"Lutris": ("lutris", "net.lutris.Lutris"), "Heroic": ("heroic", "com.heroicgameslauncher.hgl")}[name]
@@ -184,7 +216,7 @@ class Dienst:
         update.datei_einspielen(update.datei_pruefen(a["pfad"]), lambda z: self.ereignis("arbeit", {"zeile": z}))
         return {"neustart": True}
 
-    EXKLUSIV = {"scan", "entfernen", "spuren", "spuren_weg", "update_einspielen", "update_datei", "plan"}
+    EXKLUSIV = {"scan", "entfernen", "spuren", "spuren_weg", "plan_viele", "entfernen_viele", "update_einspielen", "update_datei", "plan"}
 
     def ausfuehren(self, a):
         was = a.get("was", "")

@@ -1,5 +1,6 @@
 """Automatische Tests. Alles läuft in einem erfundenen Home-Ordner."""
 import json, os, subprocess, sys, tempfile, unittest
+import unittest.mock
 
 HEIM = os.path.realpath(tempfile.mkdtemp())
 os.environ.update(HOME=HEIM, PYTHONDONTWRITEBYTECODE="1")
@@ -147,6 +148,45 @@ class Alles(unittest.TestCase):
         leg(".config/heroic/legendaryConfig/legendary/installed.json", json.dumps({"A": {"title": "Epos", "install_path": HEIM + "/Spiele/Anderes", "install_size": 7}}))
         os.makedirs(HEIM + "/Spiele/Anderes", exist_ok=True)
         self.assertEqual([(e["name"], e["launcher"]) for e in launcher.scannen([])], [("Epos", "Heroic")])
+
+    def test_mehrere(self):
+        eintraege = [eintrag(f"apt:{n}", n.upper(), "apt", namen=[n], daten={"paket": n}) for n in ("eins", "zwei", "drei")]
+        datei = leg("Anwendungen/app.AppImage"); leg(".config/eins/a"); leg(".cache/eins/a")
+        bild = eintrag("appimage:x", "Bild", "appimage", namen=["bildx"], daten={"datei": datei, "starter": []})
+        fest = eintrag("apt:bash", "Bash", "apt", schutz="Wichtig", daten={"paket": "bash"})
+        alle, gefragt, auftraege = eintraege + [bild, fest], [], []
+
+        def apt_plan(ziele):
+            gefragt.append(list(ziele))
+            return {"pakete": [{"name": n, "groesse": 10, "text": "", "ziel": n in ziele} for n in [*ziele, "lose", "drei"]], "neu": [], "manuell": [], "sperre": "", "hinweise": []}
+
+        einzeln = entfernen.planen
+        with unittest.mock.patch.object(entfernen.apt, "plan", apt_plan):
+            p = entfernen.planen_viele([*eintraege[:2], bild, fest], alle, einzeln, apt_plan)
+        self.assertEqual(gefragt[-1], ["eins", "zwei"])                     # zusammen gerechnet, nicht einzeln
+        self.assertEqual([t["name"] for t in p["teile"]], ["EINS", "ZWEI", "Bild"])
+        self.assertEqual([x["name"] for x in p["ausgelassen"]], ["Bash"])
+        self.assertEqual(p["auch"], ["DREI"])
+        wahl = {"apt:eins": [i for i, r in enumerate(p["teile"][0]["reste"])]}
+        with unittest.mock.patch.object(entfernen, "als_root", lambda a, m: auftraege.append(a)):
+            r = entfernen.ausfuehren_viele(p, {e["id"]: e for e in alle}, wahl, True, lambda z: None)
+        self.assertEqual(len(auftraege), 1)                                 # ein Auftrag, ein Passwort
+        self.assertEqual(sorted(auftraege[0]["entfernen"]), ["drei", "eins", "lose", "zwei"])
+        self.assertEqual((r["weg"], r["fehler"]), (["apt:eins", "apt:zwei", "appimage:x"], []))
+        self.assertGreaterEqual(r["befreit"], 40)
+        self.assertFalse(os.path.exists(datei) or os.path.exists(f"{HEIM}/.config/eins"))
+
+        # Scheitert apt, bleiben auch die Einstellungen dieser Programme
+        leg(".config/eins/a"); datei = leg("Anwendungen/app.AppImage")
+        with unittest.mock.patch.object(entfernen.apt, "plan", apt_plan):
+            p = entfernen.planen_viele([eintraege[0], bild], alle, einzeln, apt_plan)
+
+        def kaputt(a, m):
+            raise RuntimeError("gesperrt")
+        with unittest.mock.patch.object(entfernen, "als_root", kaputt):
+            r = entfernen.ausfuehren_viele(p, {e["id"]: e for e in alle}, {"apt:eins": [0]}, True, lambda z: None)
+        self.assertEqual((r["weg"], len(r["fehler"])), (["appimage:x"], 1))
+        self.assertTrue(os.path.exists(f"{HEIM}/.config/eins/a"))
 
     def test_helfer_weist_unfug_ab(self):
         if os.geteuid() != 0:

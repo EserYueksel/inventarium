@@ -20,6 +20,16 @@ struct Plan: Codable {
     var laeuft = false
     var brew: [String] = []    // Auftrag an Homebrew statt Papierkorb
     var brewPfad = ""
+    var vorher: [String] = []  // Homebrew-Programme aus derselben Auswahl, die zuerst gehen müssen
+}
+
+/// Vorschau für mehrere Programme
+struct Sammelplan: Codable {
+    struct Aus: Codable { var name: String; var grund: String }
+    struct Teil: Codable { var name: String; var plan: Plan }
+    var id = UUID().uuidString
+    var teile: [Teil] = []
+    var ausgelassen: [Aus] = []
 }
 
 struct Ergebnis: Codable {
@@ -88,6 +98,17 @@ func befehl(_ programm: String, _ werte: [String], zeit: Double = 300) -> (code:
     return (p.terminationStatus, String(decoding: d, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines))
 }
 
+/// Bittet den Finder, Programme zu bewegen, die dem System gehören. Er fragt selbst nach dem Passwort, für alle zusammen einmal.
+func mitFinder(_ pfade: [String]) -> String? {
+    guard pfade.allSatisfy(darfWeg) else { return "gehört nicht zu den erlaubten Orten" }
+    let skript = ["on run a", "set l to {}", "repeat with p in a", "set end of l to (POSIX file (p as text) as alias)", "end repeat", "with timeout of 600 seconds", "tell application \"Finder\" to delete l", "end timeout", "end run"]
+    let (code, text) = befehl("/usr/bin/osascript", skript.flatMap { ["-e", $0] } + pfade, zeit: 620)
+    if code == 0 && !pfade.contains(where: gibtEs) { return nil }
+    if text.contains("-128") { return "abgebrochen" }
+    if text.contains("-1743") { return "Inventarium darf den Finder nicht bitten. Erlaube es in den Systemeinstellungen unter „Datenschutz & Sicherheit“, „Automation“." }
+    return "macOS hat es nicht erlaubt"
+}
+
 /// Legt einen Ort in den Papierkorb. Gibt nil zurück, wenn es geklappt hat, sonst den Grund.
 func inPapierkorb(_ pfad: String) -> String? {
     guard darfWeg(pfad) else { return "gehört nicht zu den erlaubten Orten" }
@@ -99,11 +120,7 @@ func inPapierkorb(_ pfad: String) -> String? {
     } catch {
         // Programme aus dem App Store gehören dem System. Der Finder darf sie bewegen und fragt selbst nach dem Passwort.
         guard pfad.hasSuffix(".app") || pfad.hasPrefix("/Library/") else { return error.localizedDescription }
-        let (code, text) = befehl("/usr/bin/osascript", ["-e", "on run a", "-e", "with timeout of 600 seconds", "-e", "tell application \"Finder\" to delete (POSIX file (item 1 of a) as alias)", "-e", "end timeout", "-e", "end run", pfad], zeit: 620)
-        if code == 0 && !gibtEs(pfad) { return nil }
-        if text.contains("-128") { return "abgebrochen" }
-        if text.contains("-1743") { return "Inventarium darf den Finder nicht bitten. Erlaube es in den Systemeinstellungen unter „Datenschutz & Sicherheit“, „Automation“." }
-        return "macOS hat es nicht erlaubt"
+        return mitFinder([pfad])
     }
 }
 
@@ -135,7 +152,7 @@ private func gebrauchtVon(_ name: String, _ keller: String) -> [String] {
     }
 }
 
-func planen(_ a: Programm, vollzugriff: Bool) -> Plan {
+func planen(_ a: Programm, vollzugriff: Bool, zusammen: Set<String> = []) -> Plan {
     var p = Plan(app: a.id)
     let orte = a.orte.filter { gibtEs($0.pfad) }
     p.laeuft = !laufende(hauptorte(a)).isEmpty
@@ -159,7 +176,8 @@ func planen(_ a: Programm, vollzugriff: Bool) -> Plan {
             p.brewPfad = ["/opt/homebrew", "/usr/local"].first { !cask.isEmpty && istOrdner("\($0)/Caskroom/\(cask)") }.map { $0 + "/bin/brew" } ?? ""
             p.brew = ["uninstall", "--cask", cask]
         } else if p.sperre.isEmpty {
-            let wer = gebrauchtVon(a.name, wurzel + "/Cellar")
+            let alle = gebrauchtVon(a.name, wurzel + "/Cellar"), wer = alle.filter { !zusammen.contains($0) }
+            p.vorher = alle.filter { zusammen.contains($0) }
             if !wer.isEmpty { p.sperre = "Wird noch gebraucht von: " + wer.prefix(12).joined(separator: ", ") + (wer.count > 12 ? " und \(wer.count - 12) weiteren" : "") }
             p.brewPfad = wurzel + "/bin/brew"
             p.brew = ["uninstall", "--formula", a.name]
@@ -214,6 +232,49 @@ func entfernen(_ a: Programm, _ p: Plan, auswahl: Set<Int>, _ melden: (String) -
     for (i, r) in p.reste.enumerated() where auswahl.contains(i) && r.stufe != "bleibt" {
         melden((r.pfad as NSString).lastPathComponent)
         if let grund = inPapierkorb(r.pfad) { e.fehler.append("\((r.pfad as NSString).lastPathComponent): \(grund)") } else { e.papierkorb += r.groesse; e.weg.append(r.pfad) }
+    }
+    return e
+}
+
+// MARK: - Mehrere auf einmal
+
+func planenViele(_ apps: [Programm], vollzugriff: Bool) -> Sammelplan {
+    // Ein Baustein darf mit, wenn alles mitgeht, was ihn braucht. Bleibt eins davon, bleibt auch er: so lange, bis sich nichts mehr ändert.
+    var zusammen = Set(apps.filter { $0.her == "brew" && !$0.id.hasSuffix(".app") }.map { $0.name })
+    var plaene: [(Programm, Plan)] = []
+    while true {
+        plaene = apps.map { ($0, planen($0, vollzugriff: vollzugriff, zusammen: zusammen)) }
+        let bleibt = Set(plaene.filter { !$0.1.sperre.isEmpty }.map { $0.0.name }).intersection(zusammen)
+        if bleibt.isEmpty { break }
+        zusammen.subtract(bleibt)
+    }
+    return Sammelplan(teile: plaene.filter { $0.1.sperre.isEmpty }.map { .init(name: $0.0.name, plan: $0.1) }, ausgelassen: plaene.filter { !$0.1.sperre.isEmpty }.map { .init(name: $0.0.name, grund: $0.1.sperre) })
+}
+
+/// Eins nach dem anderen. Scheitert eins, geht es mit den übrigen weiter. fertig meldet jedes, das wirklich weg ist.
+func entfernenViele(_ s: Sammelplan, _ apps: [Programm], auswahl: [String: Set<Int>], _ melden: (String) -> Void, fertig: (Programm, Ergebnis) -> Void) -> Ergebnis {
+    var e = Ergebnis(), offen = s.teile.compactMap { t in apps.first { $0.id == t.plan.app }.map { ($0, t.plan) } }
+    // Programme, die dem System gehören, in einer einzigen Bitte an den Finder
+    let fremd = offen.filter { $0.1.brew.isEmpty && laufende([$0.0.id]).isEmpty && $0.0.id.hasSuffix(".app") && ((try? dateien.attributesOfItem(atPath: $0.0.id))?[.ownerAccountID] as? NSNumber)?.uint32Value != getuid() }
+    if fremd.count > 1 {
+        melden("Der Finder fragt nach deinem Passwort")
+        if let grund = mitFinder(fremd.map { $0.0.id }) {
+            for (a, _) in fremd where gibtEs(a.id) { e.fehler.append("\(a.name): \(grund)") }
+            offen.removeAll { o in gibtEs(o.0.id) && fremd.contains { $0.0.id == o.0.id } }
+        }
+    }
+    while !offen.isEmpty {
+        // Zuerst, was kein anderes aus der Auswahl mehr braucht
+        let n = offen.firstIndex { o in !offen.contains { o.1.vorher.contains($0.0.name) } } ?? 0
+        let (a, p) = offen.remove(at: n)
+        do {
+            let r = try entfernen(a, p, auswahl: auswahl[a.id] ?? [], melden)
+            e.befreit += r.befreit
+            e.papierkorb += r.papierkorb
+            e.fehler += r.fehler
+            e.weg += r.weg
+            fertig(a, r)
+        } catch { e.fehler.append("\(a.name): \((error as? Fehler)?.text ?? error.localizedDescription)") }
     }
     return e
 }

@@ -22,16 +22,18 @@ dienst() { printf '<?xml version="1.0"?><plist version="1.0"><dict><key>Label</k
 kiste() { mkdir -p "$1"; dd if=/dev/zero of="$1/d" bs=1k count="${2:-300}" 2>/dev/null; }
 mkdir -p "$L/LaunchAgents" "$L/Saved Application State"
 kiste "$L/Application Support/Testling"; kiste "$L/Caches/de.beispiel.testling"; defaults write de.beispiel.testling a 1; dienst de.beispiel.testling "$T/Contents/MacOS/Testling"
+# Zwei weitere für „Mehrere auf einmal“, eins davon läuft
+for z in Eins Zwei; do Y="/Applications/Zwilling $z.app"; cp -R "$T" "$Y"; /usr/libexec/PlistBuddy -c "Set CFBundleIdentifier de.zwilling.$z" -c "Set CFBundleName Zwilling $z" -c "Set CFBundleExecutable Zwilling$z" "$Y/Contents/Info.plist"; mv "$Y/Contents/MacOS/Testling" "$Y/Contents/MacOS/Zwilling$z"; codesign --force -s - "$Y"; kiste "$L/Caches/de.zwilling.$z"; kiste "$L/Application Support/Zwilling $z"; done
 # Spuren eines verschwundenen Programms
 kiste "$L/Caches/com.verschwunden.altapp" 900; kiste "$L/Application Support/com.verschwunden.altapp"; kiste "$L/Saved Application State/com.verschwunden.altapp.savedState"; defaults write com.verschwunden.altapp a 1; dienst com.verschwunden.altapp /Applications/Weg.app/Contents/MacOS/Weg
 # Zweifelsfälle: dürfen nur als „unsicher“ auftauchen
 kiste "$L/Application Support/Fotokiste"; kiste "$L/Caches/com.google.Irgendwas"
 # Fallen: gehören Vorhandenem oder macOS und dürfen gar nicht auftauchen
 kiste "$L/Caches/com.google.Chrome.helper.test"; kiste "$L/Application Support/Firefox"; kiste "$L/Caches/com.apple.Irgendwas"; kiste "$L/Caches/Homebrew"
-brew install --formula hello >/dev/null 2>&1 || echo "hello fehlt"; brew install --cask rectangle >/dev/null 2>&1 || echo "rectangle fehlt"
+brew install --formula libogg >/dev/null 2>&1; brew install --formula libvorbis >/dev/null 2>&1; brew install --formula hello >/dev/null 2>&1 || echo "hello fehlt"; brew install --cask rectangle >/dev/null 2>&1 || echo "rectangle fehlt"
 ls "$L/Application Support" "$L/Caches" "$L/Containers" "$L/Group Containers" "$L/Preferences" > pruefung/library.txt 2>&1 || true
 dist/Probe.app/Contents/MacOS/Inventarium --regeln
-open "$T"; sleep 3
+open "$T"; open "/Applications/Zwilling Zwei.app"; sleep 3
 time dist/Inventarium.app/Contents/MacOS/Inventarium --json > pruefung/scan.json
 python3 - <<'P'
 import json, collections
@@ -43,15 +45,17 @@ assert any(x["her"] == "macos" for x in a) and any(x["her"] == "brew" and x["tex
 assert len({x["id"] for x in a}) == len(a), "doppelte Kennung"
 P
 PROBE_ZIEL="$PWD/pruefung" dist/Probe.app/Contents/MacOS/Inventarium & P=$!
-( sleep 560; kill $P ) >/dev/null 2>&1 & W=$!
+( sleep 700; kill $P ) >/dev/null 2>&1 & W=$!
 wait $P || true
 pkill -P $W; kill $W 2>/dev/null || true
 ls -la pruefung
-[ -s pruefung/21.png ]
+[ -s pruefung/26.png ]
 weg() { for x in "$@"; do [ ! -e "$x" ] || { echo "NOCH DA: $x"; F=1; }; done; }
 da() { for x in "$@"; do [ -e "$x" ] || { echo "FEHLT: $x"; F=1; }; done; }
 F=0
 weg "$T" "$L/Application Support/Testling" "$L/Caches/de.beispiel.testling" "$L/Preferences/de.beispiel.testling.plist" "$L/LaunchAgents/de.beispiel.testling.plist" "$(brew --cellar)/hello" /Applications/Rectangle.app
+weg "/Applications/Zwilling Eins.app" "/Applications/Zwilling Zwei.app" "$L/Caches/de.zwilling.Eins" "$L/Caches/de.zwilling.Zwei" "$(brew --cellar)/libogg" "$(brew --cellar)/libvorbis"
+da "$L/Application Support/Zwilling Eins" "$L/Application Support/Zwilling Zwei"
 weg "$L/Caches/com.verschwunden.altapp" "$L/Saved Application State/com.verschwunden.altapp.savedState" "$L/Preferences/com.verschwunden.altapp.plist" "$L/LaunchAgents/com.verschwunden.altapp.plist"
 da "$L/Application Support/com.verschwunden.altapp" "$L/Application Support/Fotokiste" "$L/Caches/com.google.Irgendwas" "$L/Caches/com.google.Chrome.helper.test" "$L/Application Support/Firefox" "$L/Caches/com.apple.Irgendwas" "$L/Caches/Homebrew" "$S/steamapps/common/Pilzretter"
 ls "$HOME/.Trash" > pruefung/papierkorb.txt 2>&1 || true

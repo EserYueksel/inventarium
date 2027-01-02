@@ -184,3 +184,13 @@ button:disabled,.zu{opacity:.45;cursor:default}
 @media(max-height:700px){#hilfe{min-height:44px;padding:5px 14px}.werte{font-size:18px;padding:5px 12px;line-height:1.08}}
 /* Klarere Schrift für Programmnamen */
 .kopf h2,.seite h2,.scanfenster h2,#dialog h2{font-family:Jersey,sans-serif;font-weight:400}.kopf h2,.seite h2,.scanfenster h2,#dialog h2{font-size:29px}.kopf h2.lang{font-size:24px}#dialog .sieg{font-size:40px}
+
+/* Mehrere auf einmal */
+.sammelkopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.sammelkopf h2{font:400 29px Jersey,sans-serif;line-height:1}.sammelkopf b{font-weight:400;color:var(--gold);font-size:24px;white-space:nowrap}
+.links-b{justify-content:flex-start}.sammelliste{display:grid;align-content:start;gap:1px;flex:1;min-height:0;overflow-y:auto}.sammelliste .haken{align-items:center;padding:3px 6px}.sammelliste img,.sammelliste canvas{width:24px;height:24px;flex:none}.sammelliste .text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail .weg.unten{display:flex;gap:10px}.detail .weg.unten .los{flex:1;width:auto}.detail .weg.unten .knopf:not(.los){width:auto}
+.liste.wahlbar .zeile{padding-left:36px}.liste.wahlbar .zeile.an::before{display:none}.liste .zeile>.kasten{position:absolute;left:7px;top:50%;margin-top:-11px}
+#dialog.breit{width:min(820px,100%)}.knopf:disabled{filter:grayscale(1);opacity:.5;cursor:default}.leise{color:var(--leise)}
+.spur{background:#05071f6b;border-radius:7px;padding:7px 8px 6px;flex:none}.spur header{display:flex;gap:11px;align-items:center;padding:0 8px 4px;border-bottom:2px solid #ffffff1c;margin-bottom:3px}.spur h3{font:400 25px Jersey,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spur header b{margin-left:auto;font-weight:400;color:var(--gold);white-space:nowrap}.spur header img,.spur header canvas{flex:none}.sammelrolle .spur header img,.sammelrolle .spur header canvas{width:28px;height:28px}
+.fest{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:4px 8px;line-height:1.12}.fest span{min-width:0}.fest small{display:block;color:var(--leise);font-size:18px;overflow-wrap:anywhere}
+.paar{display:flex;gap:10px}.paar .knopf{width:auto}.paar .los{flex:1}.paar .knopf:not(.los){flex:none}

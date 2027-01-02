@@ -156,8 +156,73 @@ def reste_weg(liste, endgueltig, melden, bibs=()):
     return befreit, papierkorb, fehler
 
 
-def ausfuehren(p, e, auswahl, endgueltig, melden):
-    """Führt einen Plan aus. auswahl = Nummern der angekreuzten Rückstände."""
+def planen_viele(liste, alle, einzeln=planen, apt_plan=apt.plan):
+    """Eine gemeinsame Vorschau. apt-Pakete werden zusammen durchgerechnet, denn nur das
+    ergibt dieselbe Liste wie später beim Entfernen in einem Durchgang."""
+    teile, aus = [], []
+    for e in liste:
+        p = einzeln(e, alle)
+        if p["sperre"] or p["launcher"]:
+            aus.append({"name": e["name"], "grund": p["sperre"] or p["hinweise"][0]})
+        else:
+            teile.append(p)
+    p = {"id": uuid.uuid4().hex, "teile": teile, "ausgelassen": aus, "pakete": [], "auch": [], "hinweise": [], "_apt": None}
+    pakete = {e["id"]: e["daten"]["paket"] for e in liste if e["quelle"] == "apt" and any(t["eintrag"] == e["id"] for t in teile)}
+    if pakete:
+        a = apt_plan(list(pakete.values()))
+        if a["sperre"]:
+            # Einzeln ginge jedes, zusammen nicht: dann lieber keins davon
+            aus += [{"name": t["name"], "grund": a["sperre"]} for t in teile if t["eintrag"] in pakete]
+            p["teile"] = teile = [t for t in teile if t["eintrag"] not in pakete]
+        else:
+            p["_apt"], p["pakete"] = a, a["pakete"]
+            p["hinweise"] += a["hinweise"]
+            weg, gewaehlt = {x["name"] for x in a["pakete"]}, {e["id"] for e in liste}
+            p["auch"] = [x["name"] for x in alle if x["quelle"] == "apt" and x["id"] not in gewaehlt and x["daten"].get("paket") in weg]
+            for t in teile:
+                if t["eintrag"] in pakete:
+                    t["pakete"] = [x for x in a["pakete"] if x["name"] == pakete[t["eintrag"]]]
+                    t["hinweise"] = []
+    for t in teile:
+        p["hinweise"] += [f"{t['name']}: {h}" for h in t["hinweise"]]
+    # Derselbe Ordner soll nicht bei zwei Programmen stehen
+    gesehen = set()
+    for t in teile:
+        t["reste"] = [r for r in t["reste"] if not (r["pfad"] in gesehen or gesehen.add(r["pfad"]))]
+    return p
+
+
+def ausfuehren_viele(p, eintraege, auswahl, endgueltig, melden):
+    """Erst alle Pakete in einem Durchgang, dann eins nach dem anderen. Scheitert eins, geht es mit den übrigen weiter."""
+    erg = {"befreit": 0, "papierkorb": 0, "fehler": [], "weg": []}
+    teile = list(p["teile"])
+    if p["_apt"]:
+        try:
+            als_root({"aktion": "pakete", "entfernen": [x["name"] for x in p["pakete"]],
+                      "neu": p["_apt"]["neu"], "manuell": p["_apt"]["manuell"]}, melden)
+            erg["befreit"] += sum(x["groesse"] for x in p["pakete"] if not any(x in t["pakete"] for t in teile))
+        except RuntimeError as f:
+            erg["fehler"].append(f"Pakete: {f}")
+            teile = [t for t in teile if t["quelle"] != "apt"]
+    for t in teile:
+        try:
+            r = ausfuehren(t, eintraege[t["eintrag"]], auswahl.get(t["eintrag"], []), endgueltig, melden, schon_weg=t["quelle"] == "apt")
+        except Abgebrochen:
+            erg["fehler"].append(f"{t['name']}: ohne Passwort nicht entfernt")
+            continue
+        except Exception as f:      # noqa: BLE001 – einer darf die anderen nicht stoppen
+            erg["fehler"].append(f"{t['name']}: {getattr(f, 'message', None) or f}")
+            continue
+        erg["befreit"] += r["befreit"]
+        erg["papierkorb"] += r["papierkorb"]
+        erg["fehler"] += r["fehler"]
+        erg["weg"].append(t["eintrag"])
+    return erg
+
+
+def ausfuehren(p, e, auswahl, endgueltig, melden, schon_weg=False):
+    """Führt einen Plan aus. auswahl = Nummern der angekreuzten Rückstände.
+    schon_weg: Die Pakete hat ausfuehren_viele bereits entfernt."""
     if p["sperre"] or p["launcher"]:
         raise RuntimeError(p["sperre"] or "Bitte im Launcher entfernen")
     q, d = e["quelle"], e["daten"]
@@ -166,8 +231,9 @@ def ausfuehren(p, e, auswahl, endgueltig, melden):
     befreit = papierkorb = 0
     fehler = []
     if q == "apt":
-        als_root({"aktion": "pakete", "entfernen": [x["name"] for x in p["pakete"]],
-                  "neu": p["_apt"]["neu"], "manuell": p["_apt"]["manuell"]}, melden)
+        if not schon_weg:
+            als_root({"aktion": "pakete", "entfernen": [x["name"] for x in p["pakete"]],
+                      "neu": p["_apt"]["neu"], "manuell": p["_apt"]["manuell"]}, melden)
         befreit += sum(x["groesse"] for x in p["pakete"])
     elif q == "flatpak":
         _befehl(["flatpak", "uninstall", "--" + d["installation"], "--app", "-y", "--noninteractive",

@@ -21,7 +21,11 @@ final class Probe {
             ("B&&document.querySelector('#dialog .los').click();1", 25),
             ("zuMachen&&zuMachen();spuren();1", 45),                                                               // 17: Spurensuche
             ("window.F=document.querySelectorAll('.spurzeile').length;document.querySelector('.seite .los').click();1", 10),
-            ("zuMachen();1", 40), ("location.reload();1", 4), ("chronik();1", 2)]
+            ("zuMachen();1", 40), ("location.reload();1", 4), ("chronik();1", 2),
+            ("vorschau(APPS.find(a=>a.name==='libogg'));1", 4),                                                    // 22: wird noch gebraucht
+            ("schliessen();vorschauViele(APPS.filter(a=>['Zwilling Eins','Zwilling Zwei','libogg','libvorbis','Homebrew-Bausteine'].includes(a.name)));1", 6),
+            ("document.querySelector('#dialog .laeuft .knopf').click();1", 7),
+            ("document.querySelector('#dialog .los').click();1", 30), ("zuMachen();chronik();1", 3)]
         f.fenster.setContentSize(NSSize(width: 1440, height: 812))
         DispatchQueue.global().async {
             for (i, (js, warten)) in schritte.enumerated() {

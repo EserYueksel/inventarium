@@ -98,18 +98,27 @@ function liste(neu) {
     if (Z.blick && Z.her !== "macos") filter.prepend(el("button", { klasse: "chip blickchip", title: "Diesen Blick aufheben", onclick: () => { Ton.spiel("zurueck"); Z.blick = ""; zeichne(); kopf(); } }, BLICKE[Z.blick][0] + "  ×"));
     spalten.replaceChildren(...Object.entries(SPALTEN).map(([k, t]) => el("button", { klasse: "sp-" + k + (Z.sort === k ? " gold" : ""), onclick: () => { Ton.spiel("zeiger"); if (Z.sort === k) Z.ab = !Z.ab; else { Z.sort = k; Z.ab = k === "summe" || k === "nutzung"; } zeichne(); } }, t, Z.sort === k && el("i", { klasse: Z.ab ? "ab" : "auf" }))));
     const l = treffer(), max = Math.max(1, ...l.map(a => a.summe)); if (!l.some(a => a.id === Z.wahl)) Z.wahl = l.length ? l[0].id : null;
-    rolle.classList.toggle("voll", eigenes.voll);
-    rolle.replaceChildren(...l.map(a => el("button", { klasse: "zeile" + (a.id === Z.wahl ? " an" : ""), "data-id": a.id, tabindex: "-1", onclick: () => waehl(a.id) },
+    rolle.classList.toggle("voll", eigenes.voll); rolle.classList.toggle("wahlbar", !!Z.mehr);
+    rolle.replaceChildren(...l.map(a => el("button", { klasse: "zeile" + (a.id === Z.wahl ? " an" : ""), "data-id": a.id, tabindex: "-1", role: Z.mehr ? "checkbox" : false, "aria-checked": Z.mehr ? String(Z.mehr.has(a.id)) : false, onclick: () => { waehl(a.id); if (Z.mehr) umschalten(a); } },
+      Z.mehr && a.her !== "macos" && el("span", { klasse: "kasten" }),
       symbol(a, eigenes.voll ? 32 : 24), el("span", { klasse: "name" }, a.name, eigenes.notizen[a.id] && el("em", { title: eigenes.notizen[a.id] }, " ✎"), eigenes.voll && el("small", {}, a.text || [a.firma, a.version].filter(Boolean).join(", ") || " ")),
       el("span", { klasse: "sp-her", stil: `color:${HERKUNFT[a.her][1]}` }, HERKUNFT[a.her][0]), el("span", { klasse: "sp-nutzung" + (a.nutzung >= 365 ? " alt" : "") }, vorZeit(a.nutzung)),
       el("span", { klasse: "sp-summe" }, gr(a.summe), eigenes.voll && balken(a, Math.max(14, a.summe / max * 100))))));
     if (!l.length) rolle.append(el("div", { klasse: "leer" }, "Hier passt nichts zu deiner Auswahl."));
     fuss.replaceChildren(el("span", {}, mehrzahl(l.length, "Programm", "Programme")), el("b", {}, gr(summe(l)))); kern.wahl = Z.kat; zeigKarte();
   }
-  function waehl(id) { if (id !== Z.wahl) Ton.spiel("zeiger"); Z.wahl = id; rolle.querySelectorAll(".zeile").forEach(z => { const w = +z.dataset.id === id; z.classList.toggle("an", w); if (w) z.scrollIntoView({ block: "nearest" }); }); zeigKarte(); }
+  const umschalten = a => { if (a.her === "macos") return; Z.mehr.has(a.id) ? Z.mehr.delete(a.id) : Z.mehr.add(a.id); Ton.spiel("zeiger"); haekchen(); };
+  function haekchen() { rolle.querySelectorAll(".zeile").forEach(z => z.setAttribute("aria-checked", Z.mehr.has(z.dataset.id))); zeigKarte(); }
+  function waehl(id) { if (id !== Z.wahl) Ton.spiel("zeiger"); Z.wahl = id; rolle.querySelectorAll(".zeile").forEach(z => { const w = z.dataset.id === id; z.classList.toggle("an", w); if (w) z.scrollIntoView({ block: "nearest" }); }); zeigKarte(); }
 
   /* ---------- Ebene 3: Karte ---------- */
   function zeigKarte() {
+    if (Z.mehr) {
+      const gewaehlt = APPS.filter(x => Z.mehr.has(x.id));
+      sammelKarte(karte, gewaehlt, { symbol: a => symbol(a, 24), groesse: a => a.summe, weg: umschalten, alle: () => { treffer().forEach(a => a.her === "macos" || Z.mehr.add(a.id)); Ton.spiel("gut"); haekchen(); }, keine: () => { Z.mehr.clear(); Ton.spiel("zurueck"); haekchen(); },
+        fertig: () => { Z.mehr = null; Ton.spiel("zurueck"); zeichne(); }, los: () => vorschauViele(gewaehlt) });
+      return;
+    }
     const a = ALLE.find(x => x.id === Z.wahl); if (!a) { karte.replaceChildren(el("div", { klasse: "leer" }, "Kein Programm ausgewählt.")); return; }
     hilfe(a.text || [a.name, a.firma && "von " + a.firma].filter(Boolean).join(" ")); karte.scrollTop = 0;
     const notiz = el("textarea", { rows: 2, placeholder: "Zum Beispiel: brauche ich für die Arbeit", "aria-label": "Notiz", oninput: ev => { const t = ev.target.value.trim(); if (t) eigenes.notizen[a.id] = t; else delete eigenes.notizen[a.id]; merken(); }, onchange: zeichne }); notiz.value = eigenes.notizen[a.id] || "";
@@ -122,12 +131,13 @@ function liste(neu) {
       abschnitt("Kategorie", wahl),
       abschnitt("Liegt in", a.orte.map(o => el("button", { klasse: "ort", title: "Im Finder zeigen", onclick: () => zeigen(o.pfad) }, el("b", {}, o.art, el("i", {}, o.gesperrt ? "verschlossen" : o.groesse ? gr(o.groesse) : "")), el("span", {}, kurz(o.pfad)), o.geteilt && el("em", {}, "Teilt es sich mit anderen Programmen, zählt hier nicht mit"))), a.kennung && el("div", { klasse: "kennung" }, a.kennung)),
       abschnitt("Deine Notiz", notiz),
-      a.her !== "macos" && el("div", { klasse: "weg" }, el("button", { klasse: "knopf los", onclick: () => vorschau(a) }, "Entfernen …"))].filter(Boolean));
+      a.her !== "macos" && el("div", { klasse: "weg paar" }, el("button", { klasse: "knopf", title: "Mehrere Programme ankreuzen und zusammen entfernen", onclick: () => { Z.mehr = new Set([a.id]); Ton.spiel("gut"); zeichne(); } }, "Mehrere"), el("button", { klasse: "knopf los", onclick: () => vorschau(a) }, "Entfernen …"))].filter(Boolean));
   }
   liste.taste = ev => {
     if (ev.target.matches("textarea,select")) { if (ev.key === "Escape") ev.target.blur(); return; }
     const l = treffer(), i = l.findIndex(a => a.id === Z.wahl), s = { ArrowDown: 1, ArrowUp: -1, PageDown: 8, PageUp: -8 }[ev.key], k = Object.keys(KAT);
     if (s && l.length) { waehl(l[Math.max(0, Math.min(l.length - 1, i + s))].id); return true; }
+    if (Z.mehr && ev.target !== feld) { if (ev.key === "Escape") { Z.mehr = null; Ton.spiel("zurueck"); zeichne(); return true; } if (ev.key === " " && !ev.target.closest("button:not(.zeile)") && i >= 0) { umschalten(l[i]); return true; } if (ev.key === "Delete" && Z.mehr.size) { vorschauViele(APPS.filter(x => Z.mehr.has(x.id))); return true; } }
     if (ev.key === "Escape") { if (Z.suche) { Z.suche = feld.value = ""; zeichne(); } else { Ton.spiel("zurueck"); regal(); } return true; }
     if (ev.target === feld) return;
     if (ev.key === "Delete" && i >= 0 && l[i].her !== "macos") { vorschau(l[i]); return true; }
@@ -240,6 +250,22 @@ async function vorschau(a, beenden) {
       bleibt.length > 0 && el("div", {}, titel("Das bleibt"), bleibt.map(x => el("div", { klasse: "fest zu" }, el("span", {}, x.art, el("small", {}, kurz(x.pfad)), el("em", {}, x.grund))))) ),
     el("div", { klasse: "reihe" }, gesamt, ab, el("button", { klasse: "knopf los", disabled: p.laeuft, onclick: () => entfernen(a, p, [...wahl]) }, p.brew.length ? "Entfernen" : "In den Papierkorb")));
   $("#dialog").className = "fenster breit"; setze("normal");
+}
+/* Mehrere auf einmal: gemeinsame Vorschau aus mehrere.js */
+async function vorschauViele(l, beenden) {
+  if (vorschau.laeuft) return;
+  vorschau.laeuft = true; hilfe("Ich prüfe, was an deiner Auswahl alles hängt …"); let s;
+  try { s = await frag(beenden ? "viele_beenden" : "plan_viele", { programme: l.map(a => a.id) }); } catch (f) { meldung("Das hat nicht geklappt", f.message); return; } finally { vorschau.laeuft = false; }
+  const brew = s.teile.filter(t => t.plan.brew.length).map(t => t.name), hinweise = [...new Set(s.teile.filter(t => !t.plan.brew.length).flatMap(t => t.plan.hinweise))];
+  if (brew.length) hinweise.push("Ohne Papierkorb, weil Homebrew sie selbst löscht: " + brew.join(", "));
+  sammelVorschau({ hinweise, ausgelassen: s.ausgelassen, laeuft: s.teile.filter(t => t.plan.laeuft).map(t => t.name), zusatz: null,
+    teile: s.teile.map(({ name, plan: p }) => ({ id: p.app, name, symbol: symbol(ALLE.find(a => a.id === p.app), 28), fest: p.haupt.map(x => ({ text: x.art, pfad: x.pfad, groesse: x.groesse })),
+      reste: p.reste.map((r, nr) => ({ nr, text: r.art, pfad: r.pfad, groesse: r.groesse, stufe: r.stufe, gold: r.stufe === "alles" ? "Kann Persönliches enthalten" : "" })).filter(r => r.stufe !== "bleibt"), bleibt: p.reste.filter(r => r.stufe === "bleibt").map(r => ({ text: r.art, pfad: r.pfad, grund: r.grund })) })) },
+  { knopf: brew.length ? "Entfernen" : "In den Papierkorb", beenden: () => vorschauViele(l, true),
+    los: async auswahl => {
+      arbeiten(`${s.teile.length} Programme werden entfernt`);
+      try { const r = await frag("entfernen_viele", { plan: s.id, auswahl }); uebernehmen(r); werte(); r.ids.forEach(id => { delete eigenes.notizen[id]; delete eigenes.kategorien[id]; }); merken(); Z.mehr = null; ergebnis(r.ids.length === 1 ? "1 Programm ist weg" : `${r.ids.length} Programme sind weg`, r, () => liste({})); }
+      catch (f) { meldung("Nicht entfernt", f.message); } } });
 }
 /* Der Speicherkern im Dialog startet beim jetzigen Füllstand */
 function tank(c, tempo) { const k = new Speicherkern(c); Object.assign(k, { ist: kern.belegt, istP: kern.programme, belegt: kern.belegt, programme: kern.programme, tempo }); return k; }

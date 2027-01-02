@@ -19,7 +19,7 @@ function el(tag, eig = {}, ...kinder) {          // Texte landen immer als Text,
     if (k === "klasse") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
     else if (k === "stil") e.style.cssText = v; else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
   }
-  e.append(...kinder.filter(k => k != null && k !== false)); return e;
+  e.append(...kinder.flat().filter(k => k != null && k !== false));  return e;
 }
 function gr(b) {
   if (!b) return "–";
@@ -115,8 +115,11 @@ function inventar() {
   const feld = el("input", { type: "search", placeholder: "Suchen …", "aria-label": "Programme durchsuchen", value: Z.suche, oninput: ev => { Z.suche = ev.target.value; zeichne(); } });
   const sort = el("button", { klasse: "knopf", title: "Sortierung wechseln", onclick: () => { const k = Object.keys(SORT); Z.sortierung = k[(k.indexOf(Z.sortierung) + 1) % 3]; Ton.spiel("zeiger"); zeichne(); } });
   const eigen = el("button", { klasse: "knopf", title: "Blendet aus, was Linux Mint mitgebracht hat", onclick: () => { Z.nurEigene = !Z.nurEigene; Ton.spiel("zeiger"); zeichne(); } }, "Nur eigene");
+  const umschalten = e => { if (e.schutz) return; Z.mehr.has(e.id) ? Z.mehr.delete(e.id) : Z.mehr.add(e.id); Ton.spiel("zeiger"); haekchen(); };
+  function haekchen() { liste.querySelectorAll(".zeile").forEach(z => z.setAttribute("aria-checked", Z.mehr.has(z.dataset.id))); zeigDetail(); }
   function zeichne() {
     sort.textContent = "Nach " + SORT[Z.sortierung]; eigen.classList.toggle("aktiv", Z.nurEigene); eigen.setAttribute("aria-pressed", Z.nurEigene);
+    liste.classList.toggle("wahlbar", !!Z.mehr);
     const ohne = passend(false);
     kat.replaceChildren(...Object.entries(KAT).map(([k, [t, f]]) => {
       const n = k === "alle" ? ohne.length : ohne.filter(e => e.kategorie === k).length;
@@ -125,8 +128,8 @@ function inventar() {
     kern.wahl = Z.kat;
     const l = passend();
     if (!l.some(e => e.id === Z.wahl)) Z.wahl = l.length ? l[0].id : null;
-    liste.replaceChildren(...l.map(e => el("button", { klasse: "zeile" + (e.schutz ? " zu" : "") + (e.id === Z.wahl ? " an" : ""), "data-id": e.id, tabindex: "-1", onclick: () => waehl(e.id), ondblclick: () => vorschau(e) },
-      el("div", { klasse: "bild" }, bild(e)), el("span", { klasse: "name" }, e.name), el("span", { klasse: "marke", stil: `--q:${QUELLE[e.quelle][1]}` }, QUELLE[e.quelle][0]), el("span", { klasse: "gr" }, gr(e.groesse)))));
+    liste.replaceChildren(...l.map(e => el("button", { klasse: "zeile" + (e.schutz ? " zu" : "") + (e.id === Z.wahl ? " an" : ""), "data-id": e.id, tabindex: "-1", role: Z.mehr ? "checkbox" : false, "aria-checked": Z.mehr ? String(Z.mehr.has(e.id)) : false, onclick: () => { waehl(e.id); if (Z.mehr) umschalten(e); }, ondblclick: () => Z.mehr || vorschau(e) },
+      Z.mehr && !e.schutz && el("span", { klasse: "kasten" }), el("div", { klasse: "bild" }, bild(e)), el("span", { klasse: "name" }, e.name), el("span", { klasse: "marke", stil: `--q:${QUELLE[e.quelle][1]}` }, QUELLE[e.quelle][0]), el("span", { klasse: "gr" }, gr(e.groesse)))));
     if (!l.length) liste.append(el("div", { klasse: "leer" }, Z.suche ? `Nichts gefunden für „${Z.suche}“.` : "In diesem Fach liegt nichts."));
     zeigDetail();
   }
@@ -136,6 +139,12 @@ function inventar() {
     zeigDetail();
   }
   function zeigDetail() {
+    if (Z.mehr) {
+      const gewaehlt = Z.eintraege.filter(x => Z.mehr.has(x.id));
+      sammelKarte(detail, gewaehlt, { symbol: bild, groesse: e => e.groesse, weg: umschalten, alle: () => { passend().forEach(e => e.schutz || Z.mehr.add(e.id)); Ton.spiel("gut"); haekchen(); }, keine: () => { Z.mehr.clear(); Ton.spiel("zurueck"); haekchen(); },
+        fertig: () => { Z.mehr = null; Ton.spiel("zurueck"); zeichne(); }, los: () => vorschauViele(gewaehlt) });
+      return;
+    }
     const e = Z.eintraege.find(x => x.id === Z.wahl);
     if (!e) { detail.replaceChildren(el("div", { klasse: "leer" }, "Kein Programm ausgewählt.")); return; }
     hilfe(e.beschreibung || e.name);
@@ -144,7 +153,7 @@ function inventar() {
       el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, bild(e)), el("div", {}, el("h2", { klasse: e.name.split(" ").some(w => w.length > 11) ? "lang" : "" }, e.name), el("small", {}, KAT[e.kategorie][0]))),
       el("dl", { klasse: "angaben" }, ...[["Herkunft", QUELLE[e.quelle][0] + (e.vorinstalliert ? ", von Mint" : "")], ["Version", e.version || "–"], ["Größe", gr(e.groesse)], ["Stand", tag(e.datum)]].flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)])),
       el("div", {}, el("div", { klasse: "zwischen" }, "Installiert in"), ...e.orte.map(o => el("button", { klasse: "ort", title: "Im Dateimanager zeigen", onclick: () => oeffnen(o.pfad) }, el("b", {}, o.art), el("span", {}, kurz(o.pfad))))),
-      el("div", { klasse: "unten" }, e.schutz ? el("div", { klasse: "hinweis" }, "Geschützt: " + e.schutz + ".") : el("button", { klasse: "knopf los", onclick: () => vorschau(e) }, "Entfernen …")));
+      el("div", { klasse: "unten" }, e.schutz ? el("div", { klasse: "hinweis" }, "Geschützt: " + e.schutz + ".") : el("div", { klasse: "paar" }, el("button", { klasse: "knopf", title: "Mehrere Programme ankreuzen und zusammen entfernen", onclick: () => { Z.mehr = new Set([e.id]); Ton.spiel("gut"); zeichne(); } }, "Mehrere"), el("button", { klasse: "knopf los", onclick: () => vorschau(e) }, "Entfernen …"))));
   }
   inventar.taste = ev => {
     const l = passend(), i = l.findIndex(e => e.id === Z.wahl), k = Object.keys(KAT);
@@ -152,6 +161,7 @@ function inventar() {
     if (schritt && l.length) { waehl(l[Math.max(0, Math.min(l.length - 1, i + schritt))].id); return true; }
     if (ev.target === feld) { if (ev.key === "Escape") { Z.suche = feld.value = ""; feld.blur(); zeichne(); return true; } return false; }
     if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { Z.kat = k[(k.indexOf(Z.kat) + (ev.key === "ArrowLeft" ? -1 : 1) + k.length) % k.length]; Z.wahl = null; Ton.spiel("gut"); zeichne(); return true; }
+    if (Z.mehr) { if (ev.key === "Escape") { Z.mehr = null; Ton.spiel("zurueck"); zeichne(); return true; } if (ev.key === " " && !ev.target.closest("button:not(.zeile)") && i >= 0) { umschalten(l[i]); return true; } if (ev.key === "Delete" && Z.mehr.size) { vorschauViele(Z.eintraege.filter(x => Z.mehr.has(x.id))); return true; } return; }
     if ((ev.key === "Enter" && !ev.target.closest("button") || ev.key === "Delete") && i >= 0 && !l[i].schutz) { vorschau(l[i]); return true; }
     if (ev.key === "/" || ev.key === "f" && ev.ctrlKey) { feld.focus(); return true; }
   };
@@ -210,6 +220,22 @@ async function vorschau(e) {
     haken(false, "Endgültig löschen", "Ohne Haken wandern Einstellungen und Daten in den Papierkorb und lassen sich zurückholen.", "", "", n => { endgueltig = n; }),
     el("div", { klasse: "reihe" }, summe, ab, los));
   setze("normal");
+}
+
+/* Mehrere auf einmal: apt rechnet alles zusammen durch, deshalb genügt ein Passwort */
+async function vorschauViele(liste) {
+  if (vorschau.laeuft) return;
+  vorschau.laeuft = true; hilfe("Ich prüfe, was an deiner Auswahl alles hängt …"); let p, endgueltig = false;
+  try { p = await frag("plan_viele", { eintraege: liste.map(e => e.id) }); } catch (f) { meldung("Die Vorschau hat nicht geklappt", fehlertext(f)); return; } finally { vorschau.laeuft = false; }
+  const e = id => Z.eintraege.find(x => x.id === id), neben = p.pakete.filter(x => !x.ziel);
+  sammelVorschau({ hinweise: p.hinweise.concat(p.auch.length ? ["Verschwindet mit: " + p.auch.join(", ")] : []), ausgelassen: p.ausgelassen, laeuft: p.teile.filter(t => t.laeuft).map(t => t.name),
+    zusatz: neben.length > 0 && { text: `Dazu ${neben.length} ${neben.length === 1 ? "Baustein, den" : "Bausteine, die"} danach nichts mehr braucht: ` + neben.map(x => x.name).join(", "), groesse: neben.reduce((s, x) => s + x.groesse, 0) },
+    teile: p.teile.map(t => ({ id: t.eintrag, name: t.name, symbol: bild(e(t.eintrag)), bleibt: [], fest: [...t.pakete.map(x => ({ text: "Paket " + x.name, groesse: x.groesse })), ...t.programm.map(x => ({ text: "Programm", pfad: x.pfad, groesse: x.groesse }))],
+      reste: t.reste.map((r, nr) => ({ nr, text: r.text, pfad: r.pfad, groesse: r.groesse, stufe: r.geteilt ? "frage" : r.art === "daten" ? "alles" : "normal", gold: r.geteilt ? `Nutzt auch ${r.geteilt}` : r.art === "daten" ? "Kann Persönliches enthalten" : "" })) })) },
+  { knopf: "Entfernen", unten: haken(false, "Endgültig löschen", "Ohne Haken wandern Einstellungen und Daten in den Papierkorb und lassen sich zurückholen.", "", "", n => { endgueltig = n; }),
+    los: async auswahl => {
+      arbeiten(`${p.teile.length} Programme werden entfernt`);
+      try { const r = await frag("entfernen_viele", { plan: p.id, auswahl, endgueltig }); uebernehmen(r); Z.mehr = null; ergebnis(r.anzahl === 1 ? "1 Programm ist weg" : `${r.anzahl} Programme sind weg`, r, () => bereich("inventar")); } catch (f) { gescheitert(f); } } });
 }
 
 let arbeitsbild = null;

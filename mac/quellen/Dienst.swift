@@ -45,6 +45,7 @@ final class Auftraege {
     var eigenes: Eigenes
     let schloss = NSLock()
     var plan: Plan?
+    var sammelplan: Sammelplan?
     var funde: [Fund] = []
     var neues: Neues?
     let ereignis: (String, [String: Any]) -> Void
@@ -72,7 +73,7 @@ final class Auftraege {
     }
 
     /// Nach dem Entfernen: nur wirklich Verschwundenes austragen und die Summen neu bilden
-    func aufraeumenImInventar(weg id: String) {
+    func aufraeumenImInventar(_ id: String) {
         guard var i = inventar else { return }
         i.apps.removeAll { a in a.id == id && !a.orte.contains { ["Programm", "Spielordner"].contains($0.art) && gibtEs($0.pfad) } }
         for n in i.apps.indices {
@@ -126,8 +127,27 @@ final class Auftraege {
             plan = nil
             let e = try entfernen(app, p, auswahl: Set(a["auswahl"] as? [Int] ?? [])) { ereignis("arbeit", ["zeile": $0]) }
             notieren(app.name, e)
-            aufraeumenImInventar(weg: app.id)
+            aufraeumenImInventar(app.id)
             return uebersicht().merging(json(e) as? [String: Any] ?? [:]) { $1 }
+        case "plan_viele", "viele_beenden":
+            let ids = Set(a["programme"] as? [String] ?? []), apps = (inventar?.apps ?? []).filter { ids.contains($0.id) }
+            guard !apps.isEmpty else { throw Fehler(text: "Diese Programme kennt das Inventar nicht mehr. Scanne am besten neu.") }
+            if a["was"] as? String == "viele_beenden" { for x in apps { try beenden(x) } }
+            let s = planenViele(apps, vollzugriff: hatVollzugriff())
+            sammelplan = s
+            return json(s) as? [String: Any] ?? [:]
+        case "entfernen_viele":
+            guard schloss.try() else { throw Fehler(text: "Es läuft noch ein anderer Vorgang.") }
+            defer { schloss.unlock() }
+            guard let s = sammelplan, s.id == a["plan"] as? String, let wahl = a["auswahl"] as? [String: [Int]] else { throw Fehler(text: "Die Vorschau ist veraltet. Öffne sie bitte noch einmal.") }
+            sammelplan = nil
+            var weg: [String] = []
+            let e = entfernenViele(s, inventar?.apps ?? [], auswahl: wahl.mapValues { Set($0) }, { ereignis("arbeit", ["zeile": $0]) }) { app, r in
+                notieren(app.name, r)
+                weg.append(app.id)
+            }
+            weg.forEach(aufraeumenImInventar)
+            return uebersicht().merging(json(e) as? [String: Any] ?? [:]) { $1 }.merging(["ids": weg]) { $1 }
         case "spuren":
             guard schloss.try() else { throw Fehler(text: "Es läuft noch ein anderer Vorgang.") }
             defer { schloss.unlock() }
