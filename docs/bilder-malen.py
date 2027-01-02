@@ -19,7 +19,7 @@ SEITE = """<!DOCTYPE html><meta charset=utf-8><style>
 @font-face{font-family:Jersey;src:url(app/oberflaeche/schrift/jersey-15-latin-400-normal.woff2)}
 body{margin:0;font:700 20px Pixelify}canvas{display:block}</style><p>Äx</p>
 <script src="app/oberflaeche/bild.js"></script>
-<script src="mac/oberflaeche/kern.js"></script>
+<script src="app/oberflaeche/kern.js"></script>
 <script>
 Buehne.an = false;
 const flaeche = (b, h) => { const c = document.createElement("canvas"); c.style.cssText = `width:${b}px;height:${h}px`; document.body.append(c); return c; };
@@ -30,21 +30,24 @@ function schrift(g, text, x, y, gr, farbe, tiefen = []) {      // harte Pixelkan
   const ebene = f => { const e = leinwand(c.width, c.height), q = e.getContext("2d"); q.drawImage(c, 0, 0); q.globalCompositeOperation = "source-in"; q.fillStyle = f; q.fillRect(0, 0, e.width, e.height); return e; };
   tiefen.forEach((f, i) => g.drawImage(ebene(f), 0, y + tiefen.length - i)); g.drawImage(ebene(farbe), 0, y);
 }
-let stadt, werk = {};
+let stadt, kerne = {};
 function kopf(i, n) {
-  if (!stadt) { stadt = new Stadt(flaeche(1280, 420)); stadt.bauen(); stadt.b0 = luftschiff; }
-  const t = i / 10, p = i / n * 2 * Math.PI, g = stadt.c.getContext("2d");
-  const altes = luftschiff; luftschiff = (g, x, y, t) => altes(g, stadt.b * .73 + Math.sin(p) * 7, stadt.h * .47, p);   // schwebt auf der Stelle, damit die Schleife nicht springt
-  stadt.malen(t + 2); luftschiff = altes;
+  if (!stadt) { stadt = new Stadt(flaeche(1280, 420)); stadt.bauen(); }
+  const p = i / n * 2 * Math.PI, g = stadt.c.getContext("2d"), altes = luftschiff;
+  luftschiff = (g, x, y, t) => altes(g, stadt.b * .73 + Math.sin(p) * 7, stadt.h * .47, p);      // schwebt auf der Stelle, damit die Schleife nicht springt
+  stadt.malen(i / 10 + 2); luftschiff = altes;
   schrift(g, "Inventarium", stadt.b / 2, 30, 66, "#fff6d8", ["#1c0f22", "#7a4a1c", "#7a4a1c", "#d9a441", "#d9a441"]);
   return daten(stadt.c);
 }
-function szene(art, i) {
-  if (!werk[art]) { const c = flaeche(1040, 225); werk[art] = art === "lampe" ? new Stadt(c) : new Werkstatt(c, art !== "ruhe"); werk[art].art = art; werk[art].zahlen = { spiele: 9, internet: 12, grafik: 6, medien: 8, buero: 7, entwicklung: 4, bildung: 2, werkzeuge: 9, terminal: 14, system: 11, sonstiges: 3 }; }
-  const s = werk[art], T = { lampe: 4 * Math.PI, besen: 2 * Math.PI / 1.1, jubel: 4, ruhe: 9 }[art];
-  if (art === "ruhe") { const k = Object.keys(KAT).slice(1); s.wahl = k[Math.floor(i / 9) % 11]; s.x = s.ziel = s.b ? 17 + (Math.floor(i / 9) % 11) * 16 : 17; }
-  if (art === "besen") { let z = 7 + i; Math.random = () => (z = (z * 16807) % 2147483647) / 2147483647; }
-  s.malen(art === "jubel" ? i / 10 : (art === "lampe" ? i / 5 : i / 10) + 1); return daten(s.c);
+/* Vier Schritte mit dem Speicherkern: füllt sich, wechselt die Farbe, läuft ab, ruht */
+function szene(art, i, n) {
+  if (!kerne[art]) { const k = kerne[art] = new Speicherkern(flaeche(1040, 400)); k.ist = { scannen: 0, stoebern: .66, aufraeumen: .95, freuen: .42 }[art]; k.istP = k.ist * .6; }
+  const k = kerne[art], f = Object.keys(KAT).slice(1), t = i / n; let z = 31 + i * 11; Math.random = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  if (art === "scannen") { k.setzen(Math.min(.66, t * .9), Math.min(.4, t * .54)); k.wahl = f[Math.floor(t * 6)]; k.tempo = 4; }
+  if (art === "stoebern") { k.setzen(.66, .4); k.wahl = f[Math.floor(t * 11) % 11]; }
+  if (art === "aufraeumen") { const v = .95 - Math.min(.53, t * .75); k.setzen(v, v * .6); k.wahl = "spiele"; k.tempo = 5; }
+  if (art === "freuen") { k.setzen(.42, .25); k.wahl = "terminal"; k.tempo = 1.5; }
+  Buehne.an = true; k.malen(i / 10 + 1); Buehne.an = false; return daten(k.c);
 }
 let kern;
 function kernbild(i, n) {                                    // Speicherkern des Macs: Kristall wechselt durch die Kategorien
@@ -65,7 +68,6 @@ function knopf(text, b, zeiger) {                            // Rahmen grob, Sch
 }
 function kachel(name, farbe) { const c = leinwand(20, 20), g = c.getContext("2d"); rahmen(g, 20, 20); g.drawImage(zeichen(name, farbe), 4, 4); return daten(c); }
 function stein(farbe) { const c = leinwand(13, 16); kristall(c.getContext("2d"), 1, 1, farbe); return daten(c); }
-function kurbel() { const c = leinwand(40, 42), g = c.getContext("2d"); malKurbel(g, 18, 41, 1.5, "ruhe"); return daten(c); }
 </script>"""
 
 
@@ -98,18 +100,15 @@ def main():
                 alle[0].save(ZIEL / f"{name}.gif", save_all=True, append_images=alle[1:], duration=1000 // takt, loop=0, optimize=False, disposal=1)
 
             gif("kopf", "kopf(#i,#n)", 60, 2)
-            gif("schritt-scannen", "szene('lampe',#i)", 63, 2, 5)
-            gif("schritt-stoebern", "szene('ruhe',#i)", 99, 2)
-            gif("schritt-aufraeumen", "szene('besen',#i)", 57, 2)
-            gif("schritt-freuen", "szene('jubel',#i)", 40, 2)
-            gif("mac-kern", "kernbild(#i,#n)", 84, 3)
+            for name, n in (("scannen", 70), ("stoebern", 88), ("aufraeumen", 70), ("freuen", 60)):
+                gif("schritt-" + name, f"szene('{name}',#i,#n)", n, 3)
+            gif("speicherkern", "kernbild(#i,#n)", 84, 3)
             for name, text, breite, an in (("knopf-laden", "Herunterladen", 98, 1), ("knopf-ueben", "Gefahrlos üben", 88, 0), ("knopf-sprache", "English", 56, 0),
                                            ("knopf-laden-en", "Download", 80, 1), ("knopf-ueben-en", "Try it safely", 80, 0), ("knopf-sprache-en", "Deutsch", 56, 0)):
                 png(name, f"knopf({text!r},{breite},{an})", 1)
             for k in s.evaluate("Object.keys(KAT)"):
                 png(f"zeichen-{k}", f"kachel({k!r},KAT[{k!r}][1])", 4)
                 png(f"kristall-{k}", f"stein(KAT[{k!r}][1])", 3)
-            png("kurbel", "kurbel()", 5)
             chrome.close()
     finally:
         seite.unlink()

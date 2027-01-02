@@ -33,12 +33,12 @@ const fehlertext = f => typeof f === "string" ? f : f && f.text !== undefined ? 
 const QUELLE = { apt: ["Mint-Paket", "#9ff0b4"], flatpak: ["Flatpak", "#8fd0ff"], snap: ["Snap", "#ffb27a"], steam: ["Steam", "#b9c8ff"],
   launcher: ["Launcher", "#ffcf8f"], wine: ["Windows", "#ff9fb0"], appimage: ["AppImage", "#e5b8ff"], eigene: ["Von Hand", "#ffe08f"], webapp: ["Web-App", "#8ff0ea"] };
 const Z = { eintraege: [], kat: "alle", suche: "", sortierung: "name", nurEigene: false, wahl: null, bereich: "", einst: {}, heim: "", befreit: 0, geschafft: 0 };
-const stadt = new Stadt($("#titelbild")), scanstadt = new Stadt($("#scanbild")), werkstatt = new Werkstatt($("#werkstatt"));
-scanstadt.art = "lampe";
+const stadt = new Stadt($("#titelbild")), scankern = new Speicherkern($("#scanbild"), true), kern = new Speicherkern($("#kern"));
+scankern.tempo = 4;
 
 function zeig(id) {
   for (const s of ["titel", "suche", "haupt"]) $("#" + s).hidden = s !== id;
-  [[stadt, "titel"], [scanstadt, "suche"], [werkstatt, "haupt"]].forEach(([s, n]) => n === id ? Buehne.dazu(s) : Buehne.weg(s));
+  [[stadt, "titel"], [scankern, "suche"], [kern, "haupt"]].forEach(([s, n]) => n === id ? Buehne.dazu(s) : Buehne.weg(s));
 }
 function hilfe(t) { $("#hilfe").textContent = t; }
 
@@ -57,15 +57,12 @@ function zeiger(ort, knopf) {
 /* ---------- Titel ---------- */
 async function start() {
   const s = await frag("start"); Object.assign(Z, { einst: s.einstellungen, heim: s.heim, befreit: s.befreit, platte: s.platte, quellen: s.quellen, version: s.version, demo: s.demo });
-  anwenden(); zeig("titel");
-  $("#version").textContent = (s.demo ? "Übungsmodus · " : "") + "Version " + s.version;
-  const l = s.letzter;
-  menue($("#titelmenue"), [
-    { text: "System scannen", tun: scannen },
-    { text: l ? `Fortsetzen (${l.anzahl} Programme, ${tag(l.zeit)})` : "Fortsetzen (noch kein Inventar)", aus: !l, tun: async () => { uebernehmen(await frag("laden")); bereich("inventar"); } },
-    { text: "Beenden", tun: () => frag("beenden") }]);
-  $("#titelmenue button").focus(); $("#titelmenue button").classList.add("an");
+  anwenden();
   if (Z.einst.update_suche && !s.demo) frag("update_suchen").then(u => { Z.update = u; if (u.neu && Z.bereich) befehle(); }).catch(() => {});
+  if (s.letzter && s.letzter.anzahl) { Z.stand = s.letzter.zeit; uebernehmen(await frag("laden")); bereich("inventar"); return; }     // schon gescannt: direkt hinein
+  zeig("titel"); $("#version").textContent = (s.demo ? "Übungsmodus · " : "") + "Version " + s.version;
+  menue($("#titelmenue"), [{ text: "System scannen", tun: scannen }, { text: "Beenden", tun: () => frag("beenden") }]);
+  $("#titelmenue button").focus(); $("#titelmenue button").classList.add("an");
 }
 function anwenden() {
   document.documentElement.dataset.farbe = Z.einst.farbe; document.body.classList.toggle("ruhig", !Z.einst.bewegung);
@@ -74,15 +71,15 @@ function anwenden() {
 
 /* ---------- Scan ---------- */
 async function scannen() {
-  zeig("suche");
+  Object.assign(scankern, { ist: 0, istP: 0, belegt: 0, programme: 0, wahl: "" }); zeig("suche"); const bunt = ["terminal", "internet", "system", "spiele", "medien", "buero", "grafik", "entwicklung"];
   const zeilen = Z.quellen.map(t => el("div", { klasse: "balken" }, el("span", {}, t), el("div", { klasse: "rinne" }, el("i")), el("b", {}, "")));
   $("#scanliste").replaceChildren(...zeilen);
-  hoerer.scan = d => { const z = zeilen[d.nr]; z.offsetWidth; z.className = "balken " + (d.stand === "sucht" ? "laeuft" : "fertig"); if (d.stand === "fertig") { z.lastChild.textContent = d.anzahl; if (d.anzahl) Ton.spiel("fund"); } };
+  hoerer.scan = d => { scankern.wahl = bunt[d.nr % 8]; scankern.belegt = (d.nr + (d.stand === "sucht" ? .3 : 1)) / zeilen.length * .78; scankern.programme = scankern.belegt * .5; const z = zeilen[d.nr]; z.offsetWidth; z.className = "balken " + (d.stand === "sucht" ? "laeuft" : "fertig"); if (d.stand === "fertig") { z.lastChild.textContent = d.anzahl; if (d.anzahl) Ton.spiel("fund"); } };
   try {
     const r = await frag("scan"); await new Promise(f => setTimeout(f, 450));
-    uebernehmen(r); bereich("inventar");
+    Z.stand = Date.now() / 1000; uebernehmen(r); bereich("inventar");
     if (r.fehler.length) hilfe("Nicht lesbar war: " + r.fehler.join(", ") + ". Alles andere ist vollständig.");
-  } catch (f) { zeig("titel"); meldung("Der Scan hat nicht geklappt", fehlertext(f)); }
+  } catch (f) { Z.eintraege.length ? bereich("inventar") : zeig("titel"); meldung("Der Scan hat nicht geklappt", fehlertext(f)); }
 }
 function uebernehmen(r) { Z.eintraege = r.eintraege; Z.platte = r.platte; if (!Z.eintraege.some(e => e.id === Z.wahl)) Z.wahl = null; }
 
@@ -91,7 +88,6 @@ const BEREICHE = { inventar: "Inventar", spuren: "Spurensuche", chronik: "Chroni
 function befehle() {
   const n = Z.update && Z.update.neu;
   menue($("#befehle"), [...Object.entries(BEREICHE).map(([k, t]) => ({ text: t, tun: () => bereich(k) })), "-",
-    { text: "Neu scannen", tun: scannen },
     { text: n ? "Update da!" : "Update", klasse: n ? "neu" : "", tun: updateDialog }, "-", { text: "Beenden", tun: () => frag("beenden") }]);
   const i = Object.keys(BEREICHE).indexOf(Z.bereich); $("#befehle").children[i].classList.add("an");
 }
@@ -99,12 +95,8 @@ function bereich(k) { Z.bereich = k; zeig("haupt"); befehle(); werte(); ({ inven
 function stufe(b) { return 1 + Math.floor(Math.log2(1 + b / 1e9)); }
 function werte() {
   const p = Z.platte, voll = 1 - p.frei / p.gesamt;
-  $("#werte").replaceChildren(
-    el("dt", {}, "Freier Platz"), el("dd", {}, gr(p.frei)),
-    el("div", { klasse: "rinne platz" + (voll > .9 ? " knapp" : ""), title: Math.round(voll * 100) + " % belegt" }, el("i", { stil: `width:${voll * 100}%` })),
-    el("dt", {}, "Programme"), el("dd", {}, Z.eintraege.length),
-    el("dt", {}, "Ordnung"), el("dd", { title: "Steigt mit dem Platz, den du freiräumst" }, `Stufe ${stufe(Z.befreit)} · ${gr(Z.befreit) === "–" ? "0 GB" : gr(Z.befreit)} befreit`));
-  werkstatt.zahlen = {}; Z.eintraege.forEach(e => werkstatt.zahlen[e.kategorie] = (werkstatt.zahlen[e.kategorie] || 0) + 1);
+  const apps = Math.min(p.gesamt - p.frei, Z.eintraege.reduce((s, e) => s + e.groesse, 0)); kern.setzen(voll, apps / p.gesamt);
+  $("#werte").replaceChildren(...[["Frei", gr(p.frei)], ["Belegt", Math.round(voll * 100) + " %"], ["Programme", Z.eintraege.length], ["Ordnung", "Stufe " + stufe(Z.befreit)], ["Befreit", Z.befreit ? gr(Z.befreit) : "0 GB"]].flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)]));
 }
 
 /* ---------- Inventar ---------- */
@@ -130,7 +122,7 @@ function inventar() {
       const n = k === "alle" ? ohne.length : ohne.filter(e => e.kategorie === k).length;
       return el("button", { klasse: "zeile" + (k === Z.kat ? " an" : "") + (n ? "" : " zu"), onclick: () => { Z.kat = k; Z.wahl = null; Ton.spiel("gut"); zeichne(); } }, zeichen(k, f), el("span", {}, t), el("b", { klasse: "zahl" }, n));
     }));
-    werkstatt.wahl = Z.kat;
+    kern.wahl = Z.kat;
     const l = passend();
     if (!l.some(e => e.id === Z.wahl)) Z.wahl = l.length ? l[0].id : null;
     liste.replaceChildren(...l.map(e => el("button", { klasse: "zeile" + (e.schutz ? " zu" : "") + (e.id === Z.wahl ? " an" : ""), "data-id": e.id, tabindex: "-1", onclick: () => waehl(e.id), ondblclick: () => vorschau(e) },
@@ -174,7 +166,7 @@ let zuMachen = null, vorher = null;
 function dialog(...inhalt) { if ($("#schleier").hidden) vorher = document.activeElement; $("#dialog").replaceChildren(...inhalt.filter(Boolean)); $("#schleier").hidden = false; zuMachen = schliessen; const k = $("#dialog .fokus") || $("#dialog button"); if (k) k.focus(); }
 function schliessen() { $("#schleier").hidden = true; zuMachen = null; if (arbeitsbild) { Buehne.weg(arbeitsbild); arbeitsbild = null; } Ton.spiel("zurueck"); if (vorher && vorher.isConnected) vorher.focus(); }
 function meldung(titel, text) { Ton.spiel("nein"); dialog(el("h2", {}, titel), el("p", {}, text), el("div", { klasse: "reihe" }, el("button", { klasse: "knopf fokus", onclick: schliessen }, "Schließen"))); }
-function nochBeschaeftigt() { Ton.spiel("nein"); hilfe("Kurbel arbeitet noch. Bitte warte, bis er fertig ist."); const s = $("#arbeitstext"); if (s) s.textContent = "Bitte noch nicht schließen, gleich geschafft"; }
+function nochBeschaeftigt() { Ton.spiel("nein"); hilfe("Es wird noch aufgeräumt. Bitte warte einen Moment."); const s = $("#arbeitstext"); if (s) s.textContent = "Bitte noch nicht schließen, gleich geschafft"; }
 
 function haken(an, kopf, klein, rechts, gold, tun) {
   const k = el("button", { klasse: "haken", role: "checkbox", "aria-checked": String(an), onclick: () => { const n = k.getAttribute("aria-checked") !== "true"; k.setAttribute("aria-checked", n); Ton.spiel("zeiger"); tun(n); } },
@@ -184,7 +176,7 @@ function haken(an, kopf, klein, rechts, gold, tun) {
 
 async function vorschau(e) {
   if (e.schutz || vorschau.laeuft) return;
-  vorschau.laeuft = true; hilfe(`Kurbel prüft, was an ${e.name} alles hängt …`); let p;
+  vorschau.laeuft = true; hilfe(`Ich prüfe, was an ${e.name} alles hängt …`); let p;
   try { p = await frag("plan", { eintrag: e.id }); } catch (f) { meldung("Die Vorschau hat nicht geklappt", fehlertext(f)); return; } finally { vorschau.laeuft = false; }
   hilfe(e.beschreibung || e.name); Ton.spiel("gut");
   const kopf = el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, bild(e)), el("div", {}, el("h2", {}, e.name + " entfernen"), el("small", {}, QUELLE[e.quelle][0] + (e.version ? ", Version " + e.version : ""))));
@@ -221,10 +213,12 @@ async function vorschau(e) {
 }
 
 let arbeitsbild = null;
+/* Der Speicherkern im Dialog startet beim jetzigen Füllstand */
+function tank(c, tempo) { const k = new Speicherkern(c); Object.assign(k, { ist: kern.belegt, istP: kern.programme, belegt: kern.belegt, programme: kern.programme, wahl: kern.wahl, tempo }); return k; }
 function arbeiten(titel) {
   const c = el("canvas", { klasse: "arbeit" }), prot = el("div", { klasse: "protokoll" });
   dialog(el("h2", { id: "arbeitstext" }, titel), c, prot); zuMachen = null;
-  arbeitsbild = new Werkstatt(c, true); arbeitsbild.art = "besen"; Buehne.dazu(arbeitsbild);
+  arbeitsbild = tank(c, 5); Buehne.dazu(arbeitsbild);
   hoerer.arbeit = d => { prot.append(el("div", {}, d.zeile)); while (prot.children.length > 6) prot.firstChild.remove(); Ton.spiel("besen"); };
 }
 function ergebnis(titel, r, danach) {
@@ -237,26 +231,26 @@ function ergebnis(titel, r, danach) {
       el("span", {}, auf ? "Ordnung steigt!" : "Ordnung"), el("b", {}, "Stufe " + stufe(neu))),
     r.fehler.length ? el("div", { klasse: "rolle" }, el("div", { klasse: "hinweis warn" }, "Nicht entfernt: " + r.fehler.join(" · "))) : null,
     el("div", { klasse: "reihe" }, r.papierkorb ? el("button", { klasse: "knopf", onclick: () => frag("papierkorb") }, "Papierkorb öffnen") : null, el("button", { klasse: "knopf fokus", onclick: fertig }, "Weiter")));
-  zuMachen = fertig; arbeitsbild = new Werkstatt(c, true); arbeitsbild.art = "jubel"; Buehne.dazu(arbeitsbild);
+  zuMachen = fertig; arbeitsbild = tank(c, 2); const voll = 1 - r.platte.frei / r.platte.gesamt; arbeitsbild.setzen(voll, Math.min(voll, arbeitsbild.programme)); arbeitsbild.wahl = "terminal"; Buehne.dazu(arbeitsbild);
 }
 function gescheitert(f) { schliessen(); if (f && f.abgebrochen) { if (f.text) hilfe(f.text); } else meldung("Das hat nicht geklappt", fehlertext(f)); }
 
 async function entfernen(e, p, auswahl, endgueltig) {
-  arbeiten(`Kurbel räumt ${e.name} auf`);
+  arbeiten(`${e.name} wird entfernt`);
   try { const r = await frag("entfernen", { plan: p.id, auswahl, endgueltig }); uebernehmen(r); ergebnis(e.name + " ist weg", r, () => bereich("inventar")); }
   catch (f) { gescheitert(f); }
 }
 
 /* ---------- Spurensuche ---------- */
 async function spurenSeite() {
-  const rolle = el("div", { klasse: "rolle" }, el("div", { klasse: "leer" }, "Kurbel schnüffelt in allen Ecken …")), fuss = el("div", { klasse: "reihe" });
+  const rolle = el("div", { klasse: "rolle" }, el("div", { klasse: "leer" }, "Ich suche in allen Ecken …")), fuss = el("div", { klasse: "reihe" });
   hilfe("Hier findest du Überbleibsel von Programmen, die längst weg sind.");
   $("#buehne").className = ""; $("#buehne").replaceChildren(el("section", { klasse: "fenster seite" }, el("h2", {}, "Spurensuche"), rolle, fuss));
   let funde; try { ({ funde } = await frag("spuren")); } catch (f) { rolle.replaceChildren(el("div", { klasse: "leer" }, fehlertext(f))); return; }
   if (!rolle.isConnected) return;
   const wahl = new Set(); let endgueltig = false; const summe = el("div", { klasse: "summe" });
   const los = el("button", { klasse: "knopf los", onclick: async () => {
-    arbeiten("Kurbel fegt die Spuren weg");
+    arbeiten("Die Spuren werden entfernt");
     try { const r = await frag("spuren_weg", { auswahl: [...wahl], endgueltig }); ergebnis("Blitzblank!", r, () => bereich("spuren")); } catch (f) { gescheitert(f); } } }, "Aufräumen");
   const rechne = () => { los.disabled = !wahl.size; summe.replaceChildren(`${wahl.size} von ${funde.length} gewählt, etwa `, el("b", {}, gr([...wahl].reduce((s, i) => s + funde[i].groesse, 0)))); };
   rolle.replaceChildren(...funde.map((f, i) => { if (f.an) wahl.add(i); return haken(f.an, f.titel, [f.text, f.pfad && kurz(f.pfad)].filter(Boolean).join(" · "), f.groesse ? gr(f.groesse) : "", f.sorte === "daten" ? "Kann Persönliches enthalten" : "", n => { n ? wahl.add(i) : wahl.delete(i); rechne(); }); }));
@@ -279,6 +273,7 @@ function einstellungen() {
   const setz = async w => { Object.assign(Z.einst, w); anwenden(); Ton.spiel("gut"); einstellungen(); await frag("einstellen", { werte: w }); };
   const schalter = (k, t, u) => el("div", { klasse: "wahl" }, el("div", {}, t, el("small", {}, u)), ...[["An", true], ["Aus", false]].map(([n, w]) => el("button", { klasse: "knopf" + (Z.einst[k] === w ? " aktiv" : ""), "aria-pressed": String(Z.einst[k] === w), onclick: () => setz({ [k]: w }) }, n)));
   $("#buehne").className = ""; $("#buehne").replaceChildren(el("section", { klasse: "fenster seite" }, el("h2", {}, "Einstellungen"), el("div", { klasse: "rolle" },
+    el("div", { klasse: "wahl" }, el("div", {}, "System neu scannen", el("small", {}, Z.stand ? "Letzter Stand: " + new Date(Z.stand * 1000).toLocaleString("de-DE", { dateStyle: "long", timeStyle: "short" }) : "Noch nicht gescannt")), el("button", { klasse: "knopf aktiv", onclick: scannen }, "Neu scannen")),
     el("div", { klasse: "wahl" }, el("div", {}, "Fensterfarbe", el("small", {}, FARBEN_F[Z.einst.farbe] ? FARBEN_F[Z.einst.farbe][0] : "")), ...Object.entries(FARBEN_F).map(([k, [n, a, b]]) => el("button", { klasse: "farbe" + (Z.einst.farbe === k ? " aktiv" : ""), title: n, "aria-label": n, stil: `background:linear-gradient(150deg,${a},${b})`, onclick: () => setz({ farbe: k }) }))),
     schalter("ton", "Töne", "Kleine Klänge beim Auswählen und Aufräumen"), schalter("bewegung", "Bewegung", "Animationen; aus schont den Akku"), schalter("scanlinien", "Röhrenbildschirm", "Feine Linien wie am alten Fernseher"),
     schalter("update_suche", "Nach Updates sehen", "Fragt beim Start kurz bei GitHub nach"))));
@@ -295,7 +290,7 @@ async function updateDialog() {
   reihe.append(el("button", { klasse: "knopf los", onclick: () => einspielen("update_einspielen") }, "Installieren"));
 }
 async function einspielen(was) {
-  arbeiten("Kurbel bekommt neue Teile");
+  arbeiten("Das Update wird eingespielt");
   try { await frag(was); Ton.spiel("geschafft"); dialog(el("h2", {}, "Update installiert"), el("p", {}, "Inventarium startet jetzt neu."), el("div", { klasse: "reihe" }, el("button", { klasse: "knopf fokus", onclick: () => frag("neustart") }, "Neu starten"))); zuMachen = null; }
   catch (f) { gescheitert(f); }
 }

@@ -1,5 +1,5 @@
 "use strict";
-/* Alle Bilder entstehen hier aus Code: Kristalle, Zeichen, Kurbel und die Szenen. */
+/* Alle Bilder entstehen hier aus Code: Kristalle, Zeichen und die Stadt. Der Speicherkern wohnt in kern.js. */
 const KAT = {
   alle:        ["Alles", "#f3f4ff"],
   spiele:      ["Spiele", "#ff6b7d"],
@@ -79,73 +79,6 @@ function kristall(g, x, y, farbe, hell = 1) {
   document.documentElement.style.setProperty("--zeiger", `url(${c.toDataURL()})`);
 })();
 
-/* ---------- Kurbel, der kleine Werkstatt-Roboter ---------- */
-const FARBEN = { k: "#22131a", H: "#ffe9ad", L: "#efb65e", B: "#cb8238", S: "#8b4c25", D: "#5d2f1e", r: "#8e1f35", R: "#d83c4c", P: "#ff8078",
-  e: "#0b2c3e", E: "#123f55", g: "#86efa0", G: "#3aa86a", t: "#5c6480", T: "#8f9ab8", W: "#d5def0", n: "#343a55" };
-const KURBEL = [
-  ".......kkkk.......", "......kgggGk......", ".......kGGk.......", "........kn........", "........kT........",
-  "....kkkkkkkkkk....", "..kkLHHHHLLBBSkk..", ".kLHHHLLLLBBBBSSk.", ".kLHkkkkkkkkkkBSk.", "kLHkeeeeeeeeeEkSSk",
-  "kLLkeeeeeeeeEEkSDk", "kLBkeeeeeeeeEEkSDk", "kLBkeeeeeeeEEEkSDk", "kLBkeeeeeeEEEEkSDk", ".kBBkkkkkkkkkkBSk.",
-  ".kBBBBBBBBSSSSSDk.", "..kkRPPRRRRRRrkk..", ".kRPRRRRRRRRRrrrk.", "..kkkrRRRrrrkkk...", "..kLHLkrRkBBBSk...",
-  ".kLHLLkrrkBBBSSk..", ".kLLBBBkkBWWBSDk..", ".kLBBBBBBBWWSSDk..", ".kBBBBBBBSSSSDDk..", "..kSSSSSSSDDDDk...",
-  "...kkkkkkkkkkk....", ".....kTtttnk......"];
-const _kurbel = (() => {
-  const c = leinwand(18, 27), g = c.getContext("2d");
-  KURBEL.forEach((z, y) => [...z].forEach((p, x) => { if (FARBEN[p]) { g.fillStyle = FARBEN[p]; g.fillRect(x, y, 1, 1); } }));
-  return c;
-})();
-
-/* x,y = Mitte unten. art: ruhe | gehen | lampe | besen | jubel */
-function malKurbel(g, x, y, t, art = "ruhe", links = false) {
-  const wipp = art === "jubel" ? Math.abs(Math.round(Math.sin(t * 9) * 5)) : Math.round(Math.sin(t * (art === "ruhe" ? 2.4 : 9)) * .7);
-  g.save();
-  g.translate(Math.round(x), Math.round(y));
-  g.fillStyle = "#0006"; g.fillRect(-8, -1, 16, 2);
-  if (links) g.scale(-1, 1);
-  // Rad
-  const ry = art === "jubel" ? -wipp : 0;
-  g.fillStyle = FARBEN.k; g.fillRect(-4, -9 + ry, 8, 9); g.fillRect(-5, -8 + ry, 10, 7);
-  g.fillStyle = FARBEN.t; g.fillRect(-4, -8 + ry, 8, 7);
-  g.fillStyle = FARBEN.W;
-  const w = art === "ruhe" ? 0 : Math.floor(t * 12) % 4;
-  [[0, -3], [2, 0], [0, 2], [-3, 0]].forEach(([dx, dy], i) => { if (i % 2 === w % 2) g.fillRect(dx, dy - 5 + ry, 1, 2); });
-  g.fillStyle = FARBEN.k; g.fillRect(-1, -6 + ry, 2, 2);
-  const oy = -35 - wipp + (art === "jubel" ? 0 : 1);
-  // hinterer Arm
-  g.fillStyle = FARBEN.k; g.fillRect(-11, oy + 20, 4, 7); g.fillStyle = FARBEN.S; g.fillRect(-10, oy + 21, 2, 5);
-  g.drawImage(_kurbel, -9, oy);
-  // Auge: zwinkert ab und zu
-  const zu = (t % 4.3) < .13, blick = art === "ruhe" ? [0, 1, 1, 0, -1, 0][Math.floor(t / 1.3) % 6] : 1;
-  if (art === "jubel") {
-    g.fillStyle = "#8ff3ff"; [[-4, 1], [-3, 0], [-2, 1], [1, 1], [2, 0], [3, 1]].forEach(([a, b]) => g.fillRect(a, oy + 10 + b, 1, 2));
-  } else if (zu) { g.fillStyle = "#8ff3ff"; g.fillRect(-4, oy + 12, 2, 1); g.fillRect(2, oy + 12, 2, 1); }
-  else for (const a of [-4, 1]) {
-    g.fillStyle = "#4cc9e8"; g.fillRect(a + blick, oy + 10, 3, 4);
-    g.fillStyle = "#d9fbff"; g.fillRect(a + blick, oy + 10, 2, 2);
-  }
-  // vorderer Arm samt Werkzeug
-  const arm = (ax, ay, ex, ey) => {
-    const n = Math.max(Math.abs(ex - ax), Math.abs(ey - ay));
-    for (const [f, d] of [[FARBEN.k, 4], [FARBEN.L, 2]]) for (let i = 0; i <= n; i++) {
-      g.fillStyle = f; g.fillRect(Math.round(ax + (ex - ax) * i / n) - d / 2, Math.round(ay + (ey - ay) * i / n) - d / 2, d, d);
-    }
-  };
-  if (art === "besen") {
-    const s = Math.round(Math.sin(t * 9) * 4);
-    g.fillStyle = "#3b2012"; for (let i = 0; i < 24; i++) g.fillRect(Math.round(10 + s * i / 24), -28 + i, 3, 1);
-    g.fillStyle = "#b5793d"; for (let i = 0; i < 24; i++) g.fillRect(Math.round(10 + s * i / 24) + 1, -28 + i, 1, 1);
-    for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? "#e8c15a" : "#b98a2c"; g.fillRect(7 + s + i, -6, 1, 5 + (i % 3 === 0 ? 1 : 0)); }
-    g.fillStyle = "#a02c3c"; g.fillRect(7 + s, -7, 9, 2);
-    arm(6, oy + 21, 11 + Math.round(s / 3), -18);
-  } else if (art === "lampe") {
-    arm(6, oy + 21, 13, oy + 18);
-    g.fillStyle = FARBEN.k; g.fillRect(11, oy + 18, 7, 9); g.fillStyle = "#ffe78a"; g.fillRect(12, oy + 20, 5, 6);
-    g.fillStyle = "#fff"; g.fillRect(13, oy + 21, 2, 3); g.fillStyle = FARBEN.S; g.fillRect(11, oy + 18, 7, 1);
-  } else if (art === "jubel") arm(6, oy + 21, 11, oy + 11);
-  else { arm(6, oy + 21, 8, oy + 26); }
-  g.restore();
-}
-
 /* ---------- Szenen ---------- */
 function zufall(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 
@@ -192,9 +125,9 @@ function luftschiff(g, x, y, t) {
   g.fillStyle = "#cfd6ee"; const p = Math.floor(t * 14) % 2; g.fillRect(x + 31, y + (p ? 10 : 12), 1, p ? 6 : 2);
 }
 
-/* Titel und Scan: Dachterrasse über der nächtlichen Stadt */
+/* Titel: Dachterrasse über der nächtlichen Stadt */
 class Stadt {
-  constructor(c) { this.c = c; this.art = "ruhe"; }
+  constructor(c) { this.c = c; }
   bauen() {
     const r = this.c.getBoundingClientRect(), f = Math.max(2, Math.round(r.height / 210));
     const b = Math.ceil(r.width / f), h = Math.ceil(r.height / f);
@@ -245,85 +178,9 @@ class Stadt {
       const x = (i * 97 + Math.sin(t * .6 + i) * 9) % b, y = boden - ((t * (5 + i % 5) + i * 31) % 90);
       g.fillStyle = y < boden - 60 ? "#3c8f86" : "#86efa0"; g.fillRect(x | 0, y | 0, 1, 1);
     }
-    const kx = this.art === "lampe" ? (b * .5 + Math.sin(t * .5) * b * .26) : b * .245, links = this.art === "lampe" && Math.cos(t * .5) < 0;
-    if (this.art === "lampe") { const d = links ? -1 : 1; g.fillStyle = "#ffe78a1c"; for (let i = 0; i < 46; i++) g.fillRect(kx + d * (14 + i) | 0, h - 27 - i * .5 | 0, 1, 6 + i | 0); }
-    if (!this.ohneFigur) malKurbel(g, kx, h - 10, t, this.art, links);
     const ky = h - 31 + Math.sin(t * 2) * 2; // schwebender Kristall auf der Kiste
     g.fillStyle = "#86efa022"; g.fillRect(b * .13 + 24 | 0, ky - 15 | 0, 13, 19); g.fillRect(b * .13 + 21 | 0, ky - 11 | 0, 19, 11);
     kristall(g, b * .13 + 25 | 0, ky - 13 | 0, "#86efa0");
-  }
-}
-
-/* Leiste unten: Werkstatt mit einem Kristall je Kategorie. Je mehr darin steckt, desto heller. */
-class Werkstatt {
-  constructor(c, klein) { this.c = c; this.art = "ruhe"; this.zahlen = {}; this.staub = []; this.klein = klein; this.x = 60; this.ziel = 60; }
-  bauen() {
-    const r = this.c.getBoundingClientRect(), f = Math.max(2, Math.round(r.height / 62)), b = Math.ceil(r.width / f), h = Math.ceil(r.height / f);
-    if (this.b === b && this.h === h) return;
-    Object.assign(this, { b, h }); this.c.width = b; this.c.height = h;
-    const s = this.still = leinwand(b, h), g = s.getContext("2d"), z = zufall(13);
-    for (let y = 0; y < h; y += 5) for (let x = -(y / 5 % 2) * 6; x < b; x += 12) {
-      const d = z(); g.fillStyle = d < .12 ? "#3a2f58" : d < .25 ? "#272048" : "#2e2650"; g.fillRect(x, y, 11, 4);
-      g.fillStyle = "#413561"; g.fillRect(x, y, 11, 1); g.fillStyle = "#1a1536"; g.fillRect(x, y + 4, 12, 1); g.fillRect(x + 11, y, 1, 5);
-    }
-    // Rohre mit Messuhr
-    g.fillStyle = "#3a1f22"; g.fillRect(0, 2, b, 5); g.fillStyle = "#a75f3a"; g.fillRect(0, 3, b, 3); g.fillStyle = "#e9a765"; g.fillRect(0, 3, b, 1);
-    for (let x = 18; x < b; x += 64) { g.fillStyle = "#3a1f22"; g.fillRect(x, 1, 5, 7); g.fillStyle = "#c98050"; g.fillRect(x + 1, 2, 3, 5); }
-    // Fenster
-    const fx = b - 46; g.fillStyle = "#2a1620"; g.fillRect(fx, 11, 34, 27); g.fillStyle = "#151a52"; g.fillRect(fx + 2, 13, 30, 23);
-    g.fillStyle = "#4a2f72"; g.fillRect(fx + 2, 27, 30, 9); g.fillStyle = "#14102f"; [[2, 8], [9, 13], [16, 6], [22, 11], [27, 7]].forEach(([a, k]) => g.fillRect(fx + a, 36 - k, 6, k));
-    g.fillStyle = "#ffd66b"; [[11, 26], [13, 30], [24, 29], [4, 31]].forEach(([a, k]) => g.fillRect(fx + a, k, 1, 1)); g.fillStyle = "#fff1cf"; g.fillRect(fx + 23, 16, 4, 4);
-    g.fillStyle = "#8a5638"; g.fillRect(fx + 16, 13, 2, 23); g.fillRect(fx + 2, 24, 30, 1); g.fillStyle = "#b87a4c"; g.fillRect(fx - 2, 38, 38, 3);
-    // Regal
-    this.regal = 34;
-    if (!this.klein) { g.fillStyle = "#2a1620"; g.fillRect(8, this.regal, Math.min(b - 66, 16 * 11 + 8), 5); g.fillStyle = "#a8683a"; g.fillRect(8, this.regal, Math.min(b - 66, 16 * 11 + 8), 3); g.fillStyle = "#e0a25e"; g.fillRect(8, this.regal, Math.min(b - 66, 16 * 11 + 8), 1); }
-    if (!this.klein && b > 330) this.einrichten(g, b, h);
-    // Holzboden
-    g.fillStyle = "#20131f"; g.fillRect(0, h - 11, b, 11);
-    for (let x = 0; x < b; x += 30) { g.fillStyle = "#6e4634"; g.fillRect(x, h - 10, 29, 4); g.fillStyle = "#936046"; g.fillRect(x, h - 10, 29, 1); g.fillStyle = "#57352c"; g.fillRect(x - 14, h - 5, 29, 5); g.fillStyle = "#7b4f3c"; g.fillRect(x - 14, h - 5, 29, 1); }
-  }
-  /* Werkbank, Werkzeugwand, Karte und Fässer */
-  einrichten(g, b, h) {
-    const q = (f, x, y, w, k) => { g.fillStyle = f; g.fillRect(x, y, w, k); }, u = h - 10;
-    const x = 206;
-    q("#2a1620", x, 11, 62, 21); q("#5b3a3a", x + 1, 12, 60, 19); q("#6f4a44", x + 1, 12, 60, 1);       // Lochwand
-    for (let i = 0; i < 60; i += 4) for (let j = 2; j < 18; j += 4) q("#472b30", x + 2 + i, 12 + j, 1, 1);
-    q("#d5def0", x + 6, 14, 5, 3); q("#8f9ab8", x + 7, 17, 3, 2); q("#b5793d", x + 8, 19, 1, 9);          // Hammer
-    q("#d5def0", x + 17, 14, 2, 3); q("#d5def0", x + 21, 14, 2, 3); q("#b7c3d9", x + 18, 17, 4, 2); q("#8f9ab8", x + 19, 19, 2, 9); // Schlüssel
-    q("#d83c4c", x + 30, 20, 3, 8); q("#d5def0", x + 31, 14, 1, 6);                                       // Schraubendreher
-    q("#ffd66b", x + 38, 19, 3, 9); q("#8f9ab8", x + 39, 14, 1, 5);
-    for (let i = 0; i < 12; i++) q(i % 2 ? "#8f9ab8" : "#d5def0", x + 46 + i, 20 + (i % 2), 1, 3); q("#b5793d", x + 46, 16, 5, 4); // Säge
-    const y = u - 15;                                                                                     // Werkbank
-    q("#2a1620", x - 2, y, 66, 5); q("#a8683a", x - 2, y, 66, 3); q("#e0a25e", x - 2, y, 66, 1);
-    for (const k of [x + 1, x + 56]) { q("#2a1620", k, y + 4, 5, 11); q("#7d4a2c", k + 1, y + 4, 3, 11); }
-    q("#4b2c24", x + 6, y + 9, 50, 2); q("#8a5638", x + 20, y + 5, 20, 5); q("#ffd66b", x + 29, y + 7, 2, 1);
-    q("#22131a", x + 5, y - 7, 11, 7); q("#8f9ab8", x + 6, y - 6, 9, 5); q("#86efa0", x + 7, y - 5, 5, 3); // Messgerät
-    q("#d83c4c", x + 13, y - 5, 1, 1); q("#22131a", x + 25, y - 3, 12, 3); q("#cb8238", x + 26, y - 2, 10, 2); q("#ffe9ad", x + 26, y - 2, 4, 1);
-    q("#22131a", x + 48, y - 9, 1, 9); q("#d83c4c", x + 43, y - 11, 8, 3); q("#ffe78a", x + 44, y - 8, 6, 1); q("#ffe78a22", x + 41, y - 7, 12, 7); // Lampe
-    const fass = (k, f, d) => { q("#22131a", k, u - 17, 14, 18); q(f, k + 1, u - 16, 12, 16); q(d, k + 9, u - 16, 4, 16); q("#ffffff55", k + 3, u - 16, 1, 16); q("#3a2a2f", k, u - 13, 14, 2); q("#3a2a2f", k, u - 5, 14, 2); };
-    if (b > 380) { fass(x + 76, "#3f8f7a", "#256355"); fass(x + 91, "#b0533f", "#7a3030"); q("#22131a", x + 84, u - 31, 14, 14); q("#a8683a", x + 85, u - 30, 12, 12); q("#d69550", x + 85, u - 30, 12, 2); q("#6e3f28", x + 85, u - 25, 12, 1); }
-  }
-  malen(t) {
-    this.bauen();
-    const g = this.c.getContext("2d"), { b, h } = this, dt = Math.min(.1, t - (this.alt || t)); this.alt = t;
-    g.drawImage(this.still, 0, 0);
-    if (!this.klein) Object.keys(KAT).slice(1).forEach((k, i) => {
-      const n = this.zahlen[k] || 0, x = 12 + i * 16; if (x > b - 70) return;
-      const hell = n ? Math.min(1, .62 + Math.log10(n + 1) * .25) : .14, wahl = this.wahl === k, y = this.regal - 15 - (wahl ? 3 + Math.round(Math.sin(t * 5)) : 0);
-      if (n) { g.fillStyle = KAT[k][1] + (wahl ? "50" : "1e"); g.fillRect(x - 1, y - 1, 13, 15); g.fillRect(x - 3, y + 2, 17, 9); }
-      kristall(g, x, y, KAT[k][1], hell);
-    });
-    if (this.art === "besen") {
-      const m = b * .5 + Math.sin(t * 1.1) * b * .28, links = Math.cos(t * 1.1) < 0;
-      if (Math.random() < .5) this.staub.push([m + (links ? -16 : 16), h - 5, Math.random() * 1.4 * (links ? -1 : 1), -Math.random() * 1.4, 1, Math.random() < .2]);
-      this.staub = this.staub.filter(s => { s[0] += s[2]; s[1] += s[3]; s[3] += .03; s[4] -= .03; g.fillStyle = s[5] ? "#86efa0" : "#cdb9a4"; if (s[4] > .2) g.fillRect(s[0] | 0, s[1] | 0, s[4] > .6 ? 2 : 1, s[4] > .6 ? 2 : 1); return s[4] > 0; });
-      malKurbel(g, m, h - 2, t, "besen", links); return;
-    }
-    if (this.art === "jubel") { malKurbel(g, b / 2, h - 2, t, "jubel"); for (let i = 0; i < 18; i++) { g.fillStyle = Object.values(KAT)[i % 11 + 1][1]; g.fillRect((i * 53 + t * 6) % b | 0, (i * 29 + t * 22) % h | 0, 2, 2); } return; }
-    if (Math.abs(this.ziel - this.x) < 2) { if (t > (this.warte || 0)) { this.ziel = 20 + Math.random() * (b - 40); this.warte = t + 5 + Math.random() * 7; } }
-    const weg = this.ziel - this.x, geht = Math.abs(weg) >= 2;
-    if (geht) this.x += Math.sign(weg) * Math.min(Math.abs(weg), 24 * dt);
-    malKurbel(g, this.x, h - 2, t, geht ? "gehen" : "ruhe", geht && weg < 0);
   }
 }
 
@@ -338,4 +195,6 @@ const Buehne = {
   },
 };
 requestAnimationFrame(Buehne.lauf);
+/* Ohne Bewegung steht das Bild still, muss Füllstand und Farbe aber trotzdem zeigen */
+setInterval(() => { if (!Buehne.an) Buehne.szenen.forEach(s => s.malen(1)); }, 400);
 addEventListener("resize", () => Buehne.szenen.forEach(s => s.malen(performance.now() / 1000)));

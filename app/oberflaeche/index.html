@@ -16,23 +16,23 @@
 
 <section id="suche" class="schirm" hidden>
   <canvas id="scanbild"></canvas>
-  <div class="fenster scanfenster"><h2>Kurbel durchsucht dein System</h2><div id="scanliste"></div></div>
+  <div class="fenster scanfenster"><h2>Dein System wird durchsucht</h2><div id="scanliste"></div></div>
 </section>
 
 <section id="haupt" class="schirm" hidden>
   <div id="hilfe" class="fenster" aria-live="polite"></div>
-  <nav id="befehle" class="fenster menue" aria-label="Bereiche"></nav>
+  <div id="seite">
+    <nav id="befehle" class="fenster menue" aria-label="Bereiche"></nav>
+    <section class="fenster kern" aria-label="Speicher"><canvas id="kern"></canvas><dl class="werte" id="werte"></dl></section>
+  </div>
   <main id="buehne"></main>
-  <footer id="leiste">
-    <div class="fenster szene"><canvas id="werkstatt"></canvas></div>
-    <div class="fenster werte" id="werte"></div>
-  </footer>
 </section>
 
 <div id="schleier" hidden><div id="dialog" class="fenster" role="dialog" aria-modal="true"></div></div>
 <div id="scanlinien" hidden></div>
 <script src="ton.js"></script>
 <script src="bild.js"></script>
+<script src="kern.js"></script>
 <script src="haupt.js"></script>
 </body>
 </html>

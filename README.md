@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: eine Stadt bei Nacht, ein Luftschiff, und auf der Dachterrasse wartet ein kleiner Roboter neben einem leuchtenden Kristall" width="100%"></p>
+<p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: eine Stadt bei Nacht, ein Luftschiff vor dem Mond und ein leuchtender Kristall auf einer Dachterrasse" width="100%"></p>
 
 <p align="center"><b>Scannen, stöbern, aufräumen:<br>Sieh nach, was auf deinem Linux Mint wohnt, und verabschiede, was weg kann.<br>Jetzt auch als Vorschau für den Mac.</b></p>
 
@@ -10,7 +10,7 @@
 
 Irgendwann weiß niemand mehr, was alles auf dem Rechner liegt. Ein Spiel, das du einmal gestartet hast. Ein Programm, das nur für ein einziges Bild gebraucht wurde. Und dazwischen Ordner von Sachen, die es längst nicht mehr gibt.
 
-**Inventarium** macht daraus ein Inventar wie in einem alten Konsolen-Rollenspiel: blaue Menüfenster, ein Zeiger aus Kristall und ein kleiner Roboter namens Kurbel, der den Besen schon in der Hand hat.
+**Inventarium** macht daraus ein Inventar wie in einem alten Konsolen-Rollenspiel: blaue Menüfenster, ein Zeiger aus Kristall und der **Speicherkern**, eine alte Maschine mit Glastank, die dir zeigt, wie voll es ist.
 
 <table>
 <tr>
@@ -31,24 +31,26 @@ Irgendwann weiß niemand mehr, was alles auf dem Rechner liegt. Ein Spiel, das d
 <a href="#mac">Mac</a> ·
 <a href="#quelltext">Quelltext</a></p>
 
-<h2 id="ablauf"><img src="docs/bilder/kristall-terminal.png" height="24" alt=""> Ein Abend mit Kurbel</h2>
+<h2 id="ablauf"><img src="docs/bilder/kristall-terminal.png" height="24" alt=""> So läuft es</h2>
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/bilder/schritt-scannen.gif" alt="Kurbel leuchtet mit einer Laterne die Dachterrasse ab" width="100%"><br><b>Scannen.</b> Ein Knopf, und Kurbel zieht mit der Laterne los. Er schaut in jede Ecke, in der Programme wohnen können.</td>
-<td width="50%" valign="top"><img src="docs/bilder/schritt-stoebern.gif" alt="Kurbel steht in der Werkstatt vor dem Regal mit elf Kristallen" width="100%"><br><b>Stöbern.</b> Alles liegt sortiert im Regal. Je mehr in einer Kategorie steckt, desto heller leuchtet ihr Kristall.</td>
+<td width="50%" valign="top"><img src="docs/bilder/schritt-scannen.gif" alt="Der Tank füllt sich, der Kristall dreht sich und wechselt die Farbe" width="100%"><br><b>Scannen.</b> Ein Knopf, und die Maschine läuft an. Sie schaut in jede Ecke, in der Programme wohnen können. Danach startet Inventarium immer direkt mit diesem Stand.</td>
+<td width="50%" valign="top"><img src="docs/bilder/schritt-stoebern.gif" alt="Der Kristall wechselt durch elf Farben" width="100%"><br><b>Stöbern.</b> Alles liegt sortiert in elf Kategorien. Der Kristall nimmt die Farbe der Kategorie an, in der du gerade bist.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/bilder/schritt-aufraeumen.gif" alt="Kurbel fegt mit dem Besen" width="100%"><br><b>Aufräumen.</b> Du siehst vorher genau, was geht und was bleibt. Erst dann wird gefegt.</td>
-<td width="50%" valign="top"><img src="docs/bilder/schritt-freuen.gif" alt="Kurbel springt im Konfetti" width="100%"><br><b>Freuen.</b> Der freie Platz wird gezählt, und deine Ordnung steigt auf. Kurbel springt jedes Mal.</td>
+<td width="50%" valign="top"><img src="docs/bilder/schritt-aufraeumen.gif" alt="Der Pegel sinkt, die Flüssigkeit wird von Rot über Gelb zu Grün" width="100%"><br><b>Aufräumen.</b> Du siehst vorher genau, was geht und was bleibt. Mit jedem Programm sinkt der Pegel.</td>
+<td width="50%" valign="top"><img src="docs/bilder/schritt-freuen.gif" alt="Der Tank ruht, die Flüssigkeit leuchtet grün" width="100%"><br><b>Durchatmen.</b> Grün heißt: Platz genug. Der freie Platz wird gezählt, und deine Ordnung steigt auf.</td>
 </tr>
 </table>
+
+Die Flüssigkeit steht so hoch, wie deine Platte belegt ist, die hellere Schicht unten sind deine Programme. Ab 80 Prozent wird sie gelb, ab 92 Prozent rot.
 
 <h2 id="inventar"><img src="docs/bilder/kristall-internet.png" height="24" alt=""> Was wohnt hier eigentlich?</h2>
 
 Zu jedem Programm stehen Herkunft, Version, Größe und Datum da, und vor allem, **wo** es liegt. Ein Klick auf den Ort öffnet den Ordner. Du kannst suchen, nach Größe sortieren oder alles ausblenden, was Mint selbst mitgebracht hat.
 
-<p align="center"><img src="docs/bilder/app-inventar.png" alt="Das Inventar: links die Kategorien, in der Mitte die Programme, rechts die Einzelheiten, unten Kurbels Werkstatt" width="100%"></p>
+<p align="center"><img src="docs/bilder/app-inventar.png" alt="Das Inventar: links die Kategorien, in der Mitte die Programme, rechts die Einzelheiten, rechts unten der Speicherkern" width="100%"></p>
 
 <table>
 <tr>
@@ -67,10 +69,10 @@ Zu jedem Programm stehen Herkunft, Version, Größe und Datum da, und vor allem,
 </table>
 
 <details>
-<summary><b>Wo Kurbel überall nachsieht</b></summary>
+<summary><b>Wo Inventarium überall nachsieht</b></summary>
 <br>
 
-| Fundort | Was er findet | Entfernen |
+| Fundort | Was dort gefunden wird | Entfernen |
 |---|---|---|
 | **Linux Mint** | alles aus der Anwendungsverwaltung, von `apt` und aus `.deb`-Dateien, auch Programme nur für das Terminal | ja |
 | **Flatpak** | Programme für alle oder nur für dich | ja |
@@ -87,7 +89,7 @@ Zu jedem Programm stehen Herkunft, Version, Größe und Datum da, und vor allem,
 
 <h2 id="entfernen"><img src="docs/bilder/kristall-spiele.png" height="24" alt=""> Weg damit, aber richtig</h2>
 
-Die meisten Programme lassen etwas liegen, wenn sie gehen. Kurbel sucht Zwischenspeicher, Einstellungen und Verknüpfungen gleich mit und legt dir alles einzeln vor.
+Die meisten Programme lassen etwas liegen, wenn sie gehen. Inventarium sucht Zwischenspeicher, Einstellungen und Verknüpfungen gleich mit und legt dir alles einzeln vor.
 
 <p align="center"><img src="docs/bilder/app-vorschau.png" alt="Die Vorschau: drei Stufen, darunter jeder Rückstand mit Ordner und Größe zum Ankreuzen" width="100%"></p>
 
@@ -107,21 +109,12 @@ Manche Programme sind seit Jahren fort, nur ihre Ordner haben es nicht mitbekomm
 
 Und weil man später doch gern nachsieht, was man da eigentlich gelöscht hat, schreibt die **Chronik** alles mit.
 
-<h2 id="sicher"><img src="docs/bilder/kristall-buero.png" height="24" alt=""> Was Kurbel nicht anfasst</h2>
-
-<table>
-<tr>
-<td width="170" align="center" valign="middle"><img src="docs/bilder/kurbel.png" width="130" alt="Kurbel, der kleine Werkstatt-Roboter"></td>
-<td valign="top">
+<h2 id="sicher"><img src="docs/bilder/kristall-buero.png" height="24" alt=""> Was unangetastet bleibt</h2>
 
 - **Das System:** Kernel, Treiber, Verschlüsselung, Netzwerk und die Mint-Oberfläche sind gesperrt.
-- **Alles, was du nicht gesehen hast:** Entfernt wird genau das, was in der Vorschau stand. Haben sich die Pakete inzwischen geändert, bricht Kurbel ab.
+- **Alles, was du nicht gesehen hast:** Entfernt wird genau das, was in der Vorschau stand. Haben sich die Pakete inzwischen geändert, bricht Inventarium ab.
 - **Dein Passwort:** Danach fragt Mint selbst, nicht Inventarium.
 - **Deine Daten im Netz:** Die App schickt nichts über dich weg. Sie fragt nur bei GitHub, ob es etwas Neues gibt, und auch das lässt sich abschalten.
-
-</td>
-</tr>
-</table>
 
 Einstellungen und Daten landen im **Papierkorb** und lassen sich zurückholen. Sofort gelöscht werden Pakete, Zwischenspeicher und die Dateien von Steam-Spielen, denn die gibt es jederzeit neu. Wer möchte, löscht auf Wunsch alles endgültig.
 
@@ -139,8 +132,8 @@ Mitternacht, Minze, Rubin, Amethyst und Schiefer. Dazu Töne, Bewegung und ein R
 
 - **Was brauche ich?** Linux Mint 21 oder neuer.
 - **Und Updates?** Steht im Menü „Update da!“, genügt ein Klick. Die App prüft die Datei, bevor sie sie einspielt.
-- **Wie werde ich es wieder los?** Mit `sudo apt remove inventarium`. Sich selbst entfernt Kurbel nicht.
-- **Wie fertig ist es?** Version 1.0 ist noch jung. Mint-Pakete, Flatpak und AppImage sind echt erprobt, Steam und Wine bisher nur an nachgebauten Ordnern. Fang am besten mit etwas Unwichtigem an.
+- **Wie werde ich es wieder los?** Mit `sudo apt remove inventarium`. Sich selbst entfernt die App nicht.
+- **Wie fertig ist es?** Inventarium ist noch jung. Mint-Pakete, Flatpak und AppImage sind echt erprobt, Steam und Wine bisher nur an nachgebauten Ordnern. Fang am besten mit etwas Unwichtigem an.
 
 <h3 id="ueben">Erst einmal üben</h3>
 
@@ -172,9 +165,9 @@ inventarium --demo
 
 <h2 id="mac"><img src="docs/bilder/kristall-system.png" height="24" alt=""> Und auf dem Mac?</h2>
 
-<p align="center"><img src="docs/bilder/mac-kern.gif" alt="Der Speicherkern: ein Glastank zwischen Kupferrohren, darin schwebt ein Kristall, der die Farbe wechselt" width="100%"></p>
+<p align="center"><img src="docs/bilder/speicherkern.gif" alt="Der Speicherkern: ein Glastank zwischen Kupferrohren, darin schwebt ein Kristall, der die Farbe wechselt" width="100%"></p>
 
-Auf dem Mac hat Kurbel frei. Dort steht der **Speicherkern**, eine alte Maschine mit Glastank. Die leuchtende Flüssigkeit steht so hoch, wie deine Platte belegt ist, und der Kristall nimmt die Farbe der Kategorie an, die du gerade ansiehst. Wird der Platz knapp, färbt sich der Tank gelb und dann rot.
+Dort steht derselbe Speicherkern, aber die Übersicht ist noch ausführlicher.
 
 <p align="center"><img src="docs/bilder/mac-regal.png" alt="Das Regal auf dem Mac: zwölf Kacheln mit Kristallen, rechts der Speicherkern und Auffälliges auf einen Blick" width="100%"></p>
 
@@ -200,14 +193,14 @@ Ab macOS 13, für Apple-Chip und Intel. Mit dem Festplattenvollzugriff werden al
 
 <h2 id="quelltext"><img src="docs/bilder/kristall-werkzeuge.png" height="24" alt=""> Unter der Haube</h2>
 
-Python und GTK, dazu eine Oberfläche aus HTML, CSS und JavaScript ohne fremde Bibliotheken. Jeder Kristall, jedes Haus und Kurbel selbst entstehen aus Code, ebenso alle Töne.
+Python und GTK, dazu eine Oberfläche aus HTML, CSS und JavaScript ohne fremde Bibliotheken. Jeder Kristall, jedes Haus und der Speicherkern entstehen aus Code, ebenso alle Töne.
 
 | Du möchtest … | Dann schau hier |
 |---|---|
 | einen neuen Fundort hinzufügen | ein Modul in `app/kern/quellen/`, eingetragen in `__init__.py` |
 | einem Programm seine Ordner zuordnen | `BEKANNT` in `app/kern/reste.py` |
 | etwas schützen | `app/kern/schutz.py` |
-| das Aussehen ändern | `app/oberflaeche/stil.css` und `bild.js` |
+| das Aussehen ändern | `app/oberflaeche/stil.css`, `bild.js` und `kern.js` |
 | die Bilder dieser Seite neu malen | `docs/bilder-malen.py` |
 
 ```

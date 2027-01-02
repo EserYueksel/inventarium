@@ -161,7 +161,7 @@ addEventListener("keydown", ev => {
 });
 if (matchMedia("(prefers-reduced-motion:reduce)").matches) { Buehne.an = false; document.body.classList.add("ruhig"); }
 /* ---------- Start und Scan ---------- */
-const stadt = new Stadt($("#titelbild")), scankern = new Speicherkern($("#scanbild"), true); stadt.ohneFigur = true; scankern.tempo = 4; let quellen = [];
+const stadt = new Stadt($("#titelbild")), scankern = new Speicherkern($("#scanbild"), true); scankern.tempo = 4; let quellen = [];
 function zeig(id) { for (const x of ["titel", "suche", "haupt"]) $("#" + x).hidden = x !== id; [[stadt, "titel"], [scankern, "suche"], [kern, "haupt"]].forEach(([x, n]) => n === id ? Buehne.dazu(x) : Buehne.weg(x)); }
 function oeffnen(r) { uebernehmen(r); anwenden(); werte(); zeig("haupt"); regal(); }
 async function zeigen(p) { Ton.spiel("gut"); try { await frag("zeigen", { pfad: p }); if (!draht) hilfe("In der echten App öffnet sich hier der Finder: " + p); } catch (f) { Ton.spiel("nein"); hilfe(f.message); } }
@@ -198,6 +198,4 @@ async function start() {
   $("#titelmenue").replaceChildren(k("Mac scannen", scannen), k("Beenden", () => frag("beenden")));
   $("#titelmenue button").focus();
 }
-/* Ohne Bewegung steht das Bild still, muss Füllstand und Farbe aber trotzdem zeigen */
-setInterval(() => { if (!Buehne.an) Buehne.szenen.forEach(s => s.malen(1)); }, 400);
 document.fonts.ready.then(start);

@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: a city at night, an airship, and a small robot waiting on a roof terrace beside a glowing crystal" width="100%"></p>
+<p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: a city at night, an airship, in front of the moon and a glowing crystal on a roof terrace" width="100%"></p>
 
 <p align="center"><b>Scan, browse, tidy up:<br>See what lives on your Linux Mint, and say goodbye to what can go.</b></p>
 
@@ -10,7 +10,7 @@
 
 Sooner or later nobody remembers what is on the computer. A game you started once. A program you needed for a single picture. And in between, folders of things that are long gone.
 
-**Inventarium** turns all that into an inventory from an old console role-playing game: blue menu windows, a crystal pointer and a little robot called Kurbel who already has the broom in hand. The app itself speaks German only for now.
+**Inventarium** turns all that into an inventory from an old console role-playing game: blue menu windows, a crystal pointer and the **storage core**, an old machine with a glass tank that shows how full things are. The app itself speaks German only for now.
 
 <table>
 <tr>
@@ -21,30 +21,32 @@ Sooner or later nobody remembers what is on the computer. A game you started onc
 </tr>
 </table>
 
-<h2><img src="docs/bilder/kristall-terminal.png" height="24" alt=""> An evening with Kurbel</h2>
+<h2><img src="docs/bilder/kristall-terminal.png" height="24" alt=""> How it works</h2>
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/bilder/schritt-scannen.gif" alt="Kurbel searching the roof terrace with a lantern" width="100%"><br><b>Scan.</b> One button, and Kurbel sets off with his lantern to every corner where programs might live.</td>
-<td width="50%" valign="top"><img src="docs/bilder/schritt-stoebern.gif" alt="Kurbel in the workshop in front of a shelf with eleven crystals" width="100%"><br><b>Browse.</b> Everything is sorted on the shelf. The fuller a category, the brighter its crystal.</td>
+<td width="50%" valign="top"><img src="docs/bilder/schritt-scannen.gif" alt="The tank fills while the crystal turns and changes colour" width="100%"><br><b>Scan.</b> One button, and the machine starts up. From then on Inventarium opens straight on your inventory.</td>
+<td width="50%" valign="top"><img src="docs/bilder/schritt-stoebern.gif" alt="The crystal cycles through eleven colours" width="100%"><br><b>Browse.</b> Everything is sorted into eleven categories. The crystal takes the colour of the one you are in.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/bilder/schritt-aufraeumen.gif" alt="Kurbel sweeping" width="100%"><br><b>Tidy up.</b> You see exactly what goes and what stays. Only then does the sweeping start.</td>
-<td width="50%" valign="top"><img src="docs/bilder/schritt-freuen.gif" alt="Kurbel jumping in confetti" width="100%"><br><b>Celebrate.</b> The space you freed is counted and your tidiness levels up. Kurbel jumps every time.</td>
+<td width="50%" valign="top"><img src="docs/bilder/schritt-aufraeumen.gif" alt="The level drops and the liquid turns from red to green" width="100%"><br><b>Tidy up.</b> You see exactly what goes and what stays. With every program the level drops.</td>
+<td width="50%" valign="top"><img src="docs/bilder/schritt-freuen.gif" alt="The tank rests, glowing green" width="100%"><br><b>Breathe.</b> Green means plenty of room. The space you freed is counted and your tidiness levels up.</td>
 </tr>
 </table>
+
+The liquid stands as high as your disk is full. It turns yellow at 80 percent and red at 92.
 
 <h2><img src="docs/bilder/kristall-internet.png" height="24" alt=""> Who lives here?</h2>
 
 Every program shows its origin, version, size and date, and above all **where** it is installed. Click the location to open the folder. You can search, sort by size, or hide everything that came with Mint.
 
-<p align="center"><img src="docs/bilder/app-inventar.png" alt="The inventory: categories on the left, programs in the middle, details on the right, Kurbel's workshop below" width="100%"></p>
+<p align="center"><img src="docs/bilder/app-inventar.png" alt="The inventory: categories on the left, programs in the middle, details on the right, the storage core at the bottom right" width="100%"></p>
 
-Kurbel looks at Mint packages, Flatpak, Snap, Steam, Lutris, Heroic, Wine, AppImages, web apps and anything installed by hand. Lutris and Heroic games are listed here but removed in their own launcher.
+Inventarium looks at Mint packages, Flatpak, Snap, Steam, Lutris, Heroic, Wine, AppImages, web apps and anything installed by hand. Lutris and Heroic games are listed here but removed in their own launcher.
 
 <h2><img src="docs/bilder/kristall-spiele.png" height="24" alt=""> Gone for good, if you like</h2>
 
-Most programs leave something behind. Kurbel finds caches, settings and shortcuts too, and lays them out one by one.
+Most programs leave something behind. Inventarium finds caches, settings and shortcuts too, and lays them out one by one.
 
 <p align="center"><img src="docs/bilder/app-vorschau.png" alt="The preview: three levels, and every leftover with its folder and size" width="100%"></p>
 
@@ -56,10 +58,10 @@ Most programs leave something behind. Kurbel finds caches, settings and shortcut
 
 The **Spurensuche** finds traces of programs that left long ago, and the **Chronik** records everything you removed.
 
-<h2><img src="docs/bilder/kristall-buero.png" height="24" alt=""> What Kurbel never touches</h2>
+<h2><img src="docs/bilder/kristall-buero.png" height="24" alt=""> What stays untouched</h2>
 
 - **The system:** kernel, drivers, encryption, network and the Mint desktop are locked.
-- **Anything you have not seen:** only what the preview showed is removed. If packages changed in the meantime, Kurbel stops.
+- **Anything you have not seen:** only what the preview showed is removed. If packages changed in the meantime, Inventarium stops.
 - **Your privacy:** the app sends nothing about you. It only asks GitHub for updates, and you can switch that off.
 
 Settings and data go to the **trash**, so you can bring them back. Packages, caches and Steam game files are deleted right away, because you can always get them again.
@@ -72,7 +74,7 @@ Settings and data go to the **trash**, so you can bring them back. Packages, cac
 
 Download `inventarium_…_all.deb` from the [latest release](https://github.com/EserYueksel/inventarium/releases/latest), double-click it and install. You need Linux Mint 21 or newer. Later updates take one click in the app.
 
-Version 1.0 is young: Mint packages, Flatpak and AppImage removal have been tried for real, Steam and Wine only on rebuilt folders so far. Start with something unimportant.
+Inventarium is young: Mint packages, Flatpak and AppImage removal have been tried for real, Steam and Wine only on rebuilt folders so far. Start with something unimportant.
 
 <h3 id="practice">Practise first</h3>
 
@@ -84,9 +86,9 @@ inventarium --demo
 
 <h2 id="mac"><img src="docs/bilder/kristall-system.png" height="24" alt=""> And on a Mac?</h2>
 
-<p align="center"><img src="docs/bilder/mac-kern.gif" alt="The storage core: a glass tank between copper pipes with a crystal that changes colour" width="100%"></p>
+<p align="center"><img src="docs/bilder/speicherkern.gif" alt="The storage core: a glass tank between copper pipes with a crystal that changes colour" width="100%"></p>
 
-On the Mac Kurbel has the day off. The **storage core** takes his place, an old machine with a glass tank. The glowing liquid rises as your disk fills up, and the crystal takes the colour of the category you are looking at.
+The same storage core, with an even more detailed overview.
 
 <p align="center"><img src="docs/bilder/mac-regal.png" alt="The shelf on the Mac: twelve tiles with crystals, the storage core on the right" width="100%"></p>
 

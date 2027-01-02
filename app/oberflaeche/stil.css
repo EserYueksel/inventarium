@@ -50,9 +50,9 @@ button:focus-visible{outline:2px dashed var(--gold);outline-offset:1px}
 button:disabled,.zu{opacity:.45;cursor:default}
 
 /* Scan */
-.scanfenster{position:absolute;left:50%;top:7%;transform:translateX(-50%);width:min(680px,92vw)}
+.scanfenster{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(620px,54vw)}
 .scanfenster h2{margin-bottom:10px}
-.balken{display:grid;grid-template-columns:1fr 210px 62px;gap:14px;align-items:center;padding:3px 0;color:var(--leise)}
+.balken{display:grid;grid-template-columns:1fr 170px 48px;gap:14px;align-items:center;padding:3px 0;color:var(--leise)}
 .balken.laeuft,.balken.fertig{color:var(--text)}
 .rinne{height:14px;border:2px solid #cfd4e8;border-radius:5px;background:#090b22;overflow:hidden}
 .rinne i{display:block;height:100%;width:0;background:linear-gradient(#fff3b8,#f0a63c 55%,#b8621d)}
@@ -61,22 +61,18 @@ button:disabled,.zu{opacity:.45;cursor:default}
 .balken b{text-align:right;font-weight:400}
 
 /* Hauptschirm */
-#haupt{display:grid;gap:9px;padding:11px;grid-template:auto minmax(0,1fr) 138px/minmax(0,1fr) 232px;
+#haupt{display:grid;gap:9px;padding:11px;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 232px;
   background:radial-gradient(circle at 30% 0,#16204f,#05061a 70%)}
 #hilfe{display:flex;align-items:center;min-height:54px;padding:8px 18px;font-size:22px}
-#befehle{grid-row:1/3;grid-column:2;padding:12px 10px;overflow:auto;align-self:stretch}
+#seite{grid-row:1/3;grid-column:2;display:grid;grid-template-rows:auto minmax(0,1fr);gap:9px;min-height:0}
+#befehle{padding:12px 10px}
 #befehle hr{border:0;border-top:2px solid #ffffff30;margin:9px 4px}
 #befehle .neu{color:var(--gold)}
 #buehne{grid-column:1;min-height:0;display:grid;gap:9px}
-#leiste{grid-column:1/3;display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:9px}
-.szene{padding:0;overflow:hidden}
-.szene canvas{display:block;width:100%;height:100%;border-radius:6px}
-.werte{display:grid;grid-template-columns:auto 1fr;gap:1px 14px;align-content:center;padding:8px 18px}
-.werte dt{color:var(--label)}
-.werte dd{margin:0;text-align:right}
-.werte .rinne{grid-column:1/3;margin:5px 0 3px}
-.rinne.platz i{background:linear-gradient(#c9f6ff,#45b5dd 55%,#1c6a9e)}
-.rinne.platz.knapp i{background:linear-gradient(#ffd9c9,#ef6a4d 55%,#9e2c1c)}
+.kern{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.kern canvas{flex:1;width:100%;height:0;min-height:0;display:block;border-radius:6px 6px 0 0}
+.werte{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;padding:8px 16px 9px;border-top:2px solid #ffffff2b}
+.werte dt{color:var(--label)}.werte dd{margin:0;text-align:right;white-space:nowrap}
 
 /* Inventar */
 .inventar{grid-template-columns:214px minmax(0,1fr) minmax(250px,330px)}
@@ -168,11 +164,11 @@ button:disabled,.zu{opacity:.45;cursor:default}
 #scanlinien{position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(#0000 0 2px,#00000038 2px 4px)}
 @media(max-width:1080px){
   html,body{font-size:19px}
-  .inventar{grid-template-columns:164px minmax(0,1fr) 222px}
+  .inventar{grid-template-columns:186px minmax(0,1fr) 222px}
   #haupt{grid-template-columns:minmax(0,1fr) 168px}
-  .fenster:not(.szene){padding:9px 11px}
+  .fenster:not(.kern){padding:9px 11px}
   .kategorien{padding:8px 4px}
-  .menue button{font-size:20px;padding-left:30px}
+  .menue button{font-size:20px;padding-left:34px}
   .kategorien .zeile{padding:3px 5px 3px 29px;gap:6px}
   .liste .zeile{padding-left:31px;gap:7px}
   .liste .gr{width:66px}
@@ -183,6 +179,8 @@ button:disabled,.zu{opacity:.45;cursor:default}
   .kopf .bild{width:48px;height:48px}
   .kopf .bild img,.kopf .bild canvas{width:40px;height:40px}
   .kopf h2{font-size:21px}
-  .kopf h2.lang{font-size:17px}
+  .kopf h2{font-size:22px!important}.kopf h2.lang{font-size:19px!important}
 }
-@media(max-height:700px){#haupt{grid-template-rows:auto minmax(0,1fr) 116px}#hilfe{min-height:44px;padding:5px 14px}.werte{padding:5px 14px;font-size:19px}}
+@media(max-height:700px){#hilfe{min-height:44px;padding:5px 14px}.werte{font-size:18px;padding:5px 12px;line-height:1.08}}
+/* Klarere Schrift für Programmnamen */
+.kopf h2,.seite h2,.scanfenster h2,#dialog h2{font-family:Jersey,sans-serif;font-weight:400}.kopf h2,.seite h2,.scanfenster h2,#dialog h2{font-size:29px}.kopf h2.lang{font-size:24px}#dialog .sieg{font-size:40px}
