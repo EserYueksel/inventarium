@@ -1,9 +1,9 @@
-# Mac-Fassung: auf dem Zweig „mac“ bauen und prüfen (Ergebnis landet im Zweig „mac-pruefung“),
-# auf „main“ bei neuer Nummer in mac/VERSION als Vorabversion veröffentlichen.
+# Mac-Fassung auf dem Zweig „mac“ bauen und prüfen. Ergebnis und Bilder landen im Zweig „mac-pruefung“.
+# Veröffentlicht wird in veroeffentlichen.yml.
 name: Mac
 on:
   push:
-    branches: [mac, main]
+    branches: [mac]
     paths: [mac/**, app/oberflaeche/**, .github/workflows/mac.yml]
 permissions:
   contents: write
@@ -17,16 +17,9 @@ jobs:
         run: |
           mkdir -p pruefung
           (bash mac/pruefen.sh 2>&1 || echo "GESCHEITERT") | tee pruefung/protokoll.txt
-      - if: github.ref_name == 'mac'
-        run: |
+      - run: |
           cp dist/*.zip pruefung/ 2>/dev/null || true
           cd pruefung && git init -q -b mac-pruefung && git add -A
           git -c user.name=pruefung -c user.email=pruefung@users.noreply.github.com commit -qm "Prüfung ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" mac-pruefung
       - run: "! grep -q GESCHEITERT pruefung/protokoll.txt"
-      - if: github.ref_name == 'main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          V=$(cat mac/VERSION)
-          gh release view "mac-v$V" >/dev/null 2>&1 || gh release create "mac-v$V" "dist/Inventarium-mac-$V.zip" --prerelease --title "Inventarium für den Mac $V" --notes-file mac/NEUES.md

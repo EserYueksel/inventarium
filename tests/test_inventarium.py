@@ -1,5 +1,5 @@
 """Automatische Tests. Alles läuft in einem erfundenen Home-Ordner."""
-import json, os, subprocess, sys, tempfile, unittest
+import gzip, json, os, subprocess, sys, tempfile, time, unittest
 import unittest.mock
 
 HEIM = os.path.realpath(tempfile.mkdtemp())
@@ -8,7 +8,7 @@ for v in ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME"
     os.environ.pop(v, None)
 WURZEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(WURZEL, "app"))
-from kern import entfernen, pfade, reste, schutz, spuren, update  # noqa: E402
+from kern import chronik, einzelheiten, entfernen, pfade, reste, schutz, spuren, update  # noqa: E402
 from kern.modell import eintrag, kategorie, programm  # noqa: E402
 from kern.quellen import appimage, eigene, flatpak, launcher, steam, wine  # noqa: E402
 
@@ -187,6 +187,33 @@ class Alles(unittest.TestCase):
             r = entfernen.ausfuehren_viele(p, {e["id"]: e for e in alle}, {"apt:eins": [0]}, True, lambda z: None)
         self.assertEqual((r["weg"], len(r["fehler"])), (["appimage:x"], 1))
         self.assertTrue(os.path.exists(f"{HEIM}/.config/eins/a"))
+
+    def test_einzelheiten(self):
+        heute = time.strftime("%Y-%m-%d %H:%M:%S")
+        log = leg("log/dpkg.log", f"{heute} install neu:amd64 <none> 1.0\n{heute} status installed neu:amd64 1.0\n{heute} upgrade alt:amd64 1 2\n")
+        with gzip.open(log + ".2.gz", "wt") as f:
+            f.write("2025-01-05 10:00:00 startup archives unpack\n2025-01-05 10:00:01 install mittel:all <none> 1\nkaputt\n")
+        seit, beginn = einzelheiten.installiert_seit(log + "*")
+        self.assertEqual(set(seit), {"neu", "mittel"})
+        self.assertEqual(time.strftime("%Y-%m-%d", time.localtime(beginn)), "2025-01-05")
+        for n, mehr in (("vlc", ""), ("aus", "Hidden=true\n"), ("aus2", "X-GNOME-Autostart-enabled=false\n")):
+            leg(f"auto/{n}.desktop", f"[Desktop Entry]\nType=Application\nName={n}\nExec=/usr/bin/env\n{mehr}")
+        leg("auto2/aus.desktop", "[Desktop Entry]\nType=Application\nName=aus\nExec=/bin/true\n")
+        self.assertEqual(einzelheiten.autostart((f"{HEIM}/auto", f"{HEIM}/auto2"))[0], {"vlc"})      # der eigene Eintrag schaltet den des Systems ab
+        leg(".config/einsx/a", "x" * 9000); leg(".cache/einsx/b", "x" * 50000); leg(".config/gemeinsam/a", "x" * 9000)
+        a = eintrag("apt:einsx", "Eins", "apt", namen=["einsx", "gemeinsam"], datum=5, daten={"paket": "einsx"})
+        b = eintrag("apt:zweix", "Zwei", "apt", namen=["zweix", "gemeinsam"], datum=5, daten={"paket": "zweix"})
+        einzelheiten.ergaenzen([a, b])
+        self.assertTrue(a["cache_gr"] > a["daten_gr"] > 0)
+        self.assertEqual((b["cache_gr"], b["daten_gr"]), (0, 0))              # Geteiltes zählt bei keinem
+        self.assertTrue(any(x["geteilt"] for x in b["ablage"]))
+        self.assertTrue(all("pfad" in x for x in a["ablage"]) and a["orte"] == [])
+
+    def test_eigenes(self):
+        chronik.eigenes_merken({"notizen": {"apt:a": "für die Arbeit"}, "kategorien": {"apt:a": "buero", "apt:b": "quatsch"}})
+        self.assertEqual(chronik.eigenes(), {"notizen": {"apt:a": "für die Arbeit"}, "kategorien": {"apt:a": "buero"}})
+        chronik._schreiben(chronik.INVENTAR, {"format": 1, "zeit": 1, "eintraege": []})
+        self.assertTrue(chronik.inventar() is None and chronik.inventar_veraltet())
 
     def test_helfer_weist_unfug_ab(self):
         if os.geteuid() != 0:

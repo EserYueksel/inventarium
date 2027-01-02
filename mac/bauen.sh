@@ -3,11 +3,11 @@
 # Mit PROBE=1 entsteht zusätzlich dist/probe, das sich selbst durchklickt und Bilder macht.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-V=$(cat mac/VERSION)
+V=$(cat VERSION)
 A=dist/Inventarium.app
 rm -rf "$A" dist/bau && mkdir -p "$A/Contents/MacOS" "$A/Contents/Resources/oberflaeche" dist/bau
 sed "s/<string>VERSION</<string>$V</" mac/Info.plist > "$A/Contents/Info.plist"
-cp -R app/oberflaeche/{stil.css,ton.js,bild.js,kern.js,mehrere.js,schrift} mac/oberflaeche/* "$A/Contents/Resources/oberflaeche/"
+cp -R app/oberflaeche/{stil.css,ton.js,bild.js,kern.js,mehrere.js,uebersicht.js,schrift} mac/oberflaeche/* "$A/Contents/Resources/oberflaeche/"
 for c in arm64 x86_64; do
   swiftc -O -swift-version 5 -target "$c-apple-macos13.0" mac/quellen/*.swift -o "dist/bau/$c"
 done

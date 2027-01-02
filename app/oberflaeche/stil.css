@@ -196,3 +196,33 @@ button:disabled,.zu{opacity:.45;cursor:default}
 .paar{display:flex;gap:10px}.paar .knopf{width:auto}.paar .los{flex:1}.paar .knopf:not(.los){flex:none}
 .detail{overflow-x:hidden}.detail>*,.sammelliste>*{min-width:0}.sammelliste{grid-template-columns:minmax(0,1fr);overflow-x:hidden}.hinweis b{font-weight:400;color:var(--gold)}
 @media(max-width:1080px){.paar .knopf,.detail .weg.unten .knopf{font-size:19px;padding-left:9px;padding-right:9px}}
+
+/* Regal und Karte, für Linux und Mac */
+.kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:9px;min-height:0}
+.kachel{display:flex;flex-direction:column;gap:6px;padding:10px 13px;overflow:hidden;text-align:left}
+.kachel:hover,.kachel:focus-visible{border-color:var(--f);outline:0;filter:brightness(1.18)}
+.k-kopf{display:flex;gap:10px;align-items:center;min-width:0}.k-kopf h3{font-size:22px;line-height:1;white-space:nowrap}.k-kopf small{color:var(--leise);font-size:18px}
+.k-mitte{display:flex;gap:10px;align-items:center}.k-mitte b{font-weight:400;color:var(--gold);white-space:nowrap;line-height:1}
+.anteil{flex:1;height:9px;border-radius:4px;background:#05071fb0;overflow:hidden}.anteil i{display:block;height:100%;background:linear-gradient(#ffffff90,#0000 45%),var(--f)}
+.k-apps{display:grid;gap:3px;margin-top:auto;font-size:19px;line-height:1.1}.k-apps div{display:flex;gap:8px;align-items:center;min-width:0}.k-apps span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k-apps small{color:var(--leise);font-size:18px;white-space:nowrap}.k-apps img{flex:none}
+.blicke{display:flex;flex-direction:column;gap:2px;overflow-y:auto;padding:12px}.blicke h2{font-size:24px;padding:0 6px 6px}
+.blick{display:flex;gap:13px;align-items:center;padding:7px 8px;border-radius:5px;line-height:1.1;flex:1 0 auto;max-height:74px}.blick:hover,.blick:focus-visible{background:#ffffff1f}.blick small{display:block;color:var(--leise);font-size:18px;margin-top:2px}
+.kachel>*{width:100%}      /* WebKit streckt Kinder eines Knopfs nicht von selbst */
+.filter{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 7px 0}
+.chip{padding:2px 11px;border-radius:5px;background:#05071f8c;color:var(--q,var(--text));font-size:19px;border:2px solid #0000}.chip:hover{border-color:#7c86b8}.chip.aktiv{border-color:var(--q)}.blickchip{background:#6b4a12;color:var(--gold)}.dichte{margin-left:auto;color:var(--leise)}
+.stapel{display:flex;gap:2px;height:16px;border-radius:4px;overflow:hidden}.stapel i,.legende i{display:block}.s-p{background:linear-gradient(#ffffff80,#0000 45%),#5bb8ff}.s-d{background:linear-gradient(#ffffff80,#0000 45%),#ffd66b}.s-c{background:linear-gradient(#ffffff80,#0000 45%),#ff8fa3}
+.gesamt{font-size:34px;line-height:1;color:var(--gold);margin-bottom:6px}.legende{display:flex;justify-content:space-between;margin-top:6px;font-size:18px;color:var(--leise)}.legende span{display:grid;grid-template-columns:auto 1fr;gap:0 6px;align-items:center}.legende i{width:11px;height:11px;border-radius:2px}.legende b{grid-column:2;font-weight:400;color:var(--text);font-size:20px}
+select,textarea{width:100%;font:inherit;color:inherit;background:#05071f;border:2px solid #7c86b8;border-radius:5px;padding:5px 9px;resize:vertical;-webkit-appearance:none;appearance:none}select:focus,textarea:focus{outline:0;border-color:var(--gold)}select{cursor:pointer;background:#05071f linear-gradient(45deg,#0000 50%,#cfd4e8 50%) no-repeat right 20px center/8px 8px}textarea{user-select:text;-webkit-user-select:text;display:block}
+.blicke{padding:10px 12px}.blick{padding:4px 8px}
+.karte section{border-top:2px solid #ffffff22;padding-top:8px}.karte h3{font:400 20px Jersey;color:var(--label);margin-bottom:3px}.karte .kopf .bild img{width:60px;height:60px}
+.karte .weg{position:sticky;bottom:-2px;margin-top:auto;padding-top:10px;background:linear-gradient(#0000,var(--tief,#070a3c) 30%)}.karte .sammelliste{min-height:120px}
+.k-kopf h3,.blicke h2{font-family:Jersey,sans-serif;font-weight:400}.k-kopf h3{font-size:27px}.blicke h2{font-size:29px}
+.unterregal{grid-template-columns:minmax(0,1fr) 262px}.regal>.filter{padding:7px 0 0 2px}.ort b{display:flex;justify-content:space-between}.ort b i{font-style:normal;color:var(--gold)}.ort em{display:block;font-style:normal;color:var(--leise);font-size:17px}
+.unterregal{grid-template-columns:minmax(0,1fr) 250px}.unterregal .kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1600px){.unterregal .kacheln{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.unterregal .blick{max-height:82px}
+@media(max-height:860px){.unterregal .kachel{padding:7px 12px;gap:4px}.unterregal .k-apps div:nth-child(3){display:none}}
+@media(max-height:690px){.unterregal .k-apps{display:none}}
+@media(max-height:740px){.unterregal .k-apps div:nth-child(2){display:none}.unterregal .k-kopf h3{font-size:23px;white-space:nowrap}.unterregal .blicke h2{font-size:23px}.unterregal .blick{line-height:1;font-size:18px}.unterregal .blick small{font-size:16px}#befehle button{padding-top:3px;padding-bottom:3px}}
+@media(max-width:1080px){.unterregal{grid-template-columns:minmax(0,1fr) 206px}.unterregal .k-kopf h3{font-size:21px}.unterregal .k-kopf{gap:7px}}
+@media(max-width:1080px){.karte .legende{font-size:16px;gap:4px}.karte .legende span{gap:0 4px}.karte .legende b{font-size:17px;white-space:nowrap}.karte .weg{gap:6px}.karte .weg .knopf{font-size:18px;padding-left:7px;padding-right:7px}}

@@ -32,7 +32,9 @@ const fehlertext = f => typeof f === "string" ? f : f && f.text !== undefined ? 
 
 const QUELLE = { apt: ["Mint-Paket", "#9ff0b4"], flatpak: ["Flatpak", "#8fd0ff"], snap: ["Snap", "#ffb27a"], steam: ["Steam", "#b9c8ff"],
   launcher: ["Launcher", "#ffcf8f"], wine: ["Windows", "#ff9fb0"], appimage: ["AppImage", "#e5b8ff"], eigene: ["Von Hand", "#ffe08f"], webapp: ["Web-App", "#8ff0ea"] };
-const Z = { eintraege: [], kat: "alle", suche: "", sortierung: "name", nurEigene: false, wahl: null, bereich: "", einst: {}, heim: "", befreit: 0, geschafft: 0 };
+const Z = { eintraege: [], kat: "alle", suche: "", sortierung: "name", nurEigene: false, wahl: null, bereich: "", einst: {}, heim: "", befreit: 0, blick: "" };
+let eigenes = { notizen: {}, kategorien: {} }, merkUhr = 0;
+function merken() { clearTimeout(merkUhr); merkUhr = setTimeout(() => frag("merken", { wert: eigenes }).catch(() => hilfe("Das ließ sich gerade nicht speichern.")), 300); }
 const stadt = new Stadt($("#titelbild")), scankern = new Speicherkern($("#scanbild"), true), kern = new Speicherkern($("#kern"));
 scankern.tempo = 4;
 
@@ -57,9 +59,10 @@ function zeiger(ort, knopf) {
 /* ---------- Titel ---------- */
 async function start() {
   const s = await frag("start"); Object.assign(Z, { einst: s.einstellungen, heim: s.heim, befreit: s.befreit, platte: s.platte, quellen: s.quellen, version: s.version, demo: s.demo });
-  anwenden();
+  eigenes = s.eigenes; anwenden();
   if (Z.einst.update_suche && !s.demo) frag("update_suchen").then(u => { Z.update = u; if (u.neu && Z.bereich) befehle(); }).catch(() => {});
-  if (s.letzter && s.letzter.anzahl) { Z.stand = s.letzter.zeit; uebernehmen(await frag("laden")); bereich("inventar"); return; }     // schon gescannt: direkt hinein
+  if (s.letzter && s.letzter.anzahl) { Z.stand = s.letzter.zeit; uebernehmen(await frag("laden")); bereich("regal"); return; }
+  if (s.veraltet) { scannen(); return; }      // Inventar einer älteren Fassung: einmal neu erfassen     // schon gescannt: direkt hinein
   zeig("titel"); $("#version").textContent = (s.demo ? "Übungsmodus · " : "") + "Version " + s.version;
   menue($("#titelmenue"), [{ text: "System scannen", tun: scannen }, { text: "Beenden", tun: () => frag("beenden") }]);
   $("#titelmenue button").focus(); $("#titelmenue button").classList.add("an");
@@ -77,47 +80,68 @@ async function scannen() {
   hoerer.scan = d => { scankern.wahl = bunt[d.nr % 8]; scankern.belegt = (d.nr + (d.stand === "sucht" ? .3 : 1)) / zeilen.length * .78; scankern.programme = scankern.belegt * .5; const z = zeilen[d.nr]; z.offsetWidth; z.className = "balken " + (d.stand === "sucht" ? "laeuft" : "fertig"); if (d.stand === "fertig") { z.lastChild.textContent = d.anzahl; if (d.anzahl) Ton.spiel("fund"); } };
   try {
     const r = await frag("scan"); await new Promise(f => setTimeout(f, 450));
-    Z.stand = Date.now() / 1000; uebernehmen(r); bereich("inventar");
+    Z.stand = Date.now() / 1000; uebernehmen(r); bereich("regal");
     if (r.fehler.length) hilfe("Nicht lesbar war: " + r.fehler.join(", ") + ". Alles andere ist vollständig.");
   } catch (f) { Z.eintraege.length ? bereich("inventar") : zeig("titel"); meldung("Der Scan hat nicht geklappt", fehlertext(f)); }
 }
-function uebernehmen(r) { Z.eintraege = r.eintraege; Z.platte = r.platte; if (!Z.eintraege.some(e => e.id === Z.wahl)) Z.wahl = null; }
+function uebernehmen(r) {
+  Z.eintraege = r.eintraege.map(e => { const d = e.daten_gr || 0, c = e.cache_gr || 0, kat = KAT[eigenes.kategorien[e.id]] ? eigenes.kategorien[e.id] : e.kategorie; return { ...e, kategorie: kat, kat, p: e.groesse, d, c, summe: e.groesse + d + c }; }); Z.platte = r.platte; if (!Z.eintraege.some(e => e.id === Z.wahl)) Z.wahl = null; }
 
 /* ---------- Rahmen ---------- */
-const BEREICHE = { inventar: "Inventar", spuren: "Spurensuche", chronik: "Chronik", einstellungen: "Einstellungen" };
+const alt = e => (Date.now() / 1000 - e.seit) / 86400, eigeneApps = () => Z.eintraege.filter(e => !e.vorinstalliert && !e.schutz);
+const BLICKE = {
+  gross: ["Die 5 größten", "#ff6b7d", () => [...Z.eintraege].sort((a, b) => b.summe - a.summe).slice(0, 5)],
+  lange: ["Über 1 Jahr installiert", "#ffa95c", () => eigeneApps().filter(e => e.seit && alt(e) >= 365)],
+  neu: ["Neu in den letzten 30 Tagen", "#86efa0", () => eigeneApps().filter(e => e.seit && alt(e) <= 30)],
+  cache: ["Cache über 500 MB", "#6fe0ea", () => Z.eintraege.filter(e => e.c > 5e8), true],
+  auto: ["Startet beim Anmelden", "#c58bff", () => Z.eintraege.filter(e => e.autostart)],
+  eigen: ["Nicht von Mint mitgebracht", "#b7c3d9", eigeneApps],
+};
+const BEREICHE = { regal: "Regal", inventar: "Liste", spuren: "Spurensuche", chronik: "Chronik", einstellungen: "Einstellungen" };
 function befehle() {
   const n = Z.update && Z.update.neu;
   menue($("#befehle"), [...Object.entries(BEREICHE).map(([k, t]) => ({ text: t, tun: () => bereich(k) })), "-",
     { text: n ? "Update da!" : "Update", klasse: n ? "neu" : "", tun: updateDialog }, "-", { text: "Beenden", tun: () => frag("beenden") }]);
   const i = Object.keys(BEREICHE).indexOf(Z.bereich); $("#befehle").children[i].classList.add("an");
 }
-function bereich(k) { Z.bereich = k; zeig("haupt"); befehle(); werte(); ({ inventar, spuren: spurenSeite, chronik, einstellungen })[k](); }
+function bereich(k) { Z.bereich = k; zeig("haupt"); befehle(); werte(); ({ regal, inventar, spuren: spurenSeite, chronik, einstellungen })[k](); }
 function stufe(b) { return 1 + Math.floor(Math.log2(1 + b / 1e9)); }
 function werte() {
   const p = Z.platte, voll = 1 - p.frei / p.gesamt;
-  const apps = Math.min(p.gesamt - p.frei, Z.eintraege.reduce((s, e) => s + e.groesse, 0)); kern.setzen(voll, apps / p.gesamt);
+  const apps = Math.min(p.gesamt - p.frei, Z.eintraege.reduce((s, e) => s + e.summe, 0)); kern.setzen(voll, apps / p.gesamt);
   $("#werte").replaceChildren(...[["Frei", gr(p.frei)], ["Belegt", Math.round(voll * 100) + " %"], ["Programme", Z.eintraege.length], ["Ordnung", "Stufe " + stufe(Z.befreit)], ["Befreit", Z.befreit ? gr(Z.befreit) : "0 GB"]].flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)]));
 }
 
-/* ---------- Inventar ---------- */
+/* ---------- Regal ---------- */
+function regal() {
+  const auf = w => { Object.assign(Z, { kat: "alle", blick: "", suche: "", wahl: null, nurEigene: false }, w); if (w.blick || w.kat) Z.sortierung = "groesse"; bereich("inventar"); };
+  const gross = BLICKE.cache[2](); kern.wahl = "";
+  hilfe(gross.length ? `${mehrzahl(gross.length, "Programm hält", "Programme halten")} zusammen ${gr(gross.reduce((s, e) => s + e.c, 0))} Zwischenspeicher.` : "Wähle eine Kategorie oder wirf rechts einen Blick auf Auffälliges.");
+  $("#buehne").className = "unterregal";
+  $("#buehne").replaceChildren(regalKacheln(Z.eintraege, e => { const b = bild(e); b.style.cssText = "width:20px;height:20px"; return b; }, kat => auf({ kat })), regalBlicke(BLICKE, blick => auf({ blick })));
+}
+
+/* ---------- Liste ---------- */
 function passend(mitKat = true) {
   const s = Z.suche.toLowerCase();
-  return Z.eintraege.filter(e => (!mitKat || Z.kat === "alle" || e.kategorie === Z.kat) && (!Z.nurEigene || !e.vorinstalliert && !e.schutz)
-    && (!s || [e.name, e.beschreibung, e.id, ...e.orte.map(o => o.pfad)].join("\n").toLowerCase().includes(s)))
-    .sort((a, b) => Z.sortierung === "groesse" ? b.groesse - a.groesse : Z.sortierung === "datum" ? b.datum - a.datum : a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
+  return (Z.blick ? BLICKE[Z.blick][2]() : Z.eintraege).filter(e => (!mitKat || Z.kat === "alle" || e.kategorie === Z.kat) && (!Z.nurEigene || !e.vorinstalliert && !e.schutz)
+    && (!s || [e.name, e.beschreibung, e.id, eigenes.notizen[e.id] || "", ...e.orte.map(o => o.pfad)].join("\n").toLowerCase().includes(s)))
+    .sort((a, b) => Z.sortierung === "groesse" ? b.summe - a.summe : Z.sortierung === "datum" ? b.seit - a.seit : a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
 }
 const SORT = { name: "Name", groesse: "Größe", datum: "Datum" };
 function bild(e) { return e.bild ? el("img", { src: e.bild, alt: "" }) : zeichen(e.kategorie, KAT[e.kategorie][1]); }
 
 function inventar() {
   hilfe("Wähle links eine Kategorie und in der Mitte ein Programm.");
-  const kat = el("nav", { klasse: "fenster kategorien", "aria-label": "Kategorien" }), liste = el("div", { klasse: "liste", tabindex: "-1" }), detail = el("aside", { klasse: "fenster detail" });
+  const kat = el("nav", { klasse: "fenster kategorien", "aria-label": "Kategorien" }), liste = el("div", { klasse: "liste", tabindex: "-1" }), detail = el("aside", { klasse: "fenster detail karte" });
   const feld = el("input", { type: "search", placeholder: "Suchen …", "aria-label": "Programme durchsuchen", value: Z.suche, oninput: ev => { Z.suche = ev.target.value; zeichne(); } });
   const sort = el("button", { klasse: "knopf", title: "Sortierung wechseln", onclick: () => { const k = Object.keys(SORT); Z.sortierung = k[(k.indexOf(Z.sortierung) + 1) % 3]; Ton.spiel("zeiger"); zeichne(); } });
   const eigen = el("button", { klasse: "knopf", title: "Blendet aus, was Linux Mint mitgebracht hat", onclick: () => { Z.nurEigene = !Z.nurEigene; Ton.spiel("zeiger"); zeichne(); } }, "Nur eigene");
   const umschalten = e => { if (e.schutz) return; Z.mehr.has(e.id) ? Z.mehr.delete(e.id) : Z.mehr.add(e.id); Ton.spiel("zeiger"); haekchen(); };
   function haekchen() { liste.querySelectorAll(".zeile").forEach(z => z.setAttribute("aria-checked", Z.mehr.has(z.dataset.id))); zeigDetail(); }
+  const blickzeile = el("div", { klasse: "filter" });
   function zeichne() {
+    blickzeile.hidden = !Z.blick; if (Z.blick) blickzeile.replaceChildren(el("button", { klasse: "chip blickchip", title: "Diesen Blick aufheben", onclick: () => { Ton.spiel("zurueck"); Z.blick = ""; zeichne(); } }, BLICKE[Z.blick][0] + "  ×"));
     sort.textContent = "Nach " + SORT[Z.sortierung]; eigen.classList.toggle("aktiv", Z.nurEigene); eigen.setAttribute("aria-pressed", Z.nurEigene);
     liste.classList.toggle("wahlbar", !!Z.mehr);
     const ohne = passend(false);
@@ -129,7 +153,7 @@ function inventar() {
     const l = passend();
     if (!l.some(e => e.id === Z.wahl)) Z.wahl = l.length ? l[0].id : null;
     liste.replaceChildren(...l.map(e => el("button", { klasse: "zeile" + (e.schutz ? " zu" : "") + (e.id === Z.wahl ? " an" : ""), "data-id": e.id, tabindex: "-1", role: Z.mehr ? "checkbox" : false, "aria-checked": Z.mehr ? String(Z.mehr.has(e.id)) : false, onclick: () => { waehl(e.id); if (Z.mehr) umschalten(e); }, ondblclick: () => Z.mehr || vorschau(e) },
-      Z.mehr && !e.schutz && el("span", { klasse: "kasten" }), el("div", { klasse: "bild" }, bild(e)), el("span", { klasse: "name" }, e.name), el("span", { klasse: "marke", stil: `--q:${QUELLE[e.quelle][1]}` }, QUELLE[e.quelle][0]), el("span", { klasse: "gr" }, gr(e.groesse)))));
+      Z.mehr && !e.schutz && el("span", { klasse: "kasten" }), el("div", { klasse: "bild" }, bild(e)), el("span", { klasse: "name" }, e.name, eigenes.notizen[e.id] && el("span", { klasse: "gold", title: eigenes.notizen[e.id] }, " ✎")), el("span", { klasse: "marke", stil: `--q:${QUELLE[e.quelle][1]}` }, QUELLE[e.quelle][0]), el("span", { klasse: "gr" }, gr(e.summe)))));
     if (!l.length) liste.append(el("div", { klasse: "leer" }, Z.suche ? `Nichts gefunden für „${Z.suche}“.` : "In diesem Fach liegt nichts."));
     zeigDetail();
   }
@@ -141,7 +165,7 @@ function inventar() {
   function zeigDetail() {
     if (Z.mehr) {
       const gewaehlt = Z.eintraege.filter(x => Z.mehr.has(x.id));
-      sammelKarte(detail, gewaehlt, { symbol: bild, groesse: e => e.groesse, weg: umschalten, alle: () => { passend().forEach(e => e.schutz || Z.mehr.add(e.id)); Ton.spiel("gut"); haekchen(); }, keine: () => { Z.mehr.clear(); Ton.spiel("zurueck"); haekchen(); },
+      sammelKarte(detail, gewaehlt, { symbol: bild, groesse: e => e.summe, weg: umschalten, alle: () => { passend().forEach(e => e.schutz || Z.mehr.add(e.id)); Ton.spiel("gut"); haekchen(); }, keine: () => { Z.mehr.clear(); Ton.spiel("zurueck"); haekchen(); },
         fertig: () => { Z.mehr = null; Ton.spiel("zurueck"); zeichne(); }, los: () => vorschauViele(gewaehlt) });
       return;
     }
@@ -151,22 +175,27 @@ function inventar() {
     detail.scrollTop = 0;
     detail.replaceChildren(
       el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, bild(e)), el("div", {}, el("h2", { klasse: e.name.split(" ").some(w => w.length > 11) ? "lang" : "" }, e.name), el("small", {}, KAT[e.kategorie][0]))),
-      el("dl", { klasse: "angaben" }, ...[["Herkunft", QUELLE[e.quelle][0] + (e.vorinstalliert ? ", von Mint" : "")], ["Version", e.version || "–"], ["Größe", gr(e.groesse)], ["Stand", tag(e.datum)]].flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)])),
-      el("div", {}, el("div", { klasse: "zwischen" }, "Installiert in"), ...e.orte.map(o => el("button", { klasse: "ort", title: "Im Dateimanager zeigen", onclick: () => oeffnen(o.pfad) }, el("b", {}, o.art), el("span", {}, kurz(o.pfad))))),
-      el("div", { klasse: "unten" }, e.schutz ? el("div", { klasse: "hinweis" }, "Geschützt: " + e.schutz + ".") : el("div", { klasse: "paar" }, el("button", { klasse: "knopf", title: "Mehrere Programme ankreuzen und zusammen entfernen", onclick: () => { Z.mehr = new Set([e.id]); Ton.spiel("gut"); zeichne(); } }, "Mehrere"), el("button", { klasse: "knopf los", onclick: () => vorschau(e) }, "Entfernen …"))));
+      el("section", {}, el("h3", {}, "Speicher"), el("div", { klasse: "gesamt" }, gr(e.summe)), e.summe > 0 && balken(e), legende(e)),
+      el("section", {}, el("h3", {}, "Angaben"), el("dl", { klasse: "angaben" }, ...[["Herkunft", QUELLE[e.quelle][0] + (e.vorinstalliert ? ", von Mint" : "")], ["Version", e.version || "–"], ["Installiert", e.vorinstalliert ? "mit Mint" : tag(e.seit)], ["Aktualisiert", tag(e.datum)], ["Autostart", e.autostart ? "ja" : "nein"]].flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)]))),
+      el("section", {}, el("h3", {}, "Kategorie"), kategorieFeld(e, k => { e.kat = e.kategorie = eigenes.kategorien[e.id] = k; merken(); if (Z.kat !== "alle") Z.kat = k; Ton.spiel("gut"); zeichne(); })),
+      el("section", {}, el("h3", {}, "Liegt in"), [...e.orte, ...(e.ablage || [])].map(o => el("button", { klasse: "ort", title: "Im Dateimanager zeigen", onclick: () => oeffnen(o.pfad) }, el("b", {}, o.art, el("i", {}, o.groesse ? gr(o.groesse) : "")), el("span", {}, kurz(o.pfad)), o.geteilt && el("em", {}, `Nutzt auch ${o.geteilt}, zählt hier nicht mit`)))),
+      el("section", {}, el("h3", {}, "Deine Notiz"), notizFeld(e, eigenes, merken, zeichne)),
+      e.schutz ? el("div", { klasse: "hinweis" }, "Geschützt: " + e.schutz + ".") : el("div", { klasse: "weg paar" }, el("button", { klasse: "knopf", title: "Mehrere Programme ankreuzen und zusammen entfernen", onclick: () => { Z.mehr = new Set([e.id]); Ton.spiel("gut"); zeichne(); } }, "Mehrere"), el("button", { klasse: "knopf los", onclick: () => vorschau(e) }, "Entfernen …")));
   }
   inventar.taste = ev => {
+    if (ev.target.matches("textarea,select")) { if (ev.key === "Escape") { ev.target.blur(); return true; } return false; }
     const l = passend(), i = l.findIndex(e => e.id === Z.wahl), k = Object.keys(KAT);
     const schritt = { ArrowDown: 1, ArrowUp: -1, PageDown: 10, PageUp: -10 }[ev.key];
     if (schritt && l.length) { waehl(l[Math.max(0, Math.min(l.length - 1, i + schritt))].id); return true; }
     if (ev.target === feld) { if (ev.key === "Escape") { Z.suche = feld.value = ""; feld.blur(); zeichne(); return true; } return false; }
     if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { Z.kat = k[(k.indexOf(Z.kat) + (ev.key === "ArrowLeft" ? -1 : 1) + k.length) % k.length]; Z.wahl = null; Ton.spiel("gut"); zeichne(); return true; }
     if (Z.mehr) { if (ev.key === "Escape") { Z.mehr = null; Ton.spiel("zurueck"); zeichne(); return true; } if (ev.key === " " && !ev.target.closest("button:not(.zeile)") && i >= 0) { umschalten(l[i]); return true; } if (ev.key === "Delete" && Z.mehr.size) { vorschauViele(Z.eintraege.filter(x => Z.mehr.has(x.id))); return true; } return; }
+    if (ev.key === "Escape") { Ton.spiel("zurueck"); bereich("regal"); return true; }
     if ((ev.key === "Enter" && !ev.target.closest("button") || ev.key === "Delete") && i >= 0 && !l[i].schutz) { vorschau(l[i]); return true; }
     if (ev.key === "/" || ev.key === "f" && ev.ctrlKey) { feld.focus(); return true; }
   };
   $("#buehne").className = "inventar";
-  $("#buehne").replaceChildren(kat, el("section", { klasse: "fenster regal" }, el("div", { klasse: "werkzeug" }, feld, sort, eigen), liste), detail);
+  $("#buehne").replaceChildren(kat, el("section", { klasse: "fenster regal" }, el("div", { klasse: "werkzeug" }, feld, sort, eigen), blickzeile, liste), detail);
   zeichne();
 }
 async function oeffnen(p) { try { await frag("oeffnen", { pfad: p }); } catch (f) { Ton.spiel("nein"); hilfe(fehlertext(f)); } }
@@ -235,7 +264,7 @@ async function vorschauViele(liste) {
   { knopf: "Entfernen", unten: haken(false, "Endgültig löschen", "Ohne Haken wandern Einstellungen und Daten in den Papierkorb und lassen sich zurückholen.", "", "", n => { endgueltig = n; }),
     los: async auswahl => {
       arbeiten(`${p.teile.length} Programme werden entfernt`);
-      try { const r = await frag("entfernen_viele", { plan: p.id, auswahl, endgueltig }); uebernehmen(r); Z.mehr = null; ergebnis(r.anzahl === 1 ? "1 Programm ist weg" : `${r.anzahl} Programme sind weg`, r, () => bereich("inventar")); } catch (f) { gescheitert(f); } } });
+      try { const r = await frag("entfernen_viele", { plan: p.id, auswahl, endgueltig }); vergessen(r.weg); uebernehmen(r); Z.mehr = null; ergebnis(r.anzahl === 1 ? "1 Programm ist weg" : `${r.anzahl} Programme sind weg`, r, () => bereich("inventar")); } catch (f) { gescheitert(f); } } });
 }
 
 let arbeitsbild = null;
@@ -259,11 +288,12 @@ function ergebnis(titel, r, danach) {
     el("div", { klasse: "reihe" }, r.papierkorb ? el("button", { klasse: "knopf", onclick: () => frag("papierkorb") }, "Papierkorb öffnen") : null, el("button", { klasse: "knopf fokus", onclick: fertig }, "Weiter")));
   zuMachen = fertig; arbeitsbild = tank(c, 2); const voll = 1 - r.platte.frei / r.platte.gesamt; arbeitsbild.setzen(voll, Math.min(voll, arbeitsbild.programme)); arbeitsbild.wahl = "terminal"; Buehne.dazu(arbeitsbild);
 }
+function vergessen(ids) { const da = ids.filter(i => eigenes.notizen[i] || eigenes.kategorien[i]); da.forEach(i => { delete eigenes.notizen[i]; delete eigenes.kategorien[i]; }); if (da.length) merken(); }
 function gescheitert(f) { schliessen(); if (f && f.abgebrochen) { if (f.text) hilfe(f.text); } else meldung("Das hat nicht geklappt", fehlertext(f)); }
 
 async function entfernen(e, p, auswahl, endgueltig) {
   arbeiten(`${e.name} wird entfernt`);
-  try { const r = await frag("entfernen", { plan: p.id, auswahl, endgueltig }); uebernehmen(r); ergebnis(e.name + " ist weg", r, () => bereich("inventar")); }
+  try { const r = await frag("entfernen", { plan: p.id, auswahl, endgueltig }); vergessen([e.id]); uebernehmen(r); ergebnis(e.name + " ist weg", r, () => bereich("inventar")); }
   catch (f) { gescheitert(f); }
 }
 
@@ -334,6 +364,7 @@ addEventListener("keydown", ev => {
   if (m && (ev.key === "ArrowDown" || ev.key === "ArrowUp")) {
     const k = [...m.querySelectorAll("button:not(:disabled)")], i = k.findIndex(b => b.classList.contains("an")); k[(i + (ev.key === "ArrowDown" ? 1 : -1) + k.length) % k.length].focus(); ev.preventDefault(); return;
   }
+  if (!$("#haupt").hidden && Z.bereich === "regal" && !ev.ctrlKey && !ev.altKey) { if (regalTaste(ev)) ev.preventDefault(); else if (ev.key === "/") { bereich("inventar"); $("input").focus(); ev.preventDefault(); } return; }
   if (!$("#haupt").hidden && Z.bereich === "inventar" && inventar.taste && inventar.taste(ev)) ev.preventDefault();
 });
 document.fonts.ready.then(start);

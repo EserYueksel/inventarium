@@ -32,14 +32,24 @@ _T = [  # Name, Quelle, Kategorie, MB, Version, Symbol, Ort, vorinstalliert
 ]
 
 
+_EXTRA = {  # Name: (Daten in MB, Cache in MB, Autostart, installiert vor Tagen)
+    "Sternenpfad Online": (1240, 3100, 0, 210), "Dampfwelt Tycoon": (85, 410, 0, 520), "Pilzretter": (6, 0, 0, 700), "Firefox": (1900, 1200, 0, 800),
+    "Thunderbird": (6400, 310, 0, 800), "Signal": (1900, 640, 1, 350), "GIMP": (120, 260, 0, 240), "Krita": (55, 180, 0, 19), "VLC": (3, 6, 0, 610),
+    "Visual Studio Code": (1700, 2900, 0, 500), "Godot": (900, 1900, 0, 380), "Notenblatt": (140, 90, 0, 12), "Notepad++": (2, 0, 0, 455), "yt-dlp": (0, 0, 0, 25),
+    "LibreOffice Writer": (38, 0, 0, 800), "Transmission": (4, 0, 1, 800), "Proton 10.0": (0, 0, 0, 90), "Minen": (0, 0, 0, 410), "htop": (0, 0, 0, 120)}
+
+
 def eintraege():
     liste = []
     for i, (n, q, k, mb, v, ic, ort, vor) in enumerate(_T):
+        da, ca, auto, tage = _EXTRA.get(n, (0, 0, 0, 800))
         liste.append(eintrag(
             f"demo:{i}", n, q, kategorie=k, groesse=mb << 20, version=v, icon=ic, vorinstalliert=bool(vor),
             beschreibung="Beispiel aus dem Übungsmodus", datum=int(time.time()) - i * 86400 * 9,
             orte=[{"art": "Programmordner", "pfad": ort}], namen=[n],
-            schutz="Wichtig für Start, Oberfläche oder Hardware" if "Nemo" in n else "", daten={"paket": n.lower()}))
+            schutz="Wichtig für Start, Oberfläche oder Hardware" if "Nemo" in n else "", daten={"paket": n.lower()},
+            daten_gr=da << 20, cache_gr=ca << 20, autostart=bool(auto), seit=int(time.time()) - tage * 86400,
+            ablage=[{"art": a, "pfad": p + n.lower().replace(" ", "-"), "groesse": g << 20, "geteilt": ""} for a, p, g in (("Persönliche Daten", "~/.local/share/", da), ("Zwischenspeicher", "~/.cache/", ca)) if g]))
     return liste
 
 

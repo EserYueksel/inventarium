@@ -20,7 +20,7 @@ sys.dont_write_bytecode = True
 # Mit NVIDIA-Treibern bleibt WebKit sonst auf manchen Rechnern schwarz oder leer
 os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
 
-from kern import chronik, demo, entfernen, spuren, update  # noqa: E402
+from kern import chronik, demo, einzelheiten, entfernen, spuren, update  # noqa: E402
 from kern.modell import HEIM, befehl  # noqa: E402
 from kern.quellen import ALLE  # noqa: E402
 
@@ -41,6 +41,10 @@ def scannen(melden=lambda *_: None):
             fehler.append(quelle.TITEL)
         eintraege += neu
         melden({"nr": nr, "titel": quelle.TITEL, "stand": "fertig", "anzahl": len(neu)})
+    nr = len(ALLE)
+    melden({"nr": nr, "titel": einzelheiten.TITEL, "stand": "sucht"})
+    einzelheiten.ergaenzen(eintraege)
+    melden({"nr": nr, "titel": einzelheiten.TITEL, "stand": "fertig", "anzahl": sum(len(e["ablage"]) for e in eintraege)})
     return eintraege, fehler
 
 
@@ -56,7 +60,8 @@ class Dienst:
     def tu_start(self, _):
         alt = None if self.demo else chronik.inventar()
         return {"version": update.version(), "demo": self.demo, "einstellungen": chronik.einstellungen(),
-                "quellen": [q.TITEL for q in ALLE], "platte": self.platte(), "heim": HEIM,
+                "quellen": [q.TITEL for q in ALLE] + [einzelheiten.TITEL], "veraltet": not self.demo and chronik.inventar_veraltet(),
+                "eigenes": {"notizen": {}, "kategorien": {}} if self.demo else chronik.eigenes(), "platte": self.platte(), "heim": HEIM,
                 "letzter": {"zeit": alt["zeit"], "anzahl": len(alt["eintraege"])} if alt else None,
                 "befreit": 0 if self.demo else sum(c.get("befreit", 0) for c in chronik.lesen())}
 
@@ -73,6 +78,7 @@ class Dienst:
                 self.ereignis("scan", {"nr": nr, "titel": q.TITEL, "stand": "sucht"})
                 time.sleep(.3)
                 self.ereignis("scan", {"nr": nr, "titel": q.TITEL, "stand": "fertig", "anzahl": 25 // (nr + 1)})
+            self.ereignis("scan", {"nr": len(ALLE), "titel": einzelheiten.TITEL, "stand": "fertig", "anzahl": 61})
             self.eintraege = demo.eintraege()
             return self._inventar()
         self.eintraege, fehler = scannen(lambda d: self.ereignis("scan", d))
@@ -181,6 +187,11 @@ class Dienst:
     # -- Kleinkram
     def tu_chronik(self, _):
         return {"chronik": [] if self.demo else chronik.lesen()[::-1]}
+
+    def tu_merken(self, a):
+        if not self.demo:
+            chronik.eigenes_merken(a["wert"])
+        return {}
 
     def tu_einstellen(self, a):
         return chronik.einstellen(a["werte"])

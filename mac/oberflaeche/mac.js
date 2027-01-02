@@ -20,11 +20,9 @@ function el(tag, eig = {}, ...kinder) {
   e.append(...kinder.flat().filter(k => k != null && k !== false)); return e;
 }
 function gr(b) { const e = ["B", "KB", "MB", "GB", "TB"]; let i = 0; while (b >= 1000 && i < 4) { b /= 1000; i++; } return b ? b.toLocaleString("de-DE", { maximumFractionDigits: b < 10 && i > 2 ? 1 : 0 }) + " " + e[i] : "–"; }
-const mehrzahl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 function vorZeit(t) { return t < 0 ? "unbekannt" : t === 0 ? "heute" : t === 1 ? "gestern" : t < 14 ? `vor ${t} Tagen` : t < 60 ? `vor ${Math.round(t / 7)} Wochen` : t < 365 ? `vor ${Math.round(t / 30)} Monaten` : t < 700 ? "vor über 1 Jahr" : `vor ${Math.round(t / 365)} Jahren`; }
 const kurz = p => Z.heim && p.startsWith(Z.heim + "/") ? "~" + p.slice(Z.heim.length) : p;
 const datum = s => new Date(s * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" });
-const summe = l => l.reduce((s, a) => s + a.summe, 0);
 
 /* ---------- Zustand ---------- */
 const HERKUNFT = { store: ["App Store", "#8fd0ff"], direkt: ["Direkt geladen", "#ffe08f"], brew: ["Homebrew", "#ffb27a"], steam: ["Steam", "#b9c8ff"], macos: ["Von macOS", "#d9ddec"] };
@@ -42,7 +40,7 @@ const BLICKE = {
   gross: ["Die 5 größten", "#ff6b7d", () => [...APPS].sort((a, b) => b.summe - a.summe).slice(0, 5)],
   lange: ["Über 1 Jahr nicht benutzt", "#ffa95c", () => APPS.filter(a => a.nutzung >= 365)],
   neu: ["Neu in den letzten 30 Tagen", "#86efa0", () => APPS.filter(a => a.da >= 0 && a.da <= 30)],
-  cache: ["Cache über 2 GB", "#6fe0ea", () => APPS.filter(a => a.c > 2e9)],
+  cache: ["Cache über 2 GB", "#6fe0ea", () => APPS.filter(a => a.c > 2e9), true],
   auto: ["Startet beim Anmelden", "#c58bff", () => APPS.filter(a => a.auto)],
   intel: ["Noch für Intel gebaut", "#b7c3d9", () => APPS.filter(a => a.chip === "i")],
 };
@@ -51,29 +49,16 @@ const FARBEN_F = ["mitternacht", "minze", "rubin", "amethyst", "schiefer"];
 const hilfe = t => { $("#hilfe span").textContent = t; };
 
 function symbol(a, px) { const e = a.bild ? el("img", { src: a.bild, alt: "" }) : zeichen(a.kat, KAT[a.kat][1]); e.style.cssText = `width:${px}px;height:${px}px`; return e; }
-function stein(f, mal = 2, hell = 1) { const c = leinwand(11, 14); kristall(c.getContext("2d"), 0, 0, f, hell); c.style.cssText = `width:${11 * mal}px;height:${14 * mal}px`; return c; }
-function balken(a, breite) {
-  const t = [["p", "Programm"], ["d", "Daten"], ["c", "Cache"]].filter(([k]) => a[k]);
-  return el("div", { klasse: "stapel", stil: breite ? `width:${breite}%` : "", title: t.map(([k, n]) => `${n} ${gr(a[k])}`).join(" · ") }, t.map(([k]) => el("i", { klasse: "s-" + k, stil: `flex:${Math.max(a[k] / a.summe, .02)}` })));
-}
 
 /* ---------- Ebene 1: Regal ---------- */
 function regal() {
   Z.ort = "regal"; Object.assign(Z, { kat: "alle", blick: "", her: "", suche: "" }); kopf();
   const lange = BLICKE.lange[2]();
   hilfe(lange.length ? `${mehrzahl(lange.length, "Programm hast", "Programme hast")} du über ein Jahr nicht geöffnet. Zusammen ${gr(summe(lange))}.` : "Wähle eine Kategorie oder wirf rechts einen Blick auf Auffälliges.");
-  const je = Object.keys(KAT).slice(1).map(k => [k, APPS.filter(a => a.kat === k)]), max = Math.max(1, ...je.map(([, l]) => summe(l)));
-  const kachel = (k, l, tun) => el("button", { klasse: "fenster kachel", stil: `--f:${KAT[k][1]}`, onclick: tun, onmouseenter: () => { kern.wahl = k; }, onmouseleave: () => { kern.wahl = ""; }, onfocus: () => { kern.wahl = k; } },
-    el("div", { klasse: "k-kopf" }, k === "alle" ? zeichenGross("alle") : stein(KAT[k][1], 2.4, l.length ? 1 : .2), el("div", {}, el("h3", {}, k === "alle" ? "Alles zeigen" : KAT[k][0]), el("small", {}, mehrzahl(l.length, "Programm", "Programme")))),
-    el("div", { klasse: "k-mitte" }, el("div", { klasse: "anteil" }, el("i", { stil: `width:${k === "alle" ? 100 : Math.max(2, summe(l) / max * 100)}%` })), el("b", {}, gr(summe(l)))),
-    el("div", { klasse: "k-apps" }, [...l].sort((a, b) => b.summe - a.summe).slice(0, 3).map(a => el("div", {}, symbol(a, 20), el("span", {}, a.name), el("small", {}, gr(a.summe))))));
   $("#buehne").className = "regalseite";
-  $("#buehne").replaceChildren(
-    el("div", { klasse: "kacheln" }, je.map(([k, l]) => kachel(k, l, () => { Ton.spiel("gut"); liste({ kat: k }); })), kachel("alle", APPS, () => { Ton.spiel("gut"); liste({}); })),
-    el("div", { klasse: "rechts" }, kernFenster, el("aside", { klasse: "fenster blicke" }, el("h2", {}, "Auf einen Blick"), Object.entries(BLICKE).map(([k, [t, f, hol]]) => { const l = hol(); return el("button", { klasse: "blick", onclick: () => { Ton.spiel("gut"); liste({ blick: k }); } }, stein(f, 1.5), el("span", {}, t, el("small", {}, `${mehrzahl(l.length, "Programm", "Programme")}, ${k === "cache" ? gr(l.reduce((s, a) => s + a.c, 0)) + " Cache" : gr(summe(l))}`))); }),
-      !Z.vollzugriff && el("button", { klasse: "hinweis warn zugriff", onclick: zugriff }, "Einige Datenordner sind noch verschlossen.", el("small", {}, "Hier klicken für genaue Größen")))));
+  $("#buehne").replaceChildren(regalKacheln(APPS, a => symbol(a, 20), kat => liste({ kat })),
+    el("div", { klasse: "rechts" }, kernFenster, regalBlicke(BLICKE, blick => liste({ blick }), !Z.vollzugriff && el("button", { klasse: "hinweis warn zugriff", onclick: zugriff }, "Einige Datenordner sind noch verschlossen.", el("small", {}, "Hier klicken für genaue Größen")))));
 }
-function zeichenGross(k) { const c = zeichen(k, KAT[k][1]); c.style.cssText = "width:30px;height:30px"; return c; }
 
 /* ---------- Ebene 2: Liste ---------- */
 const SPALTEN = { name: "Name", her: "Herkunft", nutzung: "Zuletzt", summe: "Größe" };
@@ -121,12 +106,12 @@ function liste(neu) {
     }
     const a = ALLE.find(x => x.id === Z.wahl); if (!a) { karte.replaceChildren(el("div", { klasse: "leer" }, "Kein Programm ausgewählt.")); return; }
     hilfe(a.text || [a.name, a.firma && "von " + a.firma].filter(Boolean).join(" ")); karte.scrollTop = 0;
-    const notiz = el("textarea", { rows: 2, placeholder: "Zum Beispiel: brauche ich für die Arbeit", "aria-label": "Notiz", oninput: ev => { const t = ev.target.value.trim(); if (t) eigenes.notizen[a.id] = t; else delete eigenes.notizen[a.id]; merken(); }, onchange: zeichne }); notiz.value = eigenes.notizen[a.id] || "";
-    const wahl = el("select", { "aria-label": "Kategorie ändern", onchange: ev => { a.kat = eigenes.kategorien[a.id] = ev.target.value; merken(); if (Z.kat !== "alle") Z.kat = a.kat; Ton.spiel("gut"); werte(); zeichne(); } }, Object.entries(KAT).slice(1).map(([k, [t]]) => el("option", { value: k, selected: k === a.kat }, t)));
+    const notiz = notizFeld(a, eigenes, merken, zeichne);
+    const wahl = kategorieFeld(a, k => { a.kat = eigenes.kategorien[a.id] = k; merken(); if (Z.kat !== "alle") Z.kat = a.kat; Ton.spiel("gut"); werte(); zeichne(); });
     const abschnitt = (t, ...k) => el("section", {}, el("h3", {}, t), ...k), paar = l => el("dl", { klasse: "angaben" }, l.flatMap(([x, y]) => [el("dt", {}, x), el("dd", {}, y)]));
     karte.replaceChildren(...[
       el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, symbol(a, 64)), el("div", {}, el("h2", { klasse: a.name.split(" ").some(w => w.length > 11) ? "lang" : "" }, a.name), el("small", {}, a.firma || HERKUNFT[a.her][0]))),
-      abschnitt("Speicher", el("div", { klasse: "gesamt" }, gr(a.summe)), balken(a), el("div", { klasse: "legende" }, [["p", "Programm"], ["d", "Daten"], ["c", "Cache"]].map(([k, t]) => el("span", {}, el("i", { klasse: "s-" + k }), t, el("b", {}, gr(a[k])))))),
+      abschnitt("Speicher", el("div", { klasse: "gesamt" }, gr(a.summe)), balken(a), legende(a)),
       abschnitt("Angaben", paar([["Herkunft", HERKUNFT[a.her][0]], ["Version", a.version || "–"], ["Installiert", a.seit ? datum(a.seit) : "unbekannt"], ["Zuletzt benutzt", vorZeit(a.nutzung)], ["Gebaut für", SCHNELL[a.chip]], ["Autostart", a.auto ? "ja" : "nicht erkannt"], ["Dienst", a.dienst ? "ja" : "nein"]])),
       abschnitt("Kategorie", wahl),
       abschnitt("Liegt in", a.orte.map(o => el("button", { klasse: "ort", title: "Im Finder zeigen", onclick: () => zeigen(o.pfad) }, el("b", {}, o.art, el("i", {}, o.gesperrt ? "verschlossen" : o.groesse ? gr(o.groesse) : "")), el("span", {}, kurz(o.pfad)), o.geteilt && el("em", {}, "Teilt es sich mit anderen Programmen, zählt hier nicht mit"))), a.kennung && el("div", { klasse: "kennung" }, a.kennung)),
@@ -198,9 +183,7 @@ addEventListener("keydown", ev => {
   if (Z.ort === "suche") return;
   if (Z.ort === "liste") { if (liste.taste(ev)) ev.preventDefault(); return; }
   if (Z.ort === "spuren" || Z.ort === "chronik") { if (ev.key === "Escape") { Ton.spiel("zurueck"); regal(); ev.preventDefault(); } return; }
-  const k = [...document.querySelectorAll(".kachel,.blick")], i = k.indexOf(document.activeElement), sp = getComputedStyle($(".kacheln")).gridTemplateColumns.split(" ").length;
-  const s = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: i >= 12 ? 1 : sp, ArrowUp: i > 12 ? -1 : -sp }[ev.key];
-  if (s) { k[Math.max(0, Math.min(k.length - 1, i < 0 ? 0 : i + s))].focus(); Ton.spiel("zeiger"); ev.preventDefault(); } else if (ev.key === "/") { liste({}); $("input").focus(); ev.preventDefault(); }
+  if (regalTaste(ev)) ev.preventDefault(); else if (ev.key === "/") { liste({}); $("input").focus(); ev.preventDefault(); }
 });
 if (matchMedia("(prefers-reduced-motion:reduce)").matches) { Buehne.an = false; document.body.classList.add("ruhig"); }
 /* ---------- Start und Scan ---------- */

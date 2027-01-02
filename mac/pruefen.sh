@@ -70,7 +70,7 @@ assert not n["Fotokiste"]["sicher"] and not n["com.google.Irgendwas"]["an"] and 
 for k in ["com.google.Chrome.helper.test", "Firefox", "com.apple.Irgendwas", "Homebrew"]: assert k not in n, k
 P
 # Update: eine alte 0.0.1 tauscht sich gegen die frisch gebaute App. Zuerst mit falscher Prüfsumme, das muss scheitern.
-I=/Applications/Inventarium.app; V=$(cat mac/VERSION)
+I=/Applications/Inventarium.app; V=$(cat VERSION)
 nummer() { /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$I/Contents/Info.plist"; }
 cp -R dist/Probe.app "$I"; /usr/libexec/PlistBuddy -c "Set CFBundleShortVersionString 0.0.1" "$I/Contents/Info.plist"; codesign --force --deep -s - "$I"
 "$I/Contents/MacOS/Inventarium" --suchen
