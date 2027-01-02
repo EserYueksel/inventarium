@@ -82,7 +82,7 @@ const Uebung = {
   async antworte(a) {
     const warte = ms => new Promise(f => setTimeout(f, ms)), quellen = ["Programme-Ordner", "Homebrew", "Steam-Spiele", "Ordner zuordnen", "Symbole"];
     const alles = () => ({ apps: this.apps(), zeit: Date.now() / 1000, vollzugriff: !location.hash.includes("ohne"), platte: { gesamt: 994e9, frei: 512e9 } });
-    if (a.was === "start") return { version: "Übung", quellen, heim: "/Users/du", eigenes: { notizen: {}, kategorien: {}, farbe: "mitternacht", ton: false, voll: true, bewegung: true }, letzter: location.hash.includes("stand") ? { zeit: 1, anzahl: 49 } : null };
+    if (a.was === "start") return { version: "Übung", quellen, heim: "/Users/du", eigenes: { notizen: {}, kategorien: {}, farbe: "mitternacht", ton: false, voll: true }, letzter: location.hash.includes("stand") ? { zeit: 1, anzahl: 49 } : null };
     if (a.was === "scan") { for (let nr = 0; nr < quellen.length; nr++) { ereignis("scan", { nr, stand: "sucht" }); await warte(260); ereignis("scan", { nr, stand: "fertig", anzahl: [36, 7, 5, 142, 49][nr] }); } return alles(); }
     if (a.was === "laden") return alles();
     return {};

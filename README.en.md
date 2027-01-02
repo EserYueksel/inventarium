@@ -74,10 +74,6 @@ Download `inventarium_…_all.deb` from the [latest release](https://github.com/
 
 Version 1.0 is young: Mint packages, Flatpak and AppImage removal have been tried for real, Steam and Wine only on rebuilt folders so far. Start with something unimportant.
 
-### On a Mac
-
-There is a **preview for macOS** 13 and later in the [releases](https://github.com/EserYueksel/inventarium/releases). It shows apps, App Store, Homebrew and Steam in one overview. It only reads and deletes nothing yet. It is not notarised by Apple, so the first start needs System Settings, Privacy & Security, "Open Anyway".
-
 <h3 id="practice">Practise first</h3>
 
 In practice mode every program is invented and nothing is deleted:
@@ -85,5 +81,17 @@ In practice mode every program is invented and nothing is deleted:
 ```
 inventarium --demo
 ```
+
+<h2 id="mac"><img src="docs/bilder/kristall-system.png" height="24" alt=""> And on a Mac?</h2>
+
+<p align="center"><img src="docs/bilder/mac-kern.gif" alt="The storage core: a glass tank between copper pipes with a crystal that changes colour" width="100%"></p>
+
+On the Mac Kurbel has the day off. The **storage core** takes his place, an old machine with a glass tank. The glowing liquid rises as your disk fills up, and the crystal takes the colour of the category you are looking at.
+
+<p align="center"><img src="docs/bilder/mac-regal.png" alt="The shelf on the Mac: twelve tiles with crystals, the storage core on the right" width="100%"></p>
+
+Apps, App Store, Homebrew and Steam share **one overview**: a shelf of categories, a list you can search and filter, and a card with size, folders, chip and your own notes. You scan once, and from then on the app opens straight on the shelf.
+
+This is a **preview** for macOS 13 and later. It **only reads** and deletes nothing yet. Get `Inventarium-mac-….zip` from the [releases](https://github.com/EserYueksel/inventarium/releases). It is not notarised by Apple, so the first start needs System Settings, Privacy & Security, "Open Anyway".
 
 <p align="center"><sub>By Eser Yüksel, built with Claude. MIT licence, fonts Pixelify Sans and Jersey 15 under the SIL Open Font License.<br>Inventarium is an independent project and not part of Linux Mint.</sub></p>

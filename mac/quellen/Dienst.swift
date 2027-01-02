@@ -65,7 +65,7 @@ final class Auftraege {
             if let i = inventar { d["letzter"] = ["zeit": i.zeit, "anzahl": i.apps.filter { $0.her != "macos" }.count] }
             return d
         case "scan":
-            guard schloss.try() else { throw Fehler(text: "Ilva ist schon unterwegs.") }
+            guard schloss.try() else { throw Fehler(text: "Es läuft schon ein Scan.") }
             defer { schloss.unlock() }
             let neu = allesScannen { nr, n in ereignis("scan", ["nr": nr, "stand": n == nil ? "sucht" : "fertig", "anzahl": n ?? 0]) }
             inventar = neu

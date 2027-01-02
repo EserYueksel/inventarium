@@ -247,7 +247,7 @@ class Stadt {
     }
     const kx = this.art === "lampe" ? (b * .5 + Math.sin(t * .5) * b * .26) : b * .245, links = this.art === "lampe" && Math.cos(t * .5) < 0;
     if (this.art === "lampe") { const d = links ? -1 : 1; g.fillStyle = "#ffe78a1c"; for (let i = 0; i < 46; i++) g.fillRect(kx + d * (14 + i) | 0, h - 27 - i * .5 | 0, 1, 6 + i | 0); }
-    malKurbel(g, kx, h - 10, t, this.art, links);
+    if (!this.ohneFigur) malKurbel(g, kx, h - 10, t, this.art, links);
     const ky = h - 31 + Math.sin(t * 2) * 2; // schwebender Kristall auf der Kiste
     g.fillStyle = "#86efa022"; g.fillRect(b * .13 + 24 | 0, ky - 15 | 0, 13, 19); g.fillRect(b * .13 + 21 | 0, ky - 11 | 0, 19, 11);
     kristall(g, b * .13 + 25 | 0, ky - 13 | 0, "#86efa0");

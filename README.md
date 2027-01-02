@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: eine Stadt bei Nacht, ein Luftschiff, und auf der Dachterrasse wartet ein kleiner Roboter neben einem leuchtenden Kristall" width="100%"></p>
 
-<p align="center"><b>Scannen, stöbern, aufräumen:<br>Sieh nach, was auf deinem Linux Mint wohnt, und verabschiede, was weg kann.</b></p>
+<p align="center"><b>Scannen, stöbern, aufräumen:<br>Sieh nach, was auf deinem Linux Mint wohnt, und verabschiede, was weg kann.<br>Jetzt auch als Vorschau für den Mac.</b></p>
 
 <p align="center">
 <a href="https://github.com/EserYueksel/inventarium/releases/latest"><img src="docs/bilder/knopf-laden.png" height="40" alt="Herunterladen"></a>
@@ -170,20 +170,33 @@ inventarium --demo
 
 </details>
 
-<h2 id="mac"><img src="docs/bilder/kristall-system.png" height="24" alt=""> Auf dem Mac trägt Ilva das Licht</h2>
+<h2 id="mac"><img src="docs/bilder/kristall-system.png" height="24" alt=""> Und auf dem Mac?</h2>
 
-Für macOS gibt es eine **Vorabversion**. Sie zeigt Programme aus dem Programme-Ordner, dem App Store, Homebrew und Steam in einer gemeinsamen Übersicht, mit Speicherplatz, Ordnern, letzter Nutzung und eigenen Notizen. Sie **liest nur** und löscht noch nichts.
+<p align="center"><img src="docs/bilder/mac-kern.gif" alt="Der Speicherkern: ein Glastank zwischen Kupferrohren, darin schwebt ein Kristall, der die Farbe wechselt" width="100%"></p>
 
-Dort empfängt dich Ilva mit ihrer Laterne, gebaut aus groben Polygonen wie zu Zeiten der ersten PlayStation. Der Scan ist ein kleiner Kampf gegen einen großen Kristall, danach öffnet sich die App immer direkt in der Übersicht.
+Auf dem Mac hat Kurbel frei. Dort steht der **Speicherkern**, eine alte Maschine mit Glastank. Die leuchtende Flüssigkeit steht so hoch, wie deine Platte belegt ist, und der Kristall nimmt die Farbe der Kategorie an, die du gerade ansiehst. Wird der Platz knapp, färbt sich der Tank gelb und dann rot.
 
-<p align="center"><img src="docs/bilder/mac-scan.png" alt="Der Scan auf dem Mac: Ilva hebt die Laterne gegen einen großen Kristall, darunter füllen sich Zeitbalken" width="100%"></p>
-<p align="center"><img src="docs/bilder/mac-uebersicht.png" alt="Die Übersicht der Mac-Fassung: Kategorien mit drehenden Kristallen und Balken, rechts Befehle und Ilva" width="100%"></p>
+<p align="center"><img src="docs/bilder/mac-regal.png" alt="Das Regal auf dem Mac: zwölf Kacheln mit Kristallen, rechts der Speicherkern und Auffälliges auf einen Blick" width="100%"></p>
+
+Apps, App Store, Homebrew und Steam stehen in **einer gemeinsamen Übersicht**, in drei Ebenen:
+
+| Ebene | Was du siehst |
+|---|---|
+| **Regal** | alle Kategorien mit ihren größten Programmen, dazu Auffälliges: die 5 größten, lange nicht benutzt, neu, viel Cache, Autostart, noch für Intel gebaut |
+| **Liste** | jedes Programm mit Herkunft, letzter Nutzung und Größe, zum Suchen, Filtern und Sortieren |
+| **Karte** | Programm, Daten und Cache getrennt, alle Ordner, Version, Chip, eigene Notiz und Kategorie |
+
+<p align="center"><img src="docs/bilder/mac-liste.png" alt="Die Liste auf dem Mac mit der Karte eines Programms daneben" width="100%"></p>
+
+Gescannt wird einmal. Danach öffnet sich die App direkt im Regal, und neu gescannt wird in den Einstellungen.
+
+Die Mac-Fassung ist eine **Vorabversion**. Sie **liest nur** und löscht noch nichts.
 
 1. `Inventarium-mac-….zip` aus den [Veröffentlichungen](https://github.com/EserYueksel/inventarium/releases) laden und öffnen.
 2. `Inventarium.app` in den Programme-Ordner ziehen und starten.
 3. macOS warnt beim ersten Mal, weil die App nicht bei Apple beglaubigt ist. Dann: Systemeinstellungen, „Datenschutz & Sicherheit“, ganz unten „Dennoch öffnen“.
 
-Ab macOS 13, für Apple-Chip und Intel. Der Mac-Teil liegt in `mac/` und teilt sich Kategorien, Zeichen und Schrift mit der Linux-Fassung.
+Ab macOS 13, für Apple-Chip und Intel. Mit dem Festplattenvollzugriff werden alle Größen genau, nötig ist er nicht. Der Mac-Teil liegt in `mac/` und ist in Swift geschrieben.
 
 <h2 id="quelltext"><img src="docs/bilder/kristall-werkzeuge.png" height="24" alt=""> Unter der Haube</h2>
 

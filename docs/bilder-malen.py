@@ -19,6 +19,7 @@ SEITE = """<!DOCTYPE html><meta charset=utf-8><style>
 @font-face{font-family:Jersey;src:url(app/oberflaeche/schrift/jersey-15-latin-400-normal.woff2)}
 body{margin:0;font:700 20px Pixelify}canvas{display:block}</style><p>Äx</p>
 <script src="app/oberflaeche/bild.js"></script>
+<script src="mac/oberflaeche/kern.js"></script>
 <script>
 Buehne.an = false;
 const flaeche = (b, h) => { const c = document.createElement("canvas"); c.style.cssText = `width:${b}px;height:${h}px`; document.body.append(c); return c; };
@@ -44,6 +45,12 @@ function szene(art, i) {
   if (art === "ruhe") { const k = Object.keys(KAT).slice(1); s.wahl = k[Math.floor(i / 9) % 11]; s.x = s.ziel = s.b ? 17 + (Math.floor(i / 9) % 11) * 16 : 17; }
   if (art === "besen") { let z = 7 + i; Math.random = () => (z = (z * 16807) % 2147483647) / 2147483647; }
   s.malen(art === "jubel" ? i / 10 : (art === "lampe" ? i / 5 : i / 10) + 1); return daten(s.c);
+}
+let kern;
+function kernbild(i, n) {                                    // Speicherkern des Macs: Kristall wechselt durch die Kategorien
+  if (!kern) { kern = new Speicherkern(flaeche(1280, 460), true); kern.setzen(.62, .36); kern.ist = .62; kern.istP = .36; kern.tempo = 2; kern.dreh = 0; }
+  let z = 99 + i * 7; Math.random = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  const k = Object.keys(KAT).slice(1); kern.wahl = k[Math.floor(i / n * 7) % 7]; Buehne.an = true; kern.malen(i / 10 + 1); Buehne.an = false; return daten(kern.c);
 }
 function rahmen(g, b, h, oben = "#1b2fa8", mitte = "#0d1566", unten = "#04062b") {
   const v = g.createLinearGradient(0, 0, b, h); v.addColorStop(0, oben); v.addColorStop(.5, mitte); v.addColorStop(1, unten);
@@ -95,6 +102,7 @@ def main():
             gif("schritt-stoebern", "szene('ruhe',#i)", 99, 2)
             gif("schritt-aufraeumen", "szene('besen',#i)", 57, 2)
             gif("schritt-freuen", "szene('jubel',#i)", 40, 2)
+            gif("mac-kern", "kernbild(#i,#n)", 84, 1)
             for name, text, breite, an in (("knopf-laden", "Herunterladen", 98, 1), ("knopf-ueben", "Gefahrlos üben", 88, 0), ("knopf-sprache", "English", 56, 0),
                                            ("knopf-laden-en", "Download", 80, 1), ("knopf-ueben-en", "Try it safely", 80, 0), ("knopf-sprache-en", "Deutsch", 56, 0)):
                 png(name, f"knopf({text!r},{breite},{an})", 1)

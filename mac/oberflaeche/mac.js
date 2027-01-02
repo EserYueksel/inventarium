@@ -27,151 +27,175 @@ const datum = s => new Date(s * 1000).toLocaleDateString("de-DE", { day: "numeri
 const summe = l => l.reduce((s, a) => s + a.summe, 0);
 
 /* ---------- Zustand ---------- */
-const HERKUNFT = { store: "App Store", direkt: "Direkt geladen", brew: "Homebrew", steam: "Steam", macos: "Von macOS" };
-const CHIP = { a: "Apple-Chip", u: "Apple-Chip und Intel", i: "Intel, läuft übersetzt", "": "nicht erkennbar" };
-const FARBEN_F = { mitternacht: ["Mitternacht", "#2740b8", "#050731"], minze: ["Minze", "#14775f", "#021914"], rubin: ["Rubin", "#96244c", "#1e0410"], amethyst: ["Amethyst", "#6030ae", "#110527"], schiefer: ["Schiefer", "#4e596e", "#0c0f15"] };
-let ALLE = [], APPS = [], MACOS = [], platte = { gesamt: 1, frei: 1 }, eigenes = { notizen: {}, kategorien: {}, farbe: "mitternacht", ton: false, voll: true, bewegung: true };
-const Z = { ort: "", kat: "alle", tipp: "", her: "", suche: "", sort: "summe", ab: true, wahl: null, reiter: 0, held: 0, heim: "", vollzugriff: true, zeit: 0, seite: null };
+const HERKUNFT = { store: ["App Store", "#8fd0ff"], direkt: ["Direkt geladen", "#ffe08f"], brew: ["Homebrew", "#ffb27a"], steam: ["Steam", "#b9c8ff"], macos: ["Von macOS", "#d9ddec"] };
+const SCHNELL = { a: "Apple-Chip", u: "Apple-Chip und Intel", i: "Intel, läuft übersetzt", "": "nicht erkennbar" };
+let ALLE = [], APPS = [], MACOS = [], platte = { gesamt: 1, frei: 1 }, eigenes = { notizen: {}, kategorien: {}, farbe: "mitternacht", ton: false, voll: true };
 let merkUhr = 0;
 function merken() { clearTimeout(merkUhr); merkUhr = setTimeout(() => frag("merken", { wert: eigenes }).catch(() => hilfe("Das ließ sich gerade nicht speichern.")), 300); }
 function uebernehmen(r) {
   const tage = s => s ? Math.max(0, Math.floor((Date.now() / 1000 - s) / 86400)) : -1;
   ALLE = r.apps.map(a => ({ ...a, summe: a.p + a.d + a.c, nutzung: tage(a.benutzt), da: tage(a.seit), kat: KAT[eigenes.kategorien[a.id]] ? eigenes.kategorien[a.id] : KAT[a.kat] ? a.kat : "sonstiges" }));
-  APPS = ALLE.filter(a => a.her !== "macos"); MACOS = ALLE.filter(a => a.her === "macos"); platte = r.platte; Z.vollzugriff = r.vollzugriff; Z.zeit = r.zeit;
+  APPS = ALLE.filter(a => a.her !== "macos"); MACOS = ALLE.filter(a => a.her === "macos");
+  platte = r.platte; Z.vollzugriff = r.vollzugriff; Z.zeit = r.zeit;
 }
-const TIPPS = {
-  gross: ["Die 5 größten", "Hier liegt am meisten Platz.", "#ff6b7d", () => [...APPS].sort((a, b) => b.summe - a.summe).slice(0, 5)],
-  lange: ["Über 1 Jahr nicht benutzt", "Vielleicht kann davon etwas weg.", "#ffa95c", () => APPS.filter(a => a.nutzung >= 365)],
-  cache: ["Viel Zwischenspeicher", "Mehr als 2 GB, die sich von selbst wieder füllen.", "#6fe0ea", () => APPS.filter(a => a.c > 2e9)],
-  neu: ["Neu in den letzten 30 Tagen", "Erkennst du alles wieder?", "#86efa0", () => APPS.filter(a => a.da >= 0 && a.da <= 30)],
-  auto: ["Startet beim Anmelden", "Läuft los, bevor du etwas öffnest.", "#c58bff", () => APPS.filter(a => a.auto)],
-  intel: ["Noch für Intel gebaut", "Läuft auf Apple-Chips nur übersetzt.", "#b7c3d9", () => APPS.filter(a => a.chip === "i")],
+const BLICKE = {
+  gross: ["Die 5 größten", "#ff6b7d", () => [...APPS].sort((a, b) => b.summe - a.summe).slice(0, 5)],
+  lange: ["Über 1 Jahr nicht benutzt", "#ffa95c", () => APPS.filter(a => a.nutzung >= 365)],
+  neu: ["Neu in den letzten 30 Tagen", "#86efa0", () => APPS.filter(a => a.da >= 0 && a.da <= 30)],
+  cache: ["Cache über 2 GB", "#6fe0ea", () => APPS.filter(a => a.c > 2e9)],
+  auto: ["Startet beim Anmelden", "#c58bff", () => APPS.filter(a => a.auto)],
+  intel: ["Noch für Intel gebaut", "#b7c3d9", () => APPS.filter(a => a.chip === "i")],
 };
-const hilfe = t => { $("#hilfe span").textContent = t; }, ortName = t => { $("#ort").textContent = t; };
-const symbol = a => a.bild ? el("img", { src: a.bild, alt: "" }) : zeichen(a.kat, KAT[a.kat][1]);
-const kristall3 = f => el("div", { klasse: "dreh", stil: `background-image:url(${drehStreifen(f)})` });
-function saeule(l, breite = 100) { const t = ["p", "d", "c"].map(k => [k, l.reduce((s, a) => s + a[k], 0)]), s = t.reduce((x, [, g]) => x + g, 0) || 1; return el("div", { klasse: "saeule", stil: `width:${breite}%` }, t.filter(([, g]) => g).map(([k, g]) => el("i", { klasse: "s-" + k, stil: `flex:${Math.max(g / s, .02)}` }))); }
-const bildnis = new Bildnis(document.createElement("canvas"));
-function seite(name, klasse, ...k) { Z.ort = name; if (name !== "status") Buehne.weg(bildnis); $("#buehne").className = klasse; $("#buehne").replaceChildren(...k); }
-function bewege(liste, ev, wahl) { const s = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (!s || !liste.length) return false; const i = liste.findIndex(x => x === wahl()); liste[(i + s + liste.length) % liste.length].focus(); return true; }
+const Z = { ort: "regal", kat: "alle", blick: "", her: "", suche: "", sort: "summe", ab: true, wahl: null, heim: "", vollzugriff: true, zeit: 0 };
+const FARBEN_F = ["mitternacht", "minze", "rubin", "amethyst", "schiefer"];
+const hilfe = t => { $("#hilfe span").textContent = t; };
 
-/* ---------- Übersicht ---------- */
-function status() {
-  Object.assign(Z, { tipp: "", her: "", suche: "", kat: "alle" }); ortName("Übersicht");
-  const gruppen = Object.keys(KAT).slice(1).map(k => [k, APPS.filter(a => a.kat === k)]).filter(([, l]) => l.length).sort((a, b) => summe(b[1]) - summe(a[1])), max = Math.max(1, ...gruppen.map(([, l]) => summe(l)));
-  const sagen = l => { const g = [...l].sort((a, b) => b.summe - a.summe).slice(0, 3); hilfe("Am größten: " + g.map(a => `${a.name} (${gr(a.summe)})`).join(", ")); };
-  const zeig = (b, l, i) => { trupp.querySelectorAll(".an").forEach(x => x.classList.remove("an")); b.classList.add("an"); if (Z.held !== i) Ton.spiel("zeiger"); Z.held = i; sagen(l); };
-  const helden = gruppen.map(([k, l], i) => el("button", { klasse: "held", onclick: () => { Ton.spiel("gut"); liste({ kat: k }); }, onmouseenter: ev => zeig(ev.currentTarget, l, i), onfocus: ev => zeig(ev.currentTarget, l, i) },
-    kristall3(KAT[k][1]), el("h3", {}, KAT[k][0]), el("span", { klasse: "menge" }, mehrzahl(l.length, "Programm", "Programme")), saeule(l, Math.max(7, summe(l) / max * 100)), el("span", { klasse: "gr" }, gr(summe(l)))));
-  const trupp = el("nav", { klasse: "fenster trupp", "aria-label": "Kategorien" }, helden, el("div", { klasse: "farbhilfe" }, [["p", "Programm"], ["d", "Daten"], ["c", "Cache"]].map(([k, t]) => el("span", {}, el("i", { klasse: "s-" + k }), t))));
-  const befehl = (t, tun) => el("button", { onclick: () => { Ton.spiel("gut"); tun(); } }, t), tage = Math.floor((Date.now() / 1000 - Z.zeit) / 86400);
-  const menue = el("nav", { klasse: "fenster befehle menue", "aria-label": "Befehle" }, befehl("Alle Programme", () => liste({})), befehl("Suchen", () => { liste({}); $(".kopfzeile input").focus(); }), befehl("Tipps", tipps), befehl("Einstellungen", einstellungen));
-  seite("status", "status", trupp, menue, el("div", { klasse: "unten" }, el("div", { klasse: "fenster portrait" }, bildnis.c, el("p", {}, "Ilva")),
-    el("dl", { klasse: "fenster zaehler" }, [["Programme", APPS.length], ["Belegt", gr(summe(APPS))], ["Frei", gr(platte.frei)], ["Gescannt", draht ? vorZeit(Math.max(0, tage)) : "Übung"]].flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)]))));
-  Buehne.dazu(bildnis); Z.seite = ev => { if (ev.key === "ArrowRight" && helden.includes(document.activeElement)) { menue.firstChild.focus(); return true; } if (ev.key === "ArrowLeft" && menue.contains(document.activeElement)) { (helden[Z.held] || helden[0]).focus(); return true; } if (ev.key === "/") { liste({}); $(".kopfzeile input").focus(); return true; } return bewege(menue.contains(document.activeElement) ? [...menue.children] : helden, ev, () => document.activeElement); };
-  const start = helden[Math.min(Z.held, helden.length - 1)]; if (start) start.focus({ preventScroll: true }); else hilfe("Noch leer. Scanne deinen Mac in den Einstellungen.");
+function symbol(a, px) { const e = a.bild ? el("img", { src: a.bild, alt: "" }) : zeichen(a.kat, KAT[a.kat][1]); e.style.cssText = `width:${px}px;height:${px}px`; return e; }
+function stein(f, mal = 2, hell = 1) { const c = leinwand(11, 14); kristall(c.getContext("2d"), 0, 0, f, hell); c.style.cssText = `width:${11 * mal}px;height:${14 * mal}px`; return c; }
+function balken(a, breite) {
+  const t = [["p", "Programm"], ["d", "Daten"], ["c", "Cache"]].filter(([k]) => a[k]);
+  return el("div", { klasse: "stapel", stil: breite ? `width:${breite}%` : "", title: t.map(([k, n]) => `${n} ${gr(a[k])}`).join(" · ") }, t.map(([k]) => el("i", { klasse: "s-" + k, stil: `flex:${Math.max(a[k] / a.summe, .02)}` })));
 }
 
-/* ---------- Liste ---------- */
-const menge = () => Z.her === "macos" ? MACOS : Z.tipp ? TIPPS[Z.tipp][3]() : APPS;
+/* ---------- Ebene 1: Regal ---------- */
+function regal() {
+  Z.ort = "regal"; Object.assign(Z, { kat: "alle", blick: "", her: "", suche: "" }); kopf();
+  const lange = BLICKE.lange[2]();
+  hilfe(lange.length ? `${mehrzahl(lange.length, "Programm hast", "Programme hast")} du über ein Jahr nicht geöffnet. Zusammen ${gr(summe(lange))}.` : "Wähle eine Kategorie oder wirf rechts einen Blick auf Auffälliges.");
+  const je = Object.keys(KAT).slice(1).map(k => [k, APPS.filter(a => a.kat === k)]), max = Math.max(1, ...je.map(([, l]) => summe(l)));
+  const kachel = (k, l, tun) => el("button", { klasse: "fenster kachel", stil: `--f:${KAT[k][1]}`, onclick: tun, onmouseenter: () => { kern.wahl = k; }, onmouseleave: () => { kern.wahl = ""; }, onfocus: () => { kern.wahl = k; } },
+    el("div", { klasse: "k-kopf" }, k === "alle" ? zeichenGross("alle") : stein(KAT[k][1], 2.4, l.length ? 1 : .2), el("div", {}, el("h3", {}, k === "alle" ? "Alles zeigen" : KAT[k][0]), el("small", {}, mehrzahl(l.length, "Programm", "Programme")))),
+    el("div", { klasse: "k-mitte" }, el("div", { klasse: "anteil" }, el("i", { stil: `width:${k === "alle" ? 100 : Math.max(2, summe(l) / max * 100)}%` })), el("b", {}, gr(summe(l)))),
+    el("div", { klasse: "k-apps" }, [...l].sort((a, b) => b.summe - a.summe).slice(0, 3).map(a => el("div", {}, symbol(a, 20), el("span", {}, a.name), el("small", {}, gr(a.summe))))));
+  $("#buehne").className = "regalseite";
+  $("#buehne").replaceChildren(
+    el("div", { klasse: "kacheln" }, je.map(([k, l]) => kachel(k, l, () => { Ton.spiel("gut"); liste({ kat: k }); })), kachel("alle", APPS, () => { Ton.spiel("gut"); liste({}); })),
+    el("div", { klasse: "rechts" }, kernFenster, el("aside", { klasse: "fenster blicke" }, el("h2", {}, "Auf einen Blick"), Object.entries(BLICKE).map(([k, [t, f, hol]]) => { const l = hol(); return el("button", { klasse: "blick", onclick: () => { Ton.spiel("gut"); liste({ blick: k }); } }, stein(f, 1.5), el("span", {}, t, el("small", {}, `${mehrzahl(l.length, "Programm", "Programme")}, ${k === "cache" ? gr(l.reduce((s, a) => s + a.c, 0)) + " Cache" : gr(summe(l))}`))); }),
+      !Z.vollzugriff && el("button", { klasse: "hinweis warn zugriff", onclick: zugriff }, "Einige Datenordner sind noch verschlossen.", el("small", {}, "Hier klicken für genaue Größen")))));
+}
+function zeichenGross(k) { const c = zeichen(k, KAT[k][1]); c.style.cssText = "width:30px;height:30px"; return c; }
+
+/* ---------- Ebene 2: Liste ---------- */
+const SPALTEN = { name: "Name", her: "Herkunft", nutzung: "Zuletzt", summe: "Größe" };
+const grundmenge = () => Z.her === "macos" ? MACOS : Z.blick ? BLICKE[Z.blick][2]() : APPS;
 function treffer() {
-  const s = Z.suche.toLowerCase(), l = menge().filter(a => (Z.kat === "alle" || a.kat === Z.kat) && (!Z.her || a.her === Z.her) && (!s || [a.name, a.text, a.firma, a.kennung, eigenes.notizen[a.id] || "", KAT[a.kat][0], HERKUNFT[a.her], ...a.orte.map(o => o.pfad)].join("\n").toLowerCase().includes(s)));
-  const v = { name: (a, b) => a.name.localeCompare(b.name, "de"), nutzung: (a, b) => a.nutzung - b.nutzung, summe: (a, b) => a.summe - b.summe }[Z.sort]; l.sort((a, b) => Z.ab ? v(b, a) : v(a, b));
+  const s = Z.suche.toLowerCase(), l = grundmenge().filter(a => (Z.kat === "alle" || a.kat === Z.kat) && (!Z.her || a.her === Z.her)
+    && (!s || [a.name, a.text, a.firma, a.kennung, eigenes.notizen[a.id] || "", KAT[a.kat][0], ...a.orte.map(o => o[1])].join("\n").toLowerCase().includes(s)));
+  const v = { name: (a, b) => a.name.localeCompare(b.name, "de"), her: (a, b) => HERKUNFT[a.her][0].localeCompare(HERKUNFT[b.her][0]) || a.name.localeCompare(b.name, "de"), nutzung: (a, b) => (a.nutzung < 0) - (b.nutzung < 0) ? 0 : a.nutzung - b.nutzung, summe: (a, b) => a.summe - b.summe }[Z.sort];
+  l.sort((a, b) => Z.ab ? v(b, a) : v(a, b));
   return Z.sort === "nutzung" ? [...l.filter(a => a.nutzung >= 0), ...l.filter(a => a.nutzung < 0)] : l;
 }
 function liste(neu) {
-  Object.assign(Z, neu);
-  const titel = el("h2"), feld = el("input", { type: "search", placeholder: "Suchen", "aria-label": "Suchen nach Name, Hersteller, Notiz oder Ordner", oninput: ev => { Z.suche = ev.target.value; zeichne(); } }), spalten = el("div", { klasse: "spalten" }), rolle = el("div", { klasse: "rolle" }), karte = el("aside", { klasse: "fenster karte" }); feld.value = Z.suche;
-  const her = el("select", { "aria-label": "Herkunft", onchange: ev => { Z.her = ev.target.value; if (Z.her === "macos") Object.assign(Z, { tipp: "", kat: "alle" }); Ton.spiel("zeiger"); zeichne(); } }, el("option", { value: "" }, "Jede Herkunft"), Object.entries(HERKUNFT).filter(([k]) => ALLE.some(a => a.her === k)).map(([k, t]) => el("option", { value: k, selected: k === Z.her }, t)));
-  const blaettern = r => { const k = ["alle", ...Object.keys(KAT).slice(1).filter(x => menge().some(a => a.kat === x))]; Z.kat = k[(Math.max(0, k.indexOf(Z.kat)) + r + k.length) % k.length]; Ton.spiel("gut"); zeichne(); };
-  const pfeil = (r, t) => el("button", { klasse: "pfeil" + (r > 0 ? " rechts" : ""), "aria-label": t, title: t, onclick: () => blaettern(r) }, el("i"));
+  Object.assign(Z, { ort: "liste" }, neu); kopf();
+  const feld = el("input", { type: "search", placeholder: "Suchen: Name, Notiz, Hersteller, Ordner …", "aria-label": "Suchen", oninput: ev => { Z.suche = ev.target.value; zeichne(); } }); feld.value = Z.suche;
+  const kat = el("nav", { klasse: "fenster kategorien", "aria-label": "Kategorien" }), filter = el("div", { klasse: "filter" }), spalten = el("div", { klasse: "spalten" }), rolle = el("div", { klasse: "liste" }), fuss = el("div", { klasse: "fuss" }), karte = el("aside", { klasse: "fenster detail karte" });
   function zeichne() {
-    const l = treffer(); if (!l.some(a => a.id === Z.wahl)) Z.wahl = l.length ? l[0].id : null;
-    titel.textContent = Z.kat === "alle" ? Z.tipp ? TIPPS[Z.tipp][0] : "Alle Programme" : KAT[Z.kat][0]; ortName(`${mehrzahl(l.length, "Programm", "Programme")}, ${gr(summe(l))}`);
-    spalten.replaceChildren(...[["name", "Name", "n"], ["nutzung", "Zuletzt benutzt", "z"], ["summe", "Größe", "g"]].map(([k, t, c]) => el("button", { klasse: c + (Z.sort === k ? " gold" : ""), onclick: () => { Ton.spiel("zeiger"); if (Z.sort === k) Z.ab = !Z.ab; else { Z.sort = k; Z.ab = k !== "name"; } zeichne(); } }, t, Z.sort === k && el("i", { klasse: Z.ab ? "ab" : "auf" }))));
-    rolle.replaceChildren(...l.map(a => el("button", { klasse: "zeile" + (a.id === Z.wahl ? " an" : ""), "data-id": a.id, tabindex: "-1", onclick: () => waehl(a.id) }, symbol(a), el("span", { klasse: "n" }, a.name, eigenes.notizen[a.id] && el("em", { title: eigenes.notizen[a.id] }, " ·Notiz"), eigenes.voll && el("small", {}, a.text || a.firma || HERKUNFT[a.her])), el("span", { klasse: "z" + (a.nutzung >= 365 ? " alt" : "") }, a.nutzung < 0 ? "–" : vorZeit(a.nutzung)), el("span", { klasse: "g" }, gr(a.summe)))));
-    if (!l.length) rolle.append(el("div", { klasse: "leer" }, "Hier passt nichts zu deiner Auswahl.")); else rolle.querySelector(".an").scrollIntoView({ block: "nearest" }); zeigKarte();
+    const grund = grundmenge();
+    kat.replaceChildren(...Object.entries(KAT).map(([k, [t, f]]) => { const n = k === "alle" ? grund.length : grund.filter(a => a.kat === k).length;
+      return el("button", { klasse: "zeile" + (k === Z.kat ? " an" : "") + (n ? "" : " zu"), onclick: () => { Ton.spiel("gut"); Z.kat = k; zeichne(); } }, zeichen(k, f), el("span", {}, t), el("b", { klasse: "zahl" }, n)); }));
+    filter.replaceChildren(...[["", ["Alle", "#f3f4ff"]], ...Object.entries(HERKUNFT).filter(([k]) => ALLE.some(a => a.her === k))].map(([k, [t, f]]) => el("button", { klasse: "chip" + (Z.her === k ? " aktiv" : ""), stil: `--q:${f}`, "aria-pressed": String(Z.her === k), onclick: () => { Ton.spiel("zeiger"); Z.her = k; if (k === "macos") { Z.blick = ""; Z.kat = "alle"; } zeichne(); } }, t)),
+      el("button", { klasse: "chip dichte", title: "Wechselt zwischen wenig und viel je Zeile", onclick: () => { Ton.spiel("zeiger"); eigenes.voll = !eigenes.voll; merken(); zeichne(); } }, eigenes.voll ? "Ausführlich" : "Kompakt"));
+    if (Z.blick && Z.her !== "macos") filter.prepend(el("button", { klasse: "chip blickchip", title: "Diesen Blick aufheben", onclick: () => { Ton.spiel("zurueck"); Z.blick = ""; zeichne(); kopf(); } }, BLICKE[Z.blick][0] + "  ×"));
+    spalten.replaceChildren(...Object.entries(SPALTEN).map(([k, t]) => el("button", { klasse: "sp-" + k + (Z.sort === k ? " gold" : ""), onclick: () => { Ton.spiel("zeiger"); if (Z.sort === k) Z.ab = !Z.ab; else { Z.sort = k; Z.ab = k === "summe" || k === "nutzung"; } zeichne(); } }, t, Z.sort === k && el("i", { klasse: Z.ab ? "ab" : "auf" }))));
+    const l = treffer(), max = Math.max(1, ...l.map(a => a.summe)); if (!l.some(a => a.id === Z.wahl)) Z.wahl = l.length ? l[0].id : null;
+    rolle.classList.toggle("voll", eigenes.voll);
+    rolle.replaceChildren(...l.map(a => el("button", { klasse: "zeile" + (a.id === Z.wahl ? " an" : ""), "data-id": a.id, tabindex: "-1", onclick: () => waehl(a.id) },
+      symbol(a, eigenes.voll ? 32 : 24), el("span", { klasse: "name" }, a.name, eigenes.notizen[a.id] && el("em", { title: eigenes.notizen[a.id] }, " ✎"), eigenes.voll && el("small", {}, a.text || [a.firma, a.version].filter(Boolean).join(", ") || " ")),
+      el("span", { klasse: "sp-her", stil: `color:${HERKUNFT[a.her][1]}` }, HERKUNFT[a.her][0]), el("span", { klasse: "sp-nutzung" + (a.nutzung >= 365 ? " alt" : "") }, vorZeit(a.nutzung)),
+      el("span", { klasse: "sp-summe" }, gr(a.summe), eigenes.voll && balken(a, Math.max(14, a.summe / max * 100))))));
+    if (!l.length) rolle.append(el("div", { klasse: "leer" }, "Hier passt nichts zu deiner Auswahl."));
+    fuss.replaceChildren(el("span", {}, mehrzahl(l.length, "Programm", "Programme")), el("b", {}, gr(summe(l)))); kern.wahl = Z.kat; zeigKarte();
   }
-  function waehl(id) { if (id !== Z.wahl) Ton.spiel("zeiger"); Z.wahl = id; rolle.querySelectorAll(".zeile").forEach(z => { const w = z.dataset.id === id; z.classList.toggle("an", w); if (w) z.scrollIntoView({ block: "nearest" }); }); zeigKarte(); }
+  function waehl(id) { if (id !== Z.wahl) Ton.spiel("zeiger"); Z.wahl = id; rolle.querySelectorAll(".zeile").forEach(z => { const w = +z.dataset.id === id; z.classList.toggle("an", w); if (w) z.scrollIntoView({ block: "nearest" }); }); zeigKarte(); }
+
+  /* ---------- Ebene 3: Karte ---------- */
   function zeigKarte() {
     const a = ALLE.find(x => x.id === Z.wahl); if (!a) { karte.replaceChildren(el("div", { klasse: "leer" }, "Kein Programm ausgewählt.")); return; }
-    hilfe(a.text || [a.name, a.firma && "von " + a.firma].filter(Boolean).join(" "));
-    const blatt = [() => [el("div", { klasse: "gesamt" }, gr(a.summe)), saeule([a]), el("div", { klasse: "legende" }, [["p", "Programm"], ["d", "Daten"], ["c", "Cache"]].map(([k, t]) => el("span", {}, el("i", { klasse: "s-" + k }), t, el("b", {}, gr(a[k]))))),
-        el("dl", { klasse: "angaben" }, [["Zuletzt benutzt", vorZeit(a.nutzung)], ["Installiert", a.seit ? datum(a.seit) : "unbekannt"], ["Herkunft", HERKUNFT[a.her]], ["Version", a.version || "–"], ["Gebaut für", CHIP[a.chip]], a.auto && ["Autostart", "ja"], a.dienst && ["Hintergrunddienst", "ja"]].filter(Boolean).flatMap(([x, y]) => [el("dt", {}, x), el("dd", {}, y)]))],
-      () => [...a.orte.map(o => el("button", { klasse: "ort", title: "Im Finder zeigen", onclick: () => zeigen(o.pfad) }, el("b", {}, o.art, el("i", {}, o.gesperrt ? "verschlossen" : o.groesse ? gr(o.groesse) : "")), el("span", {}, kurz(o.pfad)), o.geteilt && el("em", {}, el("small", {}, "Geteilt mit anderen, zählt hier nicht mit")))), a.kennung && el("small", {}, "Kennung: " + a.kennung)],
-      () => { const n = el("textarea", { placeholder: "Zum Beispiel: brauche ich für die Arbeit", "aria-label": "Notiz", oninput: ev => { const t = ev.target.value.trim(); if (t) eigenes.notizen[a.id] = t; else delete eigenes.notizen[a.id]; merken(); }, onchange: zeichne }); n.value = eigenes.notizen[a.id] || "";
-        return [el("div", { klasse: "label" }, "Deine Notiz"), n, el("div", { klasse: "label" }, "Kategorie"), el("select", { "aria-label": "Kategorie ändern", onchange: ev => { a.kat = eigenes.kategorien[a.id] = ev.target.value; merken(); if (Z.kat !== "alle") Z.kat = a.kat; Ton.spiel("gut"); zeichne(); } }, Object.entries(KAT).slice(1).map(([k, [t]]) => el("option", { value: k, selected: k === a.kat }, t)))]; }][Z.reiter]();
-    karte.replaceChildren(el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, symbol(a)), el("div", {}, el("h2", {}, a.name), el("small", {}, a.firma || HERKUNFT[a.her]))),
-      el("div", { klasse: "reiter" }, ["Werte", "Ordner", "Notiz"].map((t, i) => el("button", { klasse: i === Z.reiter ? "auf" : "", "aria-pressed": String(i === Z.reiter), onclick: () => { Z.reiter = i; Ton.spiel("zeiger"); zeigKarte(); } }, t))), el("div", { klasse: "blatt" }, blatt));
+    hilfe(a.text || [a.name, a.firma && "von " + a.firma].filter(Boolean).join(" ")); karte.scrollTop = 0;
+    const notiz = el("textarea", { rows: 2, placeholder: "Zum Beispiel: brauche ich für die Arbeit", "aria-label": "Notiz", oninput: ev => { const t = ev.target.value.trim(); if (t) eigenes.notizen[a.id] = t; else delete eigenes.notizen[a.id]; merken(); }, onchange: zeichne }); notiz.value = eigenes.notizen[a.id] || "";
+    const wahl = el("select", { "aria-label": "Kategorie ändern", onchange: ev => { a.kat = eigenes.kategorien[a.id] = ev.target.value; merken(); if (Z.kat !== "alle") Z.kat = a.kat; Ton.spiel("gut"); werte(); zeichne(); } }, Object.entries(KAT).slice(1).map(([k, [t]]) => el("option", { value: k, selected: k === a.kat }, t)));
+    const abschnitt = (t, ...k) => el("section", {}, el("h3", {}, t), ...k), paar = l => el("dl", { klasse: "angaben" }, l.flatMap(([x, y]) => [el("dt", {}, x), el("dd", {}, y)]));
+    karte.replaceChildren(
+      el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, symbol(a, 64)), el("div", {}, el("h2", { klasse: a.name.split(" ").some(w => w.length > 11) ? "lang" : "" }, a.name), el("small", {}, a.firma || HERKUNFT[a.her][0]))),
+      abschnitt("Speicher", el("div", { klasse: "gesamt" }, gr(a.summe)), balken(a), el("div", { klasse: "legende" }, [["p", "Programm"], ["d", "Daten"], ["c", "Cache"]].map(([k, t]) => el("span", {}, el("i", { klasse: "s-" + k }), t, el("b", {}, gr(a[k])))))),
+      abschnitt("Angaben", paar([["Herkunft", HERKUNFT[a.her][0]], ["Version", a.version || "–"], ["Installiert", a.seit ? datum(a.seit) : "unbekannt"], ["Zuletzt benutzt", vorZeit(a.nutzung)], ["Gebaut für", SCHNELL[a.chip]], ["Autostart", a.auto ? "ja" : "nicht erkannt"], ["Dienst", a.dienst ? "ja" : "nein"]])),
+      abschnitt("Kategorie", wahl),
+      abschnitt("Liegt in", a.orte.map(o => el("button", { klasse: "ort", title: "Im Finder zeigen", onclick: () => zeigen(o.pfad) }, el("b", {}, o.art, el("i", {}, o.gesperrt ? "verschlossen" : o.groesse ? gr(o.groesse) : "")), el("span", {}, kurz(o.pfad)), o.geteilt && el("em", {}, "Teilt es sich mit anderen Programmen, zählt hier nicht mit"))), a.kennung && el("div", { klasse: "kennung" }, a.kennung)),
+      abschnitt("Deine Notiz", notiz));
   }
-  Z.seite = ev => {
-    if (ev.target.matches("textarea,select")) { if (ev.key === "Escape") { ev.target.blur(); return true; } return false; }
-    const l = treffer(), i = l.findIndex(a => a.id === Z.wahl), s = { ArrowDown: 1, ArrowUp: -1, PageDown: 9, PageUp: -9 }[ev.key]; if (s && l.length) { waehl(l[Math.max(0, Math.min(l.length - 1, i + s))].id); return true; }
-    if (ev.key === "Escape" && Z.suche) { Z.suche = feld.value = ""; zeichne(); return true; } if (ev.target === feld) { if (ev.key === "Escape") zurueck(); return ev.key === "Escape"; }
-    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { blaettern(ev.key === "ArrowLeft" ? -1 : 1); return true; } if ("123".includes(ev.key) && ev.key) { Z.reiter = +ev.key - 1; Ton.spiel("zeiger"); zeigKarte(); return true; } if (ev.key === "/") { feld.focus(); return true; }
-    return false;
+  liste.taste = ev => {
+    if (ev.target.matches("textarea,select")) { if (ev.key === "Escape") ev.target.blur(); return; }
+    const l = treffer(), i = l.findIndex(a => a.id === Z.wahl), s = { ArrowDown: 1, ArrowUp: -1, PageDown: 8, PageUp: -8 }[ev.key], k = Object.keys(KAT);
+    if (s && l.length) { waehl(l[Math.max(0, Math.min(l.length - 1, i + s))].id); return true; }
+    if (ev.key === "Escape") { if (Z.suche) { Z.suche = feld.value = ""; zeichne(); } else { Ton.spiel("zurueck"); regal(); } return true; }
+    if (ev.target === feld) return;
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { Z.kat = k[(k.indexOf(Z.kat) + (ev.key === "ArrowLeft" ? 11 : 1)) % 12]; Ton.spiel("gut"); zeichne(); return true; }
+    if (ev.key === "/") { feld.focus(); return true; }
   };
-  seite("liste", "liste2", el("div", { klasse: "fenster kopfzeile" }, rueckKnopf(), el("div", { klasse: "blaettern" }, pfeil(-1, "Vorige Kategorie"), titel, pfeil(1, "Nächste Kategorie")), feld, her), el("section", { klasse: "fenster tafel" }, spalten, rolle), karte); zeichne();
-}
-const rueckKnopf = () => el("button", { klasse: "knopf", onclick: zurueck }, "Zurück");
-function zurueck() { Ton.spiel("zurueck"); if (Z.ort === "liste" && Z.tipp) tipps(); else status(); }
-
-/* ---------- Tipps und Einstellungen ---------- */
-function tipps() {
-  Object.assign(Z, { kat: "alle", her: "", suche: "" }); ortName("Tipps"); hilfe("Ilva hat nachgesehen, wo sich ein zweiter Blick lohnt.");
-  const waehl = ev => { knoepfe.forEach(k => k.classList.remove("an")); ev.currentTarget.classList.add("an"); };
-  const knoepfe = Object.entries(TIPPS).map(([k, [t, u, f, hol]]) => { const l = hol(); return el("button", { klasse: "tipp", onclick: () => { Ton.spiel("gut"); liste({ tipp: k, kat: "alle" }); }, onfocus: waehl, onmouseenter: waehl }, kristall3(f), el("div", {}, el("h3", {}, t), el("small", {}, l.length ? u : "Nichts gefunden.")), el("b", {}, l.length ? `${l.length} · ${k === "cache" ? gr(l.reduce((s, a) => s + a.c, 0)) : gr(summe(l))}` : "0")); });
-  seite("tipps", "seite", el("section", { klasse: "fenster" }, knoepfe, !Z.vollzugriff && el("button", { klasse: "hinweis warn", stil: "margin:14px 14px 0", onclick: zugriff }, "Einige Datenordner sind noch verschlossen. Hier klicken für genaue Größen."), el("div", { stil: "margin:auto 14px 4px;align-self:flex-start;padding-top:12px" }, rueckKnopf())));
-  Z.seite = ev => bewege(knoepfe, ev, () => document.activeElement); knoepfe[0].focus();
-}
-function einstellungen() {
-  ortName("Einstellungen"); hilfe("Stell dir Inventarium so ein, wie es dir gefällt.");
-  const setz = w => { Object.assign(eigenes, w); merken(); anwenden(); Ton.spiel("gut"); einstellungen(); }, zeile = (t, u, ...k) => el("div", { klasse: "wahl" }, el("div", {}, t, el("small", {}, u)), ...k);
-  const schalter = (k, t, u, an = "An", aus = "Aus") => zeile(t, u, ...[[an, true], [aus, false]].map(([n, w]) => el("button", { klasse: "knopf" + (eigenes[k] === w ? " aktiv" : ""), "aria-pressed": String(eigenes[k] === w), onclick: () => setz({ [k]: w }) }, n)));
-  seite("einstellungen", "seite", el("section", { klasse: "fenster" },
-    zeile("Mac neu scannen", Z.zeit ? `Letzter Stand: ${new Date(Z.zeit * 1000).toLocaleString("de-DE", { dateStyle: "long", timeStyle: "short" })}` : "Noch nie gescannt", el("button", { klasse: "knopf aktiv", onclick: () => { Ton.spiel("gut"); scannen(); } }, "Neu scannen")),
-    zeile("Fensterfarbe", FARBEN_F[eigenes.farbe][0], ...Object.entries(FARBEN_F).map(([k, [n, a, b]]) => el("button", { klasse: "farbe" + (eigenes.farbe === k ? " aktiv" : ""), title: n, "aria-label": n, stil: `background:linear-gradient(145deg,${a},${b})`, onclick: () => setz({ farbe: k }) }))),
-    schalter("voll", "Zeilen in der Liste", "Mit oder ohne Beschreibung unter dem Namen", "Ausführlich", "Schlicht"), schalter("ton", "Töne", "Kleine Klänge beim Auswählen und Scannen"), schalter("bewegung", "Bewegung", "Aus schont den Akku"),
-    zeile("Festplattenvollzugriff", Z.vollzugriff ? "Erteilt, alle Größen sind genau" : "Fehlt, manche Datenordner bleiben ungemessen", !Z.vollzugriff && el("button", { klasse: "knopf", onclick: zugriff }, "So geht es")),
-    el("div", { stil: "margin:auto 14px 4px;align-self:flex-start;padding-top:12px" }, rueckKnopf()))); Z.seite = () => false;
-}
-function anwenden() { if (!FARBEN_F[eigenes.farbe]) eigenes.farbe = "mitternacht"; document.documentElement.dataset.farbe = eigenes.farbe; Ton.stellen(eigenes.ton); const ruhig = !eigenes.bewegung || matchMedia("(prefers-reduced-motion:reduce)").matches; Buehne.an = !ruhig; document.body.classList.toggle("ruhig", ruhig); }
-
-/* ---------- Scan als Kampf ---------- */
-const titelszene = new Oberstadt($("#titelbild")), kampf = new Oberstadt($("#kampfbild"), true); let quellen = [];
-function zeig(id) { for (const x of ["titel", "kampf", "haupt"]) $("#" + x).hidden = x !== id; if (id !== "haupt") Buehne.weg(bildnis); [[titelszene, "titel"], [kampf, "kampf"]].forEach(([x, n]) => n === id ? Buehne.dazu(x) : Buehne.weg(x)); }
-const warte = ms => new Promise(f => setTimeout(f, ms));
-async function scannen() {
-  Z.ort = "kampf"; Z.seite = null; if (Buehne.an) { $("#blende").hidden = false; await warte(600); } zeig("kampf"); $("#blende").hidden = true; kampf.art = "lampe"; kampf.rest = 1; kampf.zahlen = [];
-  const namen = quellen.map(t => el("div", {}, el("span", {}, t), el("b", {}, ""))), balken = quellen.map(() => el("div", {}, "ZEIT", el("div", { klasse: "rinne" }, el("i")))); $("#kampfnamen").replaceChildren(...namen); $("#kampfbalken").replaceChildren(...balken); $("#kampfruf").textContent = "Ilva hebt die Laterne";
-  hoerer.scan = d => { balken[d.nr].offsetWidth; const k = d.stand === "sucht" ? "laeuft" : "fertig"; namen[d.nr].className = balken[d.nr].className = k; if (k === "laeuft") $("#kampfruf").textContent = quellen[d.nr]; else { namen[d.nr].lastChild.textContent = d.anzahl; kampf.rest = 1 - (d.nr + 1) / quellen.length; kampf.schlag(String(d.anzahl)); Ton.spiel(d.anzahl ? "fund" : "nein"); } };
-  try {
-    const r = await frag("scan"); await warte(700); kampf.art = "jubel"; Ton.spiel("geschafft"); uebernehmen(r); $("#kampfruf").textContent = "Geschafft!";
-    const weiter = () => { $("#schleier").hidden = true; bildnis.freuen(); zeig("haupt"); status(); };
-    $("#kampfnamen").replaceChildren(el("div", { klasse: "fertig" }, el("span", {}, "Programme gefunden"), el("b", {}, APPS.length)), el("div", { klasse: "fertig" }, el("span", {}, "Belegter Platz"), el("b", {}, gr(summe(APPS)))), el("div", { klasse: "fertig" }, el("span", {}, "Kategorien"), el("b", {}, new Set(APPS.map(a => a.kat)).size)));
-    const k = el("button", { klasse: "knopf aktiv", onclick: () => { Ton.spiel("gut"); weiter(); } }, "Zur Übersicht"); $("#kampfbalken").replaceChildren(el("p", { stil: "color:var(--text)" }, "Ab jetzt öffnet Inventarium direkt diesen Stand. Neu scannen kannst du in den Einstellungen."), el("span", {}, k)); k.focus();
-  } catch (f) { if (APPS.length) { zeig("haupt"); status(); hilfe(f.message); } else { zeig("titel"); $("#titelhinweis").textContent = f.message; } }
+  $("#buehne").className = "listenseite";
+  $("#buehne").replaceChildren(el("div", { klasse: "links" }, kat, kernFenster), el("section", { klasse: "fenster regal" }, el("div", { klasse: "werkzeug" }, feld), filter, spalten, rolle, fuss), karte);
+  zeichne();
 }
 
-/* ---------- Rest ---------- */
-async function zeigen(p) { Ton.spiel("gut"); try { await frag("zeigen", { pfad: p }); if (!draht) hilfe("In der echten App öffnet sich hier der Finder."); } catch (f) { Ton.spiel("nein"); hilfe(f.message); } }
-function schliessen() { $("#schleier").hidden = true; Ton.spiel("zurueck"); }
-function zugriff() {
-  $("#dialog").replaceChildren(el("h2", {}, "Verschlossene Ordner öffnen"), el("p", {}, "macOS hält manche Datenordner verschlossen, vor allem die von App-Store-Programmen. Mit dem Festplattenvollzugriff werden ihre Größen genau."),
-    el("ol", {}, el("li", {}, "Einstellungen öffnen und Inventarium einschalten. Fehlt es in der Liste, füge es mit dem Plus hinzu."), el("li", {}, "Inventarium beenden und neu starten."), el("li", {}, "In den Einstellungen neu scannen.")), el("p", { klasse: "hinweis" }, "Das ist freiwillig. Inventarium liest nur, löscht nichts und schickt nichts weg."),
-    el("div", { klasse: "reihe" }, el("button", { klasse: "knopf", onclick: schliessen }, "Später"), el("button", { klasse: "knopf aktiv", onclick: () => { frag("vollzugriff"); schliessen(); } }, "Einstellungen öffnen"))); $("#schleier").hidden = false; $("#dialog .knopf").focus();
+/* ---------- Rahmen ---------- */
+function kopf() {
+  const k = (t, an, tun) => el("button", { klasse: an ? "an" : "", "aria-current": an ? "page" : false, onclick: () => { Ton.spiel("gut"); tun(); } }, t);
+  $("#tabs").replaceChildren(k("Regal", Z.ort === "regal", regal), k("Liste", Z.ort === "liste", () => liste({})));
+  $("#knoepfe").replaceChildren(el("button", { onclick: einstellungen }, "Einstellungen"));
 }
-function waehleName(n) { const a = ALLE.find(x => x.name === n); if (a) { Z.wahl = a.id; liste({ kat: "alle", tipp: "" }); } }
+function anwenden() { document.documentElement.dataset.farbe = FARBEN_F.includes(eigenes.farbe) ? eigenes.farbe : "mitternacht"; Ton.stellen(eigenes.ton); }
+const kern = new Speicherkern(el("canvas")), kernText = el("div", { klasse: "kerntext" }), kernFenster = el("section", { klasse: "fenster kern", "aria-label": "Speicher" }, kern.c, kernText);
+function werte() {
+  const belegt = platte.gesamt - platte.frei, apps = summe(APPS); kern.setzen(belegt / platte.gesamt, Math.min(belegt, apps) / platte.gesamt);
+  kernText.replaceChildren(el("b", {}, gr(platte.frei) + " frei"), el("span", {}, `${Math.round(belegt / platte.gesamt * 100)} % belegt`), el("span", { klasse: "nur-regal" }, el("i", { stil: `background:${kern.saft()[0]}` }), "Programme", el("em", {}, gr(apps))), el("span", { klasse: "nur-regal" }, el("i", { stil: `background:${kern.saft()[1]}` }), "Übriges", el("em", {}, gr(Math.max(0, belegt - apps)))));
+}
 addEventListener("keydown", ev => {
-  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
   if (!$("#schleier").hidden) { if (ev.key === "Escape") schliessen(); return; }
-  if (!$("#titel").hidden) { if (bewege([...$("#titelmenue").children], ev, () => document.activeElement)) ev.preventDefault(); return; }
-  if (Z.seite && Z.seite(ev)) { ev.preventDefault(); return; }
-  if (ev.key === "Escape" && ["liste", "tipps", "einstellungen"].includes(Z.ort)) { zurueck(); ev.preventDefault(); }
+  if (!$("#titel").hidden) { const k = [...document.querySelectorAll("#titelmenue button:not(:disabled)")], s = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (s) { k[(k.indexOf(document.activeElement) + s + k.length) % k.length].focus(); Ton.spiel("zeiger"); ev.preventDefault(); } return; }
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  if (Z.ort === "suche") return;
+  if (Z.ort === "liste") { if (liste.taste(ev)) ev.preventDefault(); return; }
+  const k = [...document.querySelectorAll(".kachel,.blick")], i = k.indexOf(document.activeElement), sp = getComputedStyle($(".kacheln")).gridTemplateColumns.split(" ").length;
+  const s = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: i >= 12 ? 1 : sp, ArrowUp: i > 12 ? -1 : -sp }[ev.key];
+  if (s) { k[Math.max(0, Math.min(k.length - 1, i < 0 ? 0 : i + s))].focus(); Ton.spiel("zeiger"); ev.preventDefault(); } else if (ev.key === "/") { liste({}); $("input").focus(); ev.preventDefault(); }
 });
+if (matchMedia("(prefers-reduced-motion:reduce)").matches) { Buehne.an = false; document.body.classList.add("ruhig"); }
+/* ---------- Start und Scan ---------- */
+const stadt = new Stadt($("#titelbild")), scankern = new Speicherkern($("#scanbild"), true); stadt.ohneFigur = true; scankern.tempo = 4; let quellen = [];
+function zeig(id) { for (const x of ["titel", "suche", "haupt"]) $("#" + x).hidden = x !== id; [[stadt, "titel"], [scankern, "suche"], [kern, "haupt"]].forEach(([x, n]) => n === id ? Buehne.dazu(x) : Buehne.weg(x)); }
+function oeffnen(r) { uebernehmen(r); anwenden(); werte(); zeig("haupt"); regal(); }
+async function zeigen(p) { Ton.spiel("gut"); try { await frag("zeigen", { pfad: p }); if (!draht) hilfe("In der echten App öffnet sich hier der Finder: " + p); } catch (f) { Ton.spiel("nein"); hilfe(f.message); } }
+async function scannen() {
+  Object.assign(scankern, { ist: 0, istP: 0, belegt: 0, programme: 0, wahl: "" }); zeig("suche"); Z.ort = "suche"; const bunt = ["internet", "terminal", "spiele", "buero", "medien"];
+  const z = quellen.map(t => el("div", { klasse: "balken" }, el("span", {}, t), el("div", { klasse: "rinne" }, el("i")), el("b", {}, ""))); $("#scanliste").replaceChildren(...z);
+  hoerer.scan = d => { z[d.nr].offsetWidth; z[d.nr].className = "balken " + (d.stand === "sucht" ? "laeuft" : "fertig"); scankern.wahl = bunt[d.nr % 5]; scankern.belegt = (d.nr + (d.stand === "sucht" ? .3 : 1)) / quellen.length * .78; scankern.programme = scankern.belegt * .5; if (d.stand === "fertig") { z[d.nr].lastChild.textContent = d.anzahl; if (d.anzahl) Ton.spiel("fund"); } };
+  try { const r = await frag("scan"); await new Promise(f => setTimeout(f, 400)); oeffnen(r); } catch (f) { if (APPS.length) { zeig("haupt"); regal(); hilfe(f.message); } else { zeig("titel"); $("#titelhinweis").textContent = f.message; } }
+}
+function dialog(...k) { $("#dialog").replaceChildren(...k); $("#schleier").hidden = false; const b = $("#dialog .knopf"); if (b) b.focus(); }
+function schliessen() { $("#schleier").hidden = true; Ton.spiel("zurueck"); }
+function einstellungen() {
+  Ton.spiel("gut"); const neu = () => { merken(); anwenden(); einstellungen(); }, zeile = (t, u, ...k) => el("div", { klasse: "wahl" }, el("div", {}, t, el("small", {}, u)), ...k);
+  const namen = { mitternacht: ["Mitternacht", "#1b2fa8", "#04062b"], minze: ["Minze", "#12705a", "#021713"], rubin: ["Rubin", "#8d1f46", "#1d030e"], amethyst: ["Amethyst", "#5a2aa6", "#100425"], schiefer: ["Schiefer", "#4a5468", "#0c0e14"] };
+  dialog(el("h2", {}, "Einstellungen"),
+    zeile("Mac neu scannen", Z.zeit ? "Letzter Stand: " + new Date(Z.zeit * 1000).toLocaleString("de-DE", { dateStyle: "long", timeStyle: "short" }) : "Noch nicht gescannt", el("button", { klasse: "knopf", onclick: () => { schliessen(); scannen(); } }, "Neu scannen")),
+    zeile("Fensterfarbe", (namen[eigenes.farbe] || namen.mitternacht)[0], ...Object.entries(namen).map(([k, [n, a, b]]) => el("button", { klasse: "farbe" + (eigenes.farbe === k ? " aktiv" : ""), title: n, "aria-label": n, stil: `background:linear-gradient(150deg,${a},${b})`, onclick: () => { eigenes.farbe = k; neu(); } }))),
+    zeile("Töne", "Kleine Klänge beim Auswählen", ...[["An", true], ["Aus", false]].map(([n, w]) => el("button", { klasse: "knopf" + (eigenes.ton === w ? " aktiv" : ""), "aria-pressed": String(eigenes.ton === w), onclick: () => { eigenes.ton = w; neu(); } }, n))),
+    zeile("Festplattenvollzugriff", Z.vollzugriff ? "Erteilt, alle Größen sind genau" : "Fehlt, manche Ordner bleiben ungemessen", !Z.vollzugriff && el("button", { klasse: "knopf", onclick: zugriff }, "So geht es")),
+    el("div", { klasse: "reihe" }, el("button", { klasse: "knopf", onclick: schliessen }, "Fertig")));
+}
+function zugriff() {
+  dialog(el("h2", {}, "Verschlossene Ordner öffnen"), el("p", {}, "macOS hält manche Datenordner verschlossen, vor allem die von App-Store-Programmen. Inventarium sieht sie, darf aber nicht messen, was darin liegt. Mit dem Festplattenvollzugriff werden die Größen genau."),
+    el("ol", {}, el("li", {}, "Einstellungen öffnen und Inventarium einschalten. Fehlt es in der Liste, füge es mit dem Plus hinzu."), el("li", {}, "Inventarium beenden und neu starten."), el("li", {}, "Neu scannen.")),
+    el("p", { klasse: "hinweis" }, "Das ist freiwillig. Inventarium liest nur, löscht nichts und schickt nichts weg."),
+    el("div", { klasse: "reihe" }, el("button", { klasse: "knopf", onclick: schliessen }, "Später"), el("button", { klasse: "knopf aktiv", onclick: () => { frag("vollzugriff"); schliessen(); } }, "Einstellungen öffnen")));
+}
+function waehleName(n) { const a = APPS.find(x => x.name === n); if (a) { Z.wahl = a.id; liste({}); } }
 async function start() {
   const r = await frag("start"); eigenes = { ...eigenes, ...r.eigenes }; quellen = r.quellen; Z.heim = r.heim; anwenden();
-  if (r.letzter && r.letzter.anzahl) { uebernehmen(await frag("laden")); zeig("haupt"); status(); return; }     // schon gescannt: direkt hinein
-  zeig("titel"); const k = (t, tun) => el("button", { onclick: () => { Ton.spiel("gut"); tun(); }, onmouseenter: ev => ev.target.focus() }, t); $("#titelmenue").classList.add("menue"); $("#titelmenue").replaceChildren(k("Mac scannen", scannen), k("Beenden", () => frag("beenden"))); $("#titelmenue button").focus();
+  if (r.letzter && r.letzter.anzahl) { oeffnen(await frag("laden")); return; }      // schon gescannt: direkt ins Regal
+  zeig("titel"); $("#version").textContent = draht ? "Version " + r.version : "Übungsmodus";
+  const k = (t, tun) => el("button", { onclick: () => { Ton.spiel("gut"); tun(); }, onmouseenter: ev => ev.target.focus(), onfocus: ev => { document.querySelectorAll("#titelmenue .an").forEach(x => x.classList.remove("an")); ev.target.classList.add("an"); } }, t);
+  $("#titelmenue").replaceChildren(k("Mac scannen", scannen), k("Beenden", () => frag("beenden")));
+  $("#titelmenue button").focus();
 }
 document.fonts.ready.then(start);
