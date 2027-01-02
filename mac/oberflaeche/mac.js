@@ -198,4 +198,6 @@ async function start() {
   $("#titelmenue").replaceChildren(k("Mac scannen", scannen), k("Beenden", () => frag("beenden")));
   $("#titelmenue button").focus();
 }
+/* Ohne Bewegung steht das Bild still, muss Füllstand und Farbe aber trotzdem zeigen */
+setInterval(() => { if (!Buehne.an) Buehne.szenen.forEach(s => s.malen(1)); }, 400);
 document.fonts.ready.then(start);

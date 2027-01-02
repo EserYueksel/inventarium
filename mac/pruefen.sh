@@ -27,4 +27,4 @@ PROBE_ZIEL="$PWD/pruefung" dist/Probe.app/Contents/MacOS/Inventarium & P=$!
 wait $P || true
 pkill -P $W; kill $W 2>/dev/null || true
 ls -la pruefung
-[ -s pruefung/9.png ]
+[ -s pruefung/10.png ]

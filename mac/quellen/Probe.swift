@@ -9,7 +9,7 @@ final class Probe {
     init(_ f: Fenster) { self.f = f }
 
     func los() {
-        let schritte: [(String, Double)] = [("1", 3), ("scannen();1", 1), ("1", 60), ("regal();1", 3), ("liste({});1", 1), ("waehleName('Google Chrome');1", 1), ("eigenes.voll=false;liste({her:'brew'});1", 1), ("eigenes.voll=true;liste({her:'macos'});1", 1), ("einstellungen();1", 1), ("location.reload();1", 4)]
+        let schritte: [(String, Double)] = [("1", 3), ("scannen();1", 1), ("1", 60), ("regal();1", 3), ("document.body.classList.remove('ruhig');Buehne.an=true;1", 3), ("liste({});1", 1), ("waehleName('Google Chrome');1", 1), ("eigenes.voll=false;liste({her:'brew'});1", 1), ("eigenes.voll=true;liste({her:'macos'});1", 1), ("einstellungen();1", 1), ("location.reload();1", 4)]
         f.fenster.setContentSize(NSSize(width: 1440, height: 812))
         DispatchQueue.global().async {
             for (i, (js, warten)) in schritte.enumerated() {

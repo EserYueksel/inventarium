@@ -53,11 +53,11 @@ class Speicherkern {
     }
     // Kristall mit Schein
     const gr = Math.min(tb * .42, hoch * .17) | 0, ky = (o + u) / 2 + Math.sin(t * 1.5) * 2; for (let i = 3; i > 0; i--) { const r = gr * (1 + i * .42); g.fillStyle = this.farbe + ["", "30", "20", "12"][i]; g.fillRect(mx - r * .7 | 0, ky - r * 1.5 | 0, r * 1.4 | 0, r * 3 | 0); g.fillRect(mx - r | 0, ky - r | 0, r * 2 | 0, r * 2 | 0); } kernKristall(g, mx, ky | 0, gr, this.farbe, this.dreh);
-    if (Math.random() < .16 * this.tempo) this.blasen.push([mx + (Math.random() - .5) * tb * 1.7, u - 1, Math.random() < .3 ? 2 : 1]); this.blasen = this.blasen.filter(x => { x[1] -= 14 * dt * (1 + this.tempo * .5); x[0] += Math.sin(t * 5 + x[1]) * .12; if (x[1] < pegel + 2) return false; q(glanz + "c0", x[0], x[1], x[2], x[2]); return true; });
+    if (dt && Math.random() < .16 * this.tempo) this.blasen.push([mx + (Math.random() - .5) * tb * 1.7, u - 1, Math.random() < .3 ? 2 : 1]); this.blasen = this.blasen.filter(x => { x[1] -= 14 * dt * (1 + this.tempo * .5); x[0] += Math.sin(t * 5 + x[1]) * .12; if (x[1] < pegel + 2) return false; q(glanz + "c0", x[0], x[1], x[2], x[2]); return true; });
     // Glas: Glanzlicht und Skala
     q("#ffffff3c", mx - tb + 4, o + 2, 2, hoch - 6); q("#ffffff1e", mx - tb + 7, o + 2, 1, hoch - 14); q("#ffffff16", mx + tb - 5, o + 2, 2, hoch - 6); for (let i = 1; i < 10; i++) q(i === 5 ? "#ffffffb0" : "#ffffff60", mx + tb - (i % 5 ? 4 : 7), u - hoch * i / 10, i % 5 ? 3 : 6, 1); q("#0a0d1a", mx - tb, o, 1, hoch); q("#0a0d1a", mx + tb - 1, o, 1, hoch);
     // Lämpchen und Dampf
     for (let i = 0; i < 5; i++) q((t * (.8 + this.tempo * .5) + i * .37) % 1.7 < 1 ? [hell, "#ffd66b", "#5bb8ff", hell, "#ff9ee0"][i] : "#1a2038", mx - 12 + i * 6, unten + 5, 3, 3);
-    if (Math.random() < .05 * this.tempo) this.dampf.push([mx + (Math.random() < .5 ? -tb - 8 : tb + 8), oben - 11, 0]); this.dampf = this.dampf.filter(d => { d[2] += dt * .8; d[1] -= dt * 11; const r = 2 + d[2] * 7; g.fillStyle = `rgba(214,226,255,${.3 * (1 - d[2])})`; g.fillRect(d[0] - r / 2 | 0, d[1] | 0, r | 0, r * .8 | 0); return d[2] < 1; });
+    if (dt && Math.random() < .05 * this.tempo) this.dampf.push([mx + (Math.random() < .5 ? -tb - 8 : tb + 8), oben - 11, 0]); this.dampf = this.dampf.filter(d => { d[2] += dt * .8; d[1] -= dt * 11; const r = 2 + d[2] * 7; g.fillStyle = `rgba(214,226,255,${.3 * (1 - d[2])})`; g.fillRect(d[0] - r / 2 | 0, d[1] | 0, r | 0, r * .8 | 0); return d[2] < 1; });
   }
 }
