@@ -170,17 +170,20 @@ inventarium --demo
 
 </details>
 
-<h2 id="mac"><img src="docs/bilder/kristall-system.png" height="24" alt=""> Kurbel zieht auf den Mac</h2>
+<h2 id="mac"><img src="docs/bilder/kristall-system.png" height="24" alt=""> Auf dem Mac trägt Ilva das Licht</h2>
 
 Für macOS gibt es eine **Vorabversion**. Sie zeigt Programme aus dem Programme-Ordner, dem App Store, Homebrew und Steam in einer gemeinsamen Übersicht, mit Speicherplatz, Ordnern, letzter Nutzung und eigenen Notizen. Sie **liest nur** und löscht noch nichts.
 
-<p align="center"><img src="docs/bilder/mac-regal.png" alt="Das Regal der Mac-Fassung: zwölf Kacheln mit Kristallen und den größten Programmen" width="100%"></p>
+Dort empfängt dich Ilva mit ihrer Laterne, gebaut aus groben Polygonen wie zu Zeiten der ersten PlayStation. Der Scan ist ein kleiner Kampf gegen einen großen Kristall, danach öffnet sich die App immer direkt in der Übersicht.
+
+<p align="center"><img src="docs/bilder/mac-scan.png" alt="Der Scan auf dem Mac: Ilva hebt die Laterne gegen einen großen Kristall, darunter füllen sich Zeitbalken" width="100%"></p>
+<p align="center"><img src="docs/bilder/mac-uebersicht.png" alt="Die Übersicht der Mac-Fassung: Kategorien mit drehenden Kristallen und Balken, rechts Befehle und Ilva" width="100%"></p>
 
 1. `Inventarium-mac-….zip` aus den [Veröffentlichungen](https://github.com/EserYueksel/inventarium/releases) laden und öffnen.
 2. `Inventarium.app` in den Programme-Ordner ziehen und starten.
 3. macOS warnt beim ersten Mal, weil die App nicht bei Apple beglaubigt ist. Dann: Systemeinstellungen, „Datenschutz & Sicherheit“, ganz unten „Dennoch öffnen“.
 
-Ab macOS 13, für Apple-Chip und Intel. Der Mac-Teil liegt in `mac/` und teilt sich Kristalle, Schriften und Kurbel mit der Linux-Fassung.
+Ab macOS 13, für Apple-Chip und Intel. Der Mac-Teil liegt in `mac/` und teilt sich Kategorien, Zeichen und Schrift mit der Linux-Fassung.
 
 <h2 id="quelltext"><img src="docs/bilder/kristall-werkzeuge.png" height="24" alt=""> Unter der Haube</h2>
 

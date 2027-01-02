@@ -17,6 +17,19 @@ struct Eigenes: Codable {
     var farbe = "mitternacht"
     var ton = false
     var voll = true
+    var bewegung = true
+
+    init() {}
+    /// Fehlende Felder aus älteren Fassungen behalten ihren Vorgabewert, Notizen gehen so nie verloren
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        notizen = (try? c.decode([String: String].self, forKey: .notizen)) ?? [:]
+        kategorien = (try? c.decode([String: String].self, forKey: .kategorien)) ?? [:]
+        farbe = (try? c.decode(String.self, forKey: .farbe)) ?? "mitternacht"
+        ton = (try? c.decode(Bool.self, forKey: .ton)) ?? false
+        voll = (try? c.decode(Bool.self, forKey: .voll)) ?? true
+        bewegung = (try? c.decode(Bool.self, forKey: .bewegung)) ?? true
+    }
 }
 
 struct Fehler: Error { var text: String }
@@ -52,7 +65,7 @@ final class Auftraege {
             if let i = inventar { d["letzter"] = ["zeit": i.zeit, "anzahl": i.apps.filter { $0.her != "macos" }.count] }
             return d
         case "scan":
-            guard schloss.try() else { throw Fehler(text: "Kurbel ist schon unterwegs.") }
+            guard schloss.try() else { throw Fehler(text: "Ilva ist schon unterwegs.") }
             defer { schloss.unlock() }
             let neu = allesScannen { nr, n in ereignis("scan", ["nr": nr, "stand": n == nil ? "sucht" : "fertig", "anzahl": n ?? 0]) }
             inventar = neu
