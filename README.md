@@ -195,7 +195,7 @@ Gescannt wird einmal. Danach öffnet sich die App direkt im Regal, und neu gesca
 
 **Chronik und Update:** Die Chronik merkt sich, was wann ging und wo es lag. Neue Versionen holt sich die App selbst und prüft sie vor dem Tausch.
 
-Die Mac-Fassung ist eine **Vorabversion**. Erprobt sind direkt geladene Programme, Homebrew und die Spurensuche, App-Store-Programme und Steam-Spiele beim Entfernen noch nicht. Lies die Vorschau, bevor du bestätigst.
+Die Mac-Fassung ist eine **Vorabversion**. Lies die Vorschau, bevor du bestätigst.
 
 1. `Inventarium-mac-….zip` aus den [Veröffentlichungen](https://github.com/EserYueksel/inventarium/releases) laden und öffnen.
 2. `Inventarium.app` in den Programme-Ordner ziehen und starten.
