@@ -103,6 +103,10 @@ Die meisten Programme lassen etwas liegen, wenn sie gehen. Inventarium sucht Zwi
 
 Was sich zwei Programme teilen, wird markiert und nie von selbst angekreuzt.
 
+**Mehrere auf einmal:** Ein Klick auf „Mehrere“, ankreuzen, eine gemeinsame Vorschau. Alle Mint-Pakete gehen in einem Durchgang, also mit nur einer Passwort-Abfrage.
+
+<p align="center"><img src="docs/bilder/app-mehrere.png" alt="Mehrere Programme sind angekreuzt, rechts stehen sie mit ihrer Gesamtgröße" width="100%"></p>
+
 <h2 id="spuren"><img src="docs/bilder/kristall-entwicklung.png" height="24" alt=""> Spuren von früher</h2>
 
 Manche Programme sind seit Jahren fort, nur ihre Ordner haben es nicht mitbekommen. Die **Spurensuche** findet Menüeinträge ins Nichts, verwaiste Pakete, alte Flatpak-Daten und die Reste gelöschter Steam-Spiele. Vorausgewählt ist nur, was gefahrlos weg kann.
@@ -189,7 +193,7 @@ Gescannt wird einmal. Danach öffnet sich die App direkt im Regal, und neu gesca
 
 <p align="center"><img src="docs/bilder/mac-spuren.png" alt="Die Spurensuche auf dem Mac: Reste nach Programm sortiert, mit Größe, Ort und der Einschätzung Sicher oder Unsicher" width="100%"></p>
 
-**Entfernen:** Auch hier gibt es erst die Vorschau mit drei Stufen. Alles wandert in den Papierkorb, nur Homebrew löscht seine Programme selbst. Was zu macOS gehört oder mehrere Programme nutzen, bleibt.
+**Entfernen:** Auch hier gibt es erst die Vorschau mit drei Stufen. Alles wandert in den Papierkorb, nur Homebrew löscht seine Programme selbst. Auch mehrere auf einmal gehen, praktisch bei „Über 1 Jahr nicht benutzt“. Was zu macOS gehört oder mehrere Programme nutzen, bleibt.
 
 <p align="center"><img src="docs/bilder/mac-vorschau.png" alt="Die Vorschau auf dem Mac: was geht, was es hinterlassen würde und was bleibt" width="100%"></p>
 

@@ -200,7 +200,12 @@ def ausfuehren_viele(p, eintraege, auswahl, endgueltig, melden):
         try:
             als_root({"aktion": "pakete", "entfernen": [x["name"] for x in p["pakete"]],
                       "neu": p["_apt"]["neu"], "manuell": p["_apt"]["manuell"]}, melden)
-            erg["befreit"] += sum(x["groesse"] for x in p["pakete"] if not any(x in t["pakete"] for t in teile))
+            lose = [x for x in p["pakete"] if not any(x in t["pakete"] for t in teile)]
+            if lose:
+                frei = sum(x["groesse"] for x in lose)
+                erg["befreit"] += frei
+                chronik.schreiben({"zeit": int(time.time()), "name": "Nicht mehr gebrauchte Bausteine", "quelle": "apt", "befreit": frei,
+                                   "papierkorb": 0, "pakete": [x["name"] for x in lose], "pfade": [], "fehler": []})
         except RuntimeError as f:
             erg["fehler"].append(f"Pakete: {f}")
             teile = [t for t in teile if t["quelle"] != "apt"]

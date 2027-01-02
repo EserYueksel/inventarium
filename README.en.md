@@ -58,6 +58,8 @@ Most programs leave something behind. Inventarium finds caches, settings and sho
 | **Gründlich** (thorough) | also caches, settings and shortcuts | personal data |
 | **Restlos** (everything) | also profiles, saved games and mail | only what another program still uses |
 
+**Mehrere** (several) lets you tick as many programs as you like and remove them after one shared preview, with a single password prompt for all Mint packages.
+
 The **Spurensuche** finds traces of programs that left long ago, and the **Chronik** records everything you removed.
 
 <h2><img src="docs/bilder/kristall-buero.png" height="24" alt=""> What stays untouched</h2>
