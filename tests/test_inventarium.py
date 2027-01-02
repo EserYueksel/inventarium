@@ -207,6 +207,8 @@ class Alles(unittest.TestCase):
         self.assertTrue(a["cache_gr"] > a["daten_gr"] > 0)
         self.assertEqual((b["cache_gr"], b["daten_gr"]), (0, 0))              # Geteiltes zählt bei keinem
         self.assertTrue(any(x["geteilt"] for x in b["ablage"]))
+        alt = leg("ausgepackt/datei"); os.utime(alt, (5, 5))
+        self.assertNotEqual(einzelheiten.angelegt([alt, "/gibt/es/nicht"]).get(alt), 5)
         self.assertTrue(all("pfad" in x for x in a["ablage"]) and a["orte"] == [])
 
     def test_eigenes(self):

@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: a city at night, an airship in front of the moon and a glowing crystal on a roof terrace" width="100%"></p>
 
-<p align="center"><b>Scan, browse, tidy up:<br>See what lives on your computer, and say goodbye to what can go.<br>For Linux Mint, with a pre-release for the Mac.</b></p>
+<p align="center"><b>Scan, browse, tidy up:<br>See what lives on your computer, and say goodbye to what can go.<br>For Linux Mint and the Mac.</b></p>
 
 <p align="center">
 <a href="https://github.com/EserYueksel/inventarium/releases/latest"><img src="docs/bilder/knopf-laden-en.png" height="40" alt="Download"></a>
@@ -8,7 +8,7 @@
 <a href="README.md"><img src="docs/bilder/knopf-sprache-en.png" height="40" alt="Deutsch"></a>
 </p>
 
-<p align="center"><sub>“Download” leads to the Linux Mint version. <a href="#mac">The Mac version is here.</a></sub></p>
+<p align="center"><sub>“Download” holds both versions: <b>.deb</b> for Linux Mint, <b>.zip</b> for the Mac.</sub></p>
 
 Sooner or later nobody remembers what is on the computer. A game you started once. A program you needed for a single picture. And in between, folders of things that are long gone.
 
@@ -40,9 +40,13 @@ The liquid stands as high as your disk is full. It turns yellow at 80 percent an
 
 <h2><img src="docs/bilder/kristall-internet.png" height="24" alt=""> Who lives here?</h2>
 
-Every program shows its origin, version, size and date, and above all **where** it is installed. Click the location to open the folder. You can search, sort by size, or hide everything that came with Mint.
+After the scan everything sits on the **shelf**: twelve tiles, each with its size and largest programs, plus a glance at what stands out, such as large caches or what starts at login.
 
-<p align="center"><img src="docs/bilder/app-inventar.png" alt="The inventory: categories on the left, programs in the middle, details on the right, the storage core at the bottom right" width="100%"></p>
+<p align="center"><img src="docs/bilder/app-regal.png" alt="The shelf on Linux Mint: twelve tiles with crystals, things that stand out, and the storage core" width="100%"></p>
+
+One click leads to the **list** and a program's **card**: program, data and cache separately, origin, version, install date and above all **where** it is. Click a location to open the folder, add a note or change the category.
+
+<p align="center"><img src="docs/bilder/app-inventar.png" alt="The list: categories on the left, programs in the middle, the card on the right" width="100%"></p>
 
 Inventarium looks at Mint packages, Flatpak, Snap, Steam, Lutris, Heroic, Wine, AppImages, web apps and anything installed by hand. Lutris and Heroic games are listed here but removed in their own launcher.
 
@@ -92,12 +96,12 @@ inventarium --demo
 
 <p align="center"><img src="docs/bilder/speicherkern.gif" alt="The storage core: a glass tank between copper pipes with a crystal that changes colour" width="100%"></p>
 
-The same storage core, with an even more detailed overview.
+The same shelf, list and storage core, plus what only a Mac can tell, such as when you last opened an app.
 
 <p align="center"><img src="docs/bilder/mac-regal.png" alt="The shelf on the Mac: twelve tiles with crystals, the storage core on the right" width="100%"></p>
 
 Apps, App Store, Homebrew and Steam share **one overview**: a shelf of categories, a list you can search and filter, and a card with size, folders, chip and your own notes. You scan once, and from then on the app opens straight on the shelf.
 
-This is a **pre-release** for macOS 13 and later. It lists everything, removes programs after a preview and finds leftovers of apps that are long gone. Everything goes to the Trash; only Homebrew deletes its own programs directly. A history shows what went and where it was, and the app updates itself. Read the preview before you confirm. Get `Inventarium-mac-….zip` from the [releases](https://github.com/EserYueksel/inventarium/releases). It is not notarised by Apple, so the first start needs System Settings, Privacy & Security, "Open Anyway".
+For macOS 13 and later. It lists everything, removes programs after a preview and finds leftovers of apps that are long gone. Everything goes to the Trash; only Homebrew deletes its own programs directly. A history shows what went and where it was, and the app updates itself. Read the preview before you confirm. Get `Inventarium-mac-….zip` from the [latest release](https://github.com/EserYueksel/inventarium/releases/latest). It is not notarised by Apple, so the first start needs System Settings, Privacy & Security, "Open Anyway".
 
 <p align="center"><sub>By Eser Yüksel, built with Claude. MIT licence, fonts Pixelify Sans and Jersey 15 under the SIL Open Font License.<br>Inventarium is an independent project and not part of Linux Mint.</sub></p>

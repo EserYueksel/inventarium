@@ -28,6 +28,15 @@ final class Probe {
             ("document.querySelector('#dialog .los').click();1", 30), ("zuMachen();chronik();1", 3)]
         f.fenster.setContentSize(NSSize(width: 1440, height: 812))
         DispatchQueue.global().async {
+            // Auf langsamen Rechnern dauert der erste Start: erst klicken, wenn die Oberfläche steht
+            for _ in 0..<120 {
+                var bereit = false
+                let s = DispatchSemaphore(value: 0)
+                DispatchQueue.main.async { self.f.web.evaluateJavaScript("typeof scannen==='function' && (!$('#titel').hidden && $('#titelmenue').children.length>0 || !$('#haupt').hidden)") { w, _ in bereit = w as? Bool ?? false; s.signal() } }
+                _ = s.wait(timeout: .now() + 5)
+                if bereit { break }
+                Thread.sleep(forTimeInterval: 0.5)
+            }
             for (i, (js, warten)) in schritte.enumerated() {
                 DispatchQueue.main.sync { self.f.web.evaluateJavaScript(js) { _, e in if let e = e { print("JS-FEHLER \(i): \(e)") } }
                     self.f.web.evaluateJavaScript("JSON.stringify([document.hidden,Buehne.an,Math.round(performance.now()-Buehne.letzte),Z.ort])") { w, _ in print("LAUF \(i): \(w ?? "")  Fenster sichtbar: \(self.f.fenster.occlusionState.contains(.visible))") } }

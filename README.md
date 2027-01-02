@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: eine Stadt bei Nacht, ein Luftschiff vor dem Mond und ein leuchtender Kristall auf einer Dachterrasse" width="100%"></p>
 
-<p align="center"><b>Scannen, stöbern, aufräumen:<br>Sieh nach, was auf deinem Rechner wohnt, und verabschiede, was weg kann.<br>Für Linux Mint, und als Vorabversion für den Mac.</b></p>
+<p align="center"><b>Scannen, stöbern, aufräumen:<br>Sieh nach, was auf deinem Rechner wohnt, und verabschiede, was weg kann.<br>Für Linux Mint und den Mac.</b></p>
 
 <p align="center">
 <a href="https://github.com/EserYueksel/inventarium/releases/latest"><img src="docs/bilder/knopf-laden.png" height="40" alt="Herunterladen"></a>
@@ -8,7 +8,7 @@
 <a href="README.en.md"><img src="docs/bilder/knopf-sprache.png" height="40" alt="English"></a>
 </p>
 
-<p align="center"><sub>„Herunterladen“ führt zur Fassung für Linux Mint. <a href="#mac">Hier geht es zum Mac.</a></sub></p>
+<p align="center"><sub>Hinter „Herunterladen“ liegen beide Fassungen: <b>.deb</b> für Linux Mint, <b>.zip</b> für den Mac.</sub></p>
 
 Irgendwann weiß niemand mehr, was alles auf dem Rechner liegt. Ein Spiel, das du einmal gestartet hast. Ein Programm, das nur für ein einziges Bild gebraucht wurde. Und dazwischen Ordner von Sachen, die es längst nicht mehr gibt.
 
@@ -50,9 +50,13 @@ Die Flüssigkeit steht so hoch, wie deine Platte belegt ist, die hellere Schicht
 
 <h2 id="inventar"><img src="docs/bilder/kristall-internet.png" height="24" alt=""> Was wohnt hier eigentlich?</h2>
 
-Zu jedem Programm stehen Herkunft, Version, Größe und Datum da, und vor allem, **wo** es liegt. Ein Klick auf den Ort öffnet den Ordner. Du kannst suchen, nach Größe sortieren oder alles ausblenden, was Mint selbst mitgebracht hat.
+Nach dem Scan liegt alles im **Regal**: zwölf Kacheln, jede mit ihrer Größe und ihren größten Programmen. „Auf einen Blick“ zeigt, was auffällt, zum Beispiel viel Cache oder was beim Anmelden startet.
 
-<p align="center"><img src="docs/bilder/app-inventar.png" alt="Das Inventar: links die Kategorien, in der Mitte die Programme, rechts die Einzelheiten, rechts unten der Speicherkern" width="100%"></p>
+<p align="center"><img src="docs/bilder/app-regal.png" alt="Das Regal unter Linux Mint: zwölf Kacheln mit Kristallen, daneben Auffälliges auf einen Blick und der Speicherkern" width="100%"></p>
+
+Ein Klick führt in die **Liste** und zur **Karte** eines Programms: Programm, Daten und Cache getrennt, Herkunft, Version, Installationsdatum und vor allem, **wo** es liegt. Ein Klick auf den Ort öffnet den Ordner. Du kannst eine Notiz dazuschreiben oder die Kategorie ändern.
+
+<p align="center"><img src="docs/bilder/app-inventar.png" alt="Die Liste: links die Kategorien, in der Mitte die Programme, rechts die Karte mit Speicher, Angaben und Ordnern" width="100%"></p>
 
 <table>
 <tr>
@@ -173,17 +177,11 @@ inventarium --demo
 
 <p align="center"><img src="docs/bilder/speicherkern.gif" alt="Der Speicherkern: ein Glastank zwischen Kupferrohren, darin schwebt ein Kristall, der die Farbe wechselt" width="100%"></p>
 
-Dort steht derselbe Speicherkern, aber die Übersicht ist noch ausführlicher.
+Dort findest du dasselbe Regal, dieselbe Liste und denselben Speicherkern. Anders ist nur, was ein Mac hergibt.
 
 <p align="center"><img src="docs/bilder/mac-regal.png" alt="Das Regal auf dem Mac: zwölf Kacheln mit Kristallen, rechts der Speicherkern und Auffälliges auf einen Blick" width="100%"></p>
 
-Apps, App Store, Homebrew und Steam stehen in **einer gemeinsamen Übersicht**, in drei Ebenen:
-
-| Ebene | Was du siehst |
-|---|---|
-| **Regal** | alle Kategorien mit ihren größten Programmen, dazu Auffälliges: die 5 größten, lange nicht benutzt, neu, viel Cache, Autostart, noch für Intel gebaut |
-| **Liste** | jedes Programm mit Herkunft, letzter Nutzung und Größe, zum Suchen, Filtern und Sortieren |
-| **Karte** | Programm, Daten und Cache getrennt, alle Ordner, Version, Chip, eigene Notiz und Kategorie |
+Apps, App Store, Homebrew und Steam stehen in **einer gemeinsamen Übersicht**. Zusätzlich zeigt der Mac, was du seit über einem Jahr nicht geöffnet hast und was noch für Intel gebaut ist.
 
 <p align="center"><img src="docs/bilder/mac-liste.png" alt="Die Liste auf dem Mac mit der Karte eines Programms daneben" width="100%"></p>
 
@@ -199,9 +197,7 @@ Gescannt wird einmal. Danach öffnet sich die App direkt im Regal, und neu gesca
 
 **Chronik und Update:** Die Chronik merkt sich, was wann ging und wo es lag. Neue Versionen holt sich die App selbst und prüft sie vor dem Tausch.
 
-Die Mac-Fassung ist eine **Vorabversion**. Lies die Vorschau, bevor du bestätigst.
-
-1. `Inventarium-mac-….zip` aus den [Veröffentlichungen](https://github.com/EserYueksel/inventarium/releases) laden und öffnen.
+1. `Inventarium-mac-….zip` aus dem [neuesten Release](https://github.com/EserYueksel/inventarium/releases/latest) laden und öffnen.
 2. `Inventarium.app` in den Programme-Ordner ziehen und starten.
 3. macOS warnt beim ersten Mal, weil die App nicht bei Apple beglaubigt ist. Dann: Systemeinstellungen, „Datenschutz & Sicherheit“, ganz unten „Dennoch öffnen“.
 
@@ -217,6 +213,7 @@ Python und GTK, dazu eine Oberfläche aus HTML, CSS und JavaScript ohne fremde B
 | einem Programm seine Ordner zuordnen | `BEKANNT` in `app/kern/reste.py` |
 | etwas schützen | `app/kern/schutz.py` |
 | das Aussehen ändern | `app/oberflaeche/stil.css`, `bild.js` und `kern.js` |
+| Regal oder gemeinsame Vorschau ändern | `app/oberflaeche/uebersicht.js` und `mehrere.js`, gelten für Linux und Mac |
 | die Bilder dieser Seite neu malen | `docs/bilder-malen.py` |
 
 ```
@@ -224,6 +221,6 @@ python3 -m unittest discover -s tests
 bash paket/bauen.sh
 ```
 
-**Neue Version:** `NEUES.md` ergänzen und die Nummer in `VERSION` erhöhen. GitHub testet, baut und veröffentlicht dann von allein.
+**Neue Version:** `NEUES.md` ergänzen und die Nummer in `VERSION` erhöhen. GitHub testet und baut dann beide Fassungen und veröffentlicht sie zusammen.
 
 <p align="center"><sub>Von Eser Yüksel, gebaut mit Claude. MIT-Lizenz, Schriften Pixelify Sans und Jersey 15 unter der SIL Open Font License.<br>Inventarium ist ein eigenes Projekt und gehört nicht zu Linux Mint.</sub></p>
