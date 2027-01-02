@@ -1,0 +1,4349 @@
+[
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 307200,
+    "dienst" : false,
+    "firma" : "Mozilla Corporation",
+    "her" : "brew",
+    "id" : "/Applications/Firefox.app",
+    "kat" : "internet",
+    "kennung" : "org.mozilla.firefox",
+    "name" : "Firefox",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 555593728,
+        "pfad" : "/Applications/Firefox.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 307200,
+        "pfad" : "/Users/runner/Library/Application Support/Firefox"
+      }
+    ],
+    "p" : 555593728,
+    "seit" : 1797319844.7918894,
+    "text" : "",
+    "version" : "162.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "direkt",
+    "id" : "/Applications/Google Chrome for Testing.app",
+    "kat" : "internet",
+    "kennung" : "com.google.chrome.for.testing",
+    "name" : "Google Chrome for Testing",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 406413312,
+        "pfad" : "/Applications/Google Chrome for Testing.app"
+      }
+    ],
+    "p" : 406413312,
+    "seit" : 1797319691.0763822,
+    "text" : "",
+    "version" : "159.0.8154.59"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Google LLC",
+    "her" : "brew",
+    "id" : "/Applications/Google Chrome.app",
+    "kat" : "internet",
+    "kennung" : "com.google.Chrome",
+    "name" : "Google Chrome",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 791912448,
+        "pfad" : "/Applications/Google Chrome.app"
+      }
+    ],
+    "p" : 791912448,
+    "seit" : 1797319681.615413,
+    "text" : "",
+    "version" : "159.0.8154.59"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Microsoft Corporation",
+    "her" : "brew",
+    "id" : "/Applications/Microsoft Edge.app",
+    "kat" : "internet",
+    "kennung" : "com.microsoft.edgemac",
+    "name" : "Microsoft Edge",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1004560384,
+        "pfad" : "/Applications/Microsoft Edge.app"
+      }
+    ],
+    "p" : 1004560384,
+    "seit" : 1797319819.8578656,
+    "text" : "",
+    "version" : "159.0.4402.55"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "direkt",
+    "id" : "/Applications/PowerShell.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.microsoft.powershell",
+    "name" : "PowerShell",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 282624,
+        "pfad" : "/Applications/PowerShell.app"
+      }
+    ],
+    "p" : 282624,
+    "seit" : 1797310289.7086189,
+    "text" : "",
+    "version" : "7.6.11"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.11/IDLE.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.IDLE",
+    "name" : "IDLE",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 225280,
+        "pfad" : "/Applications/Python 3.11/IDLE.app"
+      }
+    ],
+    "p" : 225280,
+    "seit" : 1797319923.3982093,
+    "text" : "",
+    "version" : "3.11.9"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Python Software Foundation",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.11/Python Launcher.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.PythonLauncher",
+    "name" : "Python Launcher",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 446464,
+        "pfad" : "/Applications/Python 3.11/Python Launcher.app"
+      }
+    ],
+    "p" : 446464,
+    "seit" : 1797319923.4107602,
+    "text" : "",
+    "version" : "3.11.9"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.12/IDLE.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.IDLE",
+    "name" : "IDLE",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 221184,
+        "pfad" : "/Applications/Python 3.12/IDLE.app"
+      }
+    ],
+    "p" : 221184,
+    "seit" : 1797319950.3429317,
+    "text" : "",
+    "version" : "3.12.10"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Python Software Foundation",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.12/Python Launcher.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.PythonLauncher",
+    "name" : "Python Launcher",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 446464,
+        "pfad" : "/Applications/Python 3.12/Python Launcher.app"
+      }
+    ],
+    "p" : 446464,
+    "seit" : 1797319950.354869,
+    "text" : "",
+    "version" : "3.12.10"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Python Software Foundation",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.13/IDLE.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.IDLE",
+    "name" : "IDLE",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 217088,
+        "pfad" : "/Applications/Python 3.13/IDLE.app"
+      }
+    ],
+    "p" : 217088,
+    "seit" : 1797319980.4701073,
+    "text" : "",
+    "version" : "3.13.17"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Python Software Foundation",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.13/Python Launcher.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.PythonLauncher",
+    "name" : "Python Launcher",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 442368,
+        "pfad" : "/Applications/Python 3.13/Python Launcher.app"
+      }
+    ],
+    "p" : 442368,
+    "seit" : 1797319980.4963114,
+    "text" : "",
+    "version" : "3.13.17"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Python Software Foundation",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.14/IDLE.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.IDLE",
+    "name" : "IDLE",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 217088,
+        "pfad" : "/Applications/Python 3.14/IDLE.app"
+      }
+    ],
+    "p" : 217088,
+    "seit" : 1797320004.157354,
+    "text" : "",
+    "version" : "3.14.11"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Python Software Foundation",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.14/Python Launcher.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.PythonLauncher",
+    "name" : "Python Launcher",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 442368,
+        "pfad" : "/Applications/Python 3.14/Python Launcher.app"
+      }
+    ],
+    "p" : 442368,
+    "seit" : 1797320004.162747,
+    "text" : "",
+    "version" : "3.14.11"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Python Software Foundation",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.15/IDLE.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.IDLE",
+    "name" : "IDLE",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 217088,
+        "pfad" : "/Applications/Python 3.15/IDLE.app"
+      }
+    ],
+    "p" : 217088,
+    "seit" : 1797320036.9054983,
+    "text" : "",
+    "version" : "3.15.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Python Software Foundation",
+    "her" : "direkt",
+    "id" : "/Applications/Python 3.15/Python Launcher.app",
+    "kat" : "entwicklung",
+    "kennung" : "org.python.PythonLauncher",
+    "name" : "Python Launcher",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 442368,
+        "pfad" : "/Applications/Python 3.15/Python Launcher.app"
+      }
+    ],
+    "p" : 442368,
+    "seit" : 1797320036.9331343,
+    "text" : "",
+    "version" : "3.15.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Ryan Hanson",
+    "her" : "brew",
+    "id" : "/Applications/Rectangle.app",
+    "kat" : "buero",
+    "kennung" : "com.knollsoft.Rectangle",
+    "name" : "Rectangle",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 11530240,
+        "pfad" : "/Applications/Rectangle.app"
+      }
+    ],
+    "p" : 11530240,
+    "seit" : 1795188173,
+    "text" : "",
+    "version" : "2.0.5"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1798870370.518713,
+    "bild" : "ja",
+    "c" : 307200,
+    "chip" : "i",
+    "d" : 311296,
+    "dienst" : true,
+    "firma" : "",
+    "her" : "direkt",
+    "id" : "/Applications/Testling.app",
+    "kat" : "sonstiges",
+    "kennung" : "de.beispiel.testling",
+    "name" : "Testling",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 45056,
+        "pfad" : "/Applications/Testling.app"
+      },
+      {
+        "art" : "Hintergrunddienst",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 0,
+        "pfad" : "/Users/runner/Library/LaunchAgents/de.beispiel.testling.plist"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 307200,
+        "pfad" : "/Users/runner/Library/Application Support/Testling"
+      },
+      {
+        "art" : "Cache",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 307200,
+        "pfad" : "/Users/runner/Library/Caches/de.beispiel.testling"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/de.beispiel.testling.plist"
+      }
+    ],
+    "p" : 45056,
+    "seit" : 1798870258.97205,
+    "text" : "",
+    "version" : ""
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1797320325.610945,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "direkt",
+    "id" : "/Applications/Xcode_16.1.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.apple.dt.Xcode",
+    "name" : "Xcode_16.1",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5055479808,
+        "pfad" : "/Applications/Xcode_16.1.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 20480,
+        "pfad" : "/Users/runner/Library/Developer/Xcode"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 1713688576,
+        "pfad" : "/Users/runner/Library/Developer/CoreSimulator"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/com.apple.dt.Xcode.plist"
+      }
+    ],
+    "p" : 5055479808,
+    "seit" : 1797311680.969415,
+    "text" : "",
+    "version" : "16.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1797320324.835886,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "direkt",
+    "id" : "/Applications/Xcode_16.2.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.apple.dt.Xcode",
+    "name" : "Xcode_16.2",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5149343744,
+        "pfad" : "/Applications/Xcode_16.2.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 20480,
+        "pfad" : "/Users/runner/Library/Developer/Xcode"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 1713688576,
+        "pfad" : "/Users/runner/Library/Developer/CoreSimulator"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/com.apple.dt.Xcode.plist"
+      }
+    ],
+    "p" : 5149343744,
+    "seit" : 1797311537.731524,
+    "text" : "",
+    "version" : "16.2"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1797320324.225957,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "direkt",
+    "id" : "/Applications/Xcode_16.3.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.apple.dt.Xcode",
+    "name" : "Xcode_16.3",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5401923584,
+        "pfad" : "/Applications/Xcode_16.3.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 20480,
+        "pfad" : "/Users/runner/Library/Developer/Xcode"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 1713688576,
+        "pfad" : "/Users/runner/Library/Developer/CoreSimulator"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/com.apple.dt.Xcode.plist"
+      }
+    ],
+    "p" : 5401923584,
+    "seit" : 1797311792.319553,
+    "text" : "",
+    "version" : "16.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1797320327.251132,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "direkt",
+    "id" : "/Applications/Xcode_16.4.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.apple.dt.Xcode",
+    "name" : "Xcode_16.4",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5303087104,
+        "pfad" : "/Applications/Xcode_16.4.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 20480,
+        "pfad" : "/Users/runner/Library/Developer/Xcode"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 1713688576,
+        "pfad" : "/Users/runner/Library/Developer/CoreSimulator"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/com.apple.dt.Xcode.plist"
+      }
+    ],
+    "p" : 5303087104,
+    "seit" : 1797311804.4136808,
+    "text" : "",
+    "version" : "16.4"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1797320326.546955,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "direkt",
+    "id" : "/Applications/Xcode_16.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.apple.dt.Xcode",
+    "name" : "Xcode_16",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5115461632,
+        "pfad" : "/Applications/Xcode_16.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 20480,
+        "pfad" : "/Users/runner/Library/Developer/Xcode"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 1713688576,
+        "pfad" : "/Users/runner/Library/Developer/CoreSimulator"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/com.apple.dt.Xcode.plist"
+      }
+    ],
+    "p" : 5115461632,
+    "seit" : 1797311773.0852344,
+    "text" : "",
+    "version" : "16.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1797320322.951726,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "direkt",
+    "id" : "/Applications/Xcode_26.0.1.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.apple.dt.Xcode",
+    "name" : "Xcode_26.0.1",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4935622656,
+        "pfad" : "/Applications/Xcode_26.0.1.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 20480,
+        "pfad" : "/Users/runner/Library/Developer/Xcode"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 1713688576,
+        "pfad" : "/Users/runner/Library/Developer/CoreSimulator"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/com.apple.dt.Xcode.plist"
+      }
+    ],
+    "p" : 4935622656,
+    "seit" : 1797312355.8147717,
+    "text" : "",
+    "version" : "26.0.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1797320322.287329,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "direkt",
+    "id" : "/Applications/Xcode_26.1.1.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.apple.dt.Xcode",
+    "name" : "Xcode_26.1.1",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4973580288,
+        "pfad" : "/Applications/Xcode_26.1.1.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 20480,
+        "pfad" : "/Users/runner/Library/Developer/Xcode"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 1713688576,
+        "pfad" : "/Users/runner/Library/Developer/CoreSimulator"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/com.apple.dt.Xcode.plist"
+      }
+    ],
+    "p" : 4973580288,
+    "seit" : 1797312532.3755531,
+    "text" : "",
+    "version" : "26.1.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1797320321.587018,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "direkt",
+    "id" : "/Applications/Xcode_26.2.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.apple.dt.Xcode",
+    "name" : "Xcode_26.2",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4992811008,
+        "pfad" : "/Applications/Xcode_26.2.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 20480,
+        "pfad" : "/Users/runner/Library/Developer/Xcode"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 1713688576,
+        "pfad" : "/Users/runner/Library/Developer/CoreSimulator"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/com.apple.dt.Xcode.plist"
+      }
+    ],
+    "p" : 4992811008,
+    "seit" : 1797312645.0256965,
+    "text" : "",
+    "version" : "26.2"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1797320320.994547,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "direkt",
+    "id" : "/Applications/Xcode_26.3.app",
+    "kat" : "entwicklung",
+    "kennung" : "com.apple.dt.Xcode",
+    "name" : "Xcode_26.3",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5006012416,
+        "pfad" : "/Applications/Xcode_26.3.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 20480,
+        "pfad" : "/Users/runner/Library/Developer/Xcode"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 1713688576,
+        "pfad" : "/Users/runner/Library/Developer/CoreSimulator"
+      },
+      {
+        "art" : "Einstellungen",
+        "gesperrt" : false,
+        "geteilt" : true,
+        "groesse" : 4096,
+        "pfad" : "/Users/runner/Library/Preferences/com.apple.dt.Xcode.plist"
+      }
+    ],
+    "p" : 5006012416,
+    "seit" : 1797312684.2813005,
+    "text" : "",
+    "version" : "26.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 307200,
+    "chip" : "i",
+    "d" : 307200,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "direkt",
+    "id" : "/Applications/Zwilling Eins.app",
+    "kat" : "sonstiges",
+    "kennung" : "de.zwilling.Eins",
+    "name" : "Zwilling Eins",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 45056,
+        "pfad" : "/Applications/Zwilling Eins.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 307200,
+        "pfad" : "/Users/runner/Library/Application Support/Zwilling Eins"
+      },
+      {
+        "art" : "Cache",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 307200,
+        "pfad" : "/Users/runner/Library/Caches/de.zwilling.Eins"
+      }
+    ],
+    "p" : 45056,
+    "seit" : 1798870260.2131326,
+    "text" : "",
+    "version" : ""
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1798870370.923338,
+    "bild" : "ja",
+    "c" : 307200,
+    "chip" : "i",
+    "d" : 307200,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "direkt",
+    "id" : "/Applications/Zwilling Zwei.app",
+    "kat" : "sonstiges",
+    "kennung" : "de.zwilling.Zwei",
+    "name" : "Zwilling Zwei",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 45056,
+        "pfad" : "/Applications/Zwilling Zwei.app"
+      },
+      {
+        "art" : "Daten",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 307200,
+        "pfad" : "/Users/runner/Library/Application Support/Zwilling Zwei"
+      },
+      {
+        "art" : "Cache",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 307200,
+        "pfad" : "/Users/runner/Library/Caches/de.zwilling.Zwei"
+      }
+    ],
+    "p" : 45056,
+    "seit" : 1798870260.3071883,
+    "text" : "",
+    "version" : ""
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/App Store.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.AppStore",
+    "name" : "App Store",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 10285056,
+        "pfad" : "/System/Applications/App Store.app"
+      }
+    ],
+    "p" : 10285056,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "3.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Automator.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.Automator",
+    "name" : "Automator",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4050944,
+        "pfad" : "/System/Applications/Automator.app"
+      }
+    ],
+    "p" : 4050944,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "2.10"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Books.app",
+    "kat" : "bildung",
+    "kennung" : "com.apple.iBooksX",
+    "name" : "Bücher",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 56655872,
+        "pfad" : "/System/Applications/Books.app"
+      }
+    ],
+    "p" : 56655872,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "7.6"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Calculator.app",
+    "kat" : "system",
+    "kennung" : "com.apple.calculator",
+    "name" : "Rechner",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 2252800,
+        "pfad" : "/System/Applications/Calculator.app"
+      }
+    ],
+    "p" : 2252800,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "11.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Calendar.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.iCal",
+    "name" : "Kalender",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 6873088,
+        "pfad" : "/System/Applications/Calendar.app"
+      }
+    ],
+    "p" : 6873088,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "15.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Chess.app",
+    "kat" : "spiele",
+    "kennung" : "com.apple.Chess",
+    "name" : "Schach",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 11157504,
+        "pfad" : "/System/Applications/Chess.app"
+      }
+    ],
+    "p" : 11157504,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "3.18"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Clock.app",
+    "kat" : "system",
+    "kennung" : "com.apple.clock",
+    "name" : "Uhr",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 6135808,
+        "pfad" : "/System/Applications/Clock.app"
+      }
+    ],
+    "p" : 6135808,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Contacts.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.AddressBook",
+    "name" : "Kontakte",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 6107136,
+        "pfad" : "/System/Applications/Contacts.app"
+      }
+    ],
+    "p" : 6107136,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "14.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Dictionary.app",
+    "kat" : "bildung",
+    "kennung" : "com.apple.Dictionary",
+    "name" : "Lexikon",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 14004224,
+        "pfad" : "/System/Applications/Dictionary.app"
+      }
+    ],
+    "p" : 14004224,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "2.3.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/FaceTime.app",
+    "kat" : "internet",
+    "kennung" : "com.apple.FaceTime",
+    "name" : "FaceTime",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5713920,
+        "pfad" : "/System/Applications/FaceTime.app"
+      }
+    ],
+    "p" : 5713920,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "36"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/FindMy.app",
+    "kat" : "system",
+    "kennung" : "com.apple.findmy",
+    "name" : "Wo ist?",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 25894912,
+        "pfad" : "/System/Applications/FindMy.app"
+      }
+    ],
+    "p" : 25894912,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "4.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Font Book.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.FontBook",
+    "name" : "Schriftsammlung",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 6180864,
+        "pfad" : "/System/Applications/Font Book.app"
+      }
+    ],
+    "p" : 6180864,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "11.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Freeform.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.freeform",
+    "name" : "Freeform",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 30408704,
+        "pfad" : "/System/Applications/Freeform.app"
+      }
+    ],
+    "p" : 30408704,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "3.5"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Home.app",
+    "kat" : "system",
+    "kennung" : "com.apple.Home",
+    "name" : "Home",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5500928,
+        "pfad" : "/System/Applications/Home.app"
+      }
+    ],
+    "p" : 5500928,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "9.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Image Capture.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.Image_Capture",
+    "name" : "Digitale Bilder",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 2154496,
+        "pfad" : "/System/Applications/Image Capture.app"
+      }
+    ],
+    "p" : 2154496,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "8.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "a",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Image Playground.app",
+    "kat" : "medien",
+    "kennung" : "com.apple.GenerativePlaygroundApp",
+    "name" : "Image Playground",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 2555904,
+        "pfad" : "/System/Applications/Image Playground.app"
+      }
+    ],
+    "p" : 2555904,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Launchpad.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.launchpad.launcher",
+    "name" : "Launchpad",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 602112,
+        "pfad" : "/System/Applications/Launchpad.app"
+      }
+    ],
+    "p" : 602112,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Mail.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.mail",
+    "name" : "Mail",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 16818176,
+        "pfad" : "/System/Applications/Mail.app"
+      }
+    ],
+    "p" : 16818176,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "16.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Maps.app",
+    "kat" : "internet",
+    "kennung" : "com.apple.Maps",
+    "name" : "Karten",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 65220608,
+        "pfad" : "/System/Applications/Maps.app"
+      }
+    ],
+    "p" : 65220608,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "3.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Messages.app",
+    "kat" : "internet",
+    "kennung" : "com.apple.MobileSMS",
+    "name" : "Nachrichten",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3162112,
+        "pfad" : "/System/Applications/Messages.app"
+      }
+    ],
+    "p" : 3162112,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "14.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Mission Control.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.exposelauncher",
+    "name" : "Mission Control",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 172032,
+        "pfad" : "/System/Applications/Mission Control.app"
+      }
+    ],
+    "p" : 172032,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.2"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Music.app",
+    "kat" : "medien",
+    "kennung" : "com.apple.Music",
+    "name" : "Musik",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 61587456,
+        "pfad" : "/System/Applications/Music.app"
+      }
+    ],
+    "p" : 61587456,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.5.6"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/News.app",
+    "kat" : "internet",
+    "kennung" : "com.apple.news",
+    "name" : "News",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4186112,
+        "pfad" : "/System/Applications/News.app"
+      }
+    ],
+    "p" : 4186112,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "10.5"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Notes.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.Notes",
+    "name" : "Notizen",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 15888384,
+        "pfad" : "/System/Applications/Notes.app"
+      }
+    ],
+    "p" : 15888384,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "4.12.7"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Passwords.app",
+    "kat" : "system",
+    "kennung" : "com.apple.Passwords",
+    "name" : "Passwörter",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 655360,
+        "pfad" : "/System/Applications/Passwords.app"
+      }
+    ],
+    "p" : 655360,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.6"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Photo Booth.app",
+    "kat" : "medien",
+    "kennung" : "com.apple.PhotoBooth",
+    "name" : "Photo Booth",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3321856,
+        "pfad" : "/System/Applications/Photo Booth.app"
+      }
+    ],
+    "p" : 3321856,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "13.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Photos.app",
+    "kat" : "grafik",
+    "kennung" : "com.apple.Photos",
+    "name" : "Fotos",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 23494656,
+        "pfad" : "/System/Applications/Photos.app"
+      }
+    ],
+    "p" : 23494656,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "10.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Podcasts.app",
+    "kat" : "system",
+    "kennung" : "com.apple.podcasts",
+    "name" : "Podcasts",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 35950592,
+        "pfad" : "/System/Applications/Podcasts.app"
+      }
+    ],
+    "p" : 35950592,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.1.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Preview.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.Preview",
+    "name" : "Vorschau",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 6168576,
+        "pfad" : "/System/Applications/Preview.app"
+      }
+    ],
+    "p" : 6168576,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "11.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/QuickTime Player.app",
+    "kat" : "medien",
+    "kennung" : "com.apple.QuickTimePlayerX",
+    "name" : "QuickTime Player",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4108288,
+        "pfad" : "/System/Applications/QuickTime Player.app"
+      }
+    ],
+    "p" : 4108288,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "10.5"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Reminders.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.reminders",
+    "name" : "Erinnerungen",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 15433728,
+        "pfad" : "/System/Applications/Reminders.app"
+      }
+    ],
+    "p" : 15433728,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "7.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Shortcuts.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.shortcuts",
+    "name" : "Kurzbefehle",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 2981888,
+        "pfad" : "/System/Applications/Shortcuts.app"
+      }
+    ],
+    "p" : 2981888,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "7.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Siri.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.siri.launcher",
+    "name" : "Siri",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 2351104,
+        "pfad" : "/System/Applications/Siri.app"
+      }
+    ],
+    "p" : 2351104,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Stickies.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.Stickies",
+    "name" : "Notizzettel",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1683456,
+        "pfad" : "/System/Applications/Stickies.app"
+      }
+    ],
+    "p" : 1683456,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "10.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Stocks.app",
+    "kat" : "system",
+    "kennung" : "com.apple.stocks",
+    "name" : "Aktien",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3198976,
+        "pfad" : "/System/Applications/Stocks.app"
+      }
+    ],
+    "p" : 3198976,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "7.4"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/System Settings.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.systempreferences",
+    "name" : "System­einstellungen",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4542464,
+        "pfad" : "/System/Applications/System Settings.app"
+      }
+    ],
+    "p" : 4542464,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "15.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/TV.app",
+    "kat" : "medien",
+    "kennung" : "com.apple.TV",
+    "name" : "TV",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 45989888,
+        "pfad" : "/System/Applications/TV.app"
+      }
+    ],
+    "p" : 45989888,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.5.6"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/TextEdit.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.TextEdit",
+    "name" : "TextEdit",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1863680,
+        "pfad" : "/System/Applications/TextEdit.app"
+      }
+    ],
+    "p" : 1863680,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.20"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Time Machine.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.backup.launcher",
+    "name" : "Time Machine",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1081344,
+        "pfad" : "/System/Applications/Time Machine.app"
+      }
+    ],
+    "p" : 1081344,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Tips.app",
+    "kat" : "bildung",
+    "kennung" : "com.apple.helpviewer",
+    "name" : "Tipps",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3702784,
+        "pfad" : "/System/Applications/Tips.app"
+      }
+    ],
+    "p" : 3702784,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "15.8"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Activity Monitor.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.ActivityMonitor",
+    "name" : "Aktivitätsanzeige",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 2723840,
+        "pfad" : "/System/Applications/Utilities/Activity Monitor.app"
+      }
+    ],
+    "p" : 2723840,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "10.14"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/AirPort Utility.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.airport.airportutility",
+    "name" : "AirPort-Dienstprogramm",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 25280512,
+        "pfad" : "/System/Applications/Utilities/AirPort Utility.app"
+      }
+    ],
+    "p" : 25280512,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "6.3.9"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Audio MIDI Setup.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.audio.AudioMIDISetup",
+    "name" : "Audio-MIDI-Setup",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3997696,
+        "pfad" : "/System/Applications/Utilities/Audio MIDI Setup.app"
+      }
+    ],
+    "p" : 3997696,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "3.6"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Bluetooth File Exchange.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.BluetoothFileExchange",
+    "name" : "Bluetooth-Datenaustausch",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1617920,
+        "pfad" : "/System/Applications/Utilities/Bluetooth File Exchange.app"
+      }
+    ],
+    "p" : 1617920,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "9.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Boot Camp Assistant.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.bootcampassistant",
+    "name" : "Boot Camp-Assistent",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3489792,
+        "pfad" : "/System/Applications/Utilities/Boot Camp Assistant.app"
+      }
+    ],
+    "p" : 3489792,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "6.1.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/ColorSync Utility.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.ColorSyncUtility",
+    "name" : "ColorSync-Dienstprogramm",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3424256,
+        "pfad" : "/System/Applications/Utilities/ColorSync Utility.app"
+      }
+    ],
+    "p" : 3424256,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "12.1.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Console.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.Console",
+    "name" : "Konsole",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1183744,
+        "pfad" : "/System/Applications/Utilities/Console.app"
+      }
+    ],
+    "p" : 1183744,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Digital Color Meter.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.DigitalColorMeter",
+    "name" : "Digital Color Meter",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1302528,
+        "pfad" : "/System/Applications/Utilities/Digital Color Meter.app"
+      }
+    ],
+    "p" : 1302528,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "5.26"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Disk Utility.app",
+    "kat" : "system",
+    "kennung" : "com.apple.DiskUtility",
+    "name" : "Festplatten­dienstprogramm",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4419584,
+        "pfad" : "/System/Applications/Utilities/Disk Utility.app"
+      }
+    ],
+    "p" : 4419584,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "22.7"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Grapher.app",
+    "kat" : "bildung",
+    "kennung" : "com.apple.grapher",
+    "name" : "Grapher",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5357568,
+        "pfad" : "/System/Applications/Utilities/Grapher.app"
+      }
+    ],
+    "p" : 5357568,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "2.7"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Migration Assistant.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.MigrateAssistant",
+    "name" : "Migrations­assistent",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1150976,
+        "pfad" : "/System/Applications/Utilities/Migration Assistant.app"
+      }
+    ],
+    "p" : 1150976,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "15.8"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Print Center.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.printcenter",
+    "name" : "Druckzentrale",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1974272,
+        "pfad" : "/System/Applications/Utilities/Print Center.app"
+      }
+    ],
+    "p" : 1974272,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Screen Sharing.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.ScreenSharing",
+    "name" : "Bildschirm­freigabe",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3141632,
+        "pfad" : "/System/Applications/Utilities/Screen Sharing.app"
+      }
+    ],
+    "p" : 3141632,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "5.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Screenshot.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.screenshot.launcher",
+    "name" : "Bildschirmfoto",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 339968,
+        "pfad" : "/System/Applications/Utilities/Screenshot.app"
+      }
+    ],
+    "p" : 339968,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Script Editor.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.ScriptEditor2",
+    "name" : "Skripteditor",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1941504,
+        "pfad" : "/System/Applications/Utilities/Script Editor.app"
+      }
+    ],
+    "p" : 1941504,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "2.11"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/System Information.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.SystemProfiler",
+    "name" : "System­informationen",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3358720,
+        "pfad" : "/System/Applications/Utilities/System Information.app"
+      }
+    ],
+    "p" : 3358720,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "11.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/Terminal.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.Terminal",
+    "name" : "Terminal",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3428352,
+        "pfad" : "/System/Applications/Utilities/Terminal.app"
+      }
+    ],
+    "p" : 3428352,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "2.14"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Utilities/VoiceOver Utility.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.VoiceOverUtility",
+    "name" : "VoiceOver-Dienstprogramm",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 6848512,
+        "pfad" : "/System/Applications/Utilities/VoiceOver Utility.app"
+      }
+    ],
+    "p" : 6848512,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "10"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/VoiceMemos.app",
+    "kat" : "werkzeuge",
+    "kennung" : "com.apple.VoiceMemos",
+    "name" : "Sprachmemos",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4321280,
+        "pfad" : "/System/Applications/VoiceMemos.app"
+      }
+    ],
+    "p" : 4321280,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "3.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/Weather.app",
+    "kat" : "system",
+    "kennung" : "com.apple.weather",
+    "name" : "Wetter",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 18042880,
+        "pfad" : "/System/Applications/Weather.app"
+      }
+    ],
+    "p" : 18042880,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "5.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/System/Applications/iPhone Mirroring.app",
+    "kat" : "system",
+    "kennung" : "com.apple.ScreenContinuity",
+    "name" : "iPhone-Synchronisierung",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5103616,
+        "pfad" : "/System/Applications/iPhone Mirroring.app"
+      }
+    ],
+    "p" : 5103616,
+    "seit" : 1793863868,
+    "text" : "",
+    "version" : "1.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "ja",
+    "c" : 0,
+    "chip" : "u",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "Apple",
+    "her" : "macos",
+    "id" : "/Applications/Safari.app",
+    "kat" : "buero",
+    "kennung" : "com.apple.Safari",
+    "name" : "Safari",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 0,
+        "pfad" : "/Applications/Safari.app"
+      }
+    ],
+    "p" : 0,
+    "seit" : 1792674415,
+    "text" : "",
+    "version" : "27.2"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/ant",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "ant",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 47702016,
+        "pfad" : "/usr/local/Cellar/ant"
+      }
+    ],
+    "p" : 47702016,
+    "seit" : 1797316103,
+    "text" : "Java build tool",
+    "version" : "1.10.17"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/aria2",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "aria2",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 6090752,
+        "pfad" : "/usr/local/Cellar/aria2"
+      }
+    ],
+    "p" : 6090752,
+    "seit" : 1797316115,
+    "text" : "Download with resuming and segmented downloading",
+    "version" : "1.37.0_2"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/aws-sam-cli",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "aws-sam-cli",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 270974976,
+        "pfad" : "/usr/local/Cellar/aws-sam-cli"
+      }
+    ],
+    "p" : 270974976,
+    "seit" : 1797318966,
+    "text" : "CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM",
+    "version" : "1.165.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/azure-cli",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "azure-cli",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 370835456,
+        "pfad" : "/usr/local/Cellar/azure-cli"
+      }
+    ],
+    "p" : 370835456,
+    "seit" : 1797317459,
+    "text" : "Microsoft Azure CLI 2.0",
+    "version" : "2.90.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/bazelisk",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "bazelisk",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 7426048,
+        "pfad" : "/usr/local/Cellar/bazelisk"
+      }
+    ],
+    "p" : 7426048,
+    "seit" : 1797317477,
+    "text" : "User-friendly launcher for Bazel",
+    "version" : "1.29.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/bicep",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "bicep",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 124329984,
+        "pfad" : "/usr/local/Cellar/bicep"
+      }
+    ],
+    "p" : 124329984,
+    "seit" : 1797319865,
+    "text" : "Bicep: next generation template language for Azure Resource Manager (ARM)",
+    "version" : "0.49.2"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/ca-certificates",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "ca-certificates",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 217088,
+        "pfad" : "/usr/local/Cellar/ca-certificates"
+      }
+    ],
+    "p" : 217088,
+    "seit" : 1797309996,
+    "text" : "Mozilla CA certificate store",
+    "version" : "2026-08-13"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/carthage",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "carthage",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 6086656,
+        "pfad" : "/usr/local/Cellar/carthage"
+      }
+    ],
+    "p" : 6086656,
+    "seit" : 1797317483,
+    "text" : "Decentralized dependency manager for Cocoa",
+    "version" : "0.40.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/cmake",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "cmake",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 85069824,
+        "pfad" : "/usr/local/Cellar/cmake"
+      }
+    ],
+    "p" : 85069824,
+    "seit" : 1797317491,
+    "text" : "Cross-platform make",
+    "version" : "4.4.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/composer",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "composer",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3678208,
+        "pfad" : "/usr/local/Cellar/composer"
+      }
+    ],
+    "p" : 3678208,
+    "seit" : 1797318357,
+    "text" : "Dependency Manager for PHP",
+    "version" : "2.10.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/curl",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "curl",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5885952,
+        "pfad" : "/usr/local/Cellar/curl"
+      }
+    ],
+    "p" : 5885952,
+    "seit" : 1797310056,
+    "text" : "Get a file from an HTTP, HTTPS or FTP server",
+    "version" : "8.21.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/gcc@13",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "gcc@13",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 428077056,
+        "pfad" : "/usr/local/Cellar/gcc@13"
+      }
+    ],
+    "p" : 428077056,
+    "seit" : 1797319285,
+    "text" : "GNU compiler collection",
+    "version" : "13.4.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/gcc@14",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "gcc@14",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 469770240,
+        "pfad" : "/usr/local/Cellar/gcc@14"
+      }
+    ],
+    "p" : 469770240,
+    "seit" : 1797319307,
+    "text" : "GNU compiler collection",
+    "version" : "14.4.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/gcc@15",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "gcc@15",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 504635392,
+        "pfad" : "/usr/local/Cellar/gcc@15"
+      }
+    ],
+    "p" : 504635392,
+    "seit" : 1797319331,
+    "text" : "GNU compiler collection",
+    "version" : "15.3.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/geckodriver",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "geckodriver",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 6651904,
+        "pfad" : "/usr/local/Cellar/geckodriver"
+      }
+    ],
+    "p" : 6651904,
+    "seit" : 1797319850,
+    "text" : "WebDriver <-> Marionette proxy",
+    "version" : "0.37.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/gh",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "gh",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 42131456,
+        "pfad" : "/usr/local/Cellar/gh"
+      }
+    ],
+    "p" : 42131456,
+    "seit" : 1797317498,
+    "text" : "GitHub command-line tool",
+    "version" : "2.98.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/git",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "git",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 67436544,
+        "pfad" : "/usr/local/Cellar/git"
+      }
+    ],
+    "p" : 67436544,
+    "seit" : 1797310922,
+    "text" : "Distributed revision control system",
+    "version" : "2.55.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/git-lfs",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "git-lfs",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 15056896,
+        "pfad" : "/usr/local/Cellar/git-lfs"
+      }
+    ],
+    "p" : 15056896,
+    "seit" : 1797310929,
+    "text" : "Git extension for versioning large files",
+    "version" : "3.7.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/gmp",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "gmp",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3424256,
+        "pfad" : "/usr/local/Cellar/gmp"
+      }
+    ],
+    "p" : 3424256,
+    "seit" : 1797317508,
+    "text" : "GNU multiple precision arithmetic library",
+    "version" : "6.3.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/gnu-tar",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "gnu-tar",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1912832,
+        "pfad" : "/usr/local/Cellar/gnu-tar"
+      }
+    ],
+    "p" : 1912832,
+    "seit" : 1797317543,
+    "text" : "GNU version of the tar archiving utility",
+    "version" : "1.35"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/gnupg",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "gnupg",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 15392768,
+        "pfad" : "/usr/local/Cellar/gnupg"
+      }
+    ],
+    "p" : 15392768,
+    "seit" : 1797317535,
+    "text" : "GNU Privacy Guard (OpenPGP)",
+    "version" : "2.5.21"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/gradle",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "gradle",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 235929600,
+        "pfad" : "/usr/local/Cellar/gradle"
+      }
+    ],
+    "p" : 235929600,
+    "seit" : 1797317888,
+    "text" : "Open-source build automation tool based on the Groovy and Kotlin DSL",
+    "version" : "9.7.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/hello",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "hello",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 491520,
+        "pfad" : "/usr/local/Cellar/hello"
+      }
+    ],
+    "p" : 491520,
+    "seit" : 1798870354,
+    "text" : "Program providing model for GNU coding standards and practices",
+    "version" : "2.12.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/jq",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "jq",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1200128,
+        "pfad" : "/usr/local/Cellar/jq"
+      }
+    ],
+    "p" : 1200128,
+    "seit" : 1797309989,
+    "text" : "Lightweight and flexible command-line JSON processor",
+    "version" : "1.8.2"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/kotlin",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "kotlin",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 95019008,
+        "pfad" : "/usr/local/Cellar/kotlin"
+      }
+    ],
+    "p" : 95019008,
+    "seit" : 1797317571,
+    "text" : "Statically typed programming language for the JVM",
+    "version" : "2.4.10"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/libogg",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "libogg",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 737280,
+        "pfad" : "/usr/local/Cellar/libogg"
+      }
+    ],
+    "p" : 737280,
+    "seit" : 1798870273,
+    "text" : "Ogg Bitstream Library",
+    "version" : "1.3.6"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/libpq",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "libpq",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 39460864,
+        "pfad" : "/usr/local/Cellar/libpq"
+      }
+    ],
+    "p" : 39460864,
+    "seit" : 1797317584,
+    "text" : "Postgres C API library",
+    "version" : "18.6"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/libsodium",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "libsodium",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1540096,
+        "pfad" : "/usr/local/Cellar/libsodium"
+      }
+    ],
+    "p" : 1540096,
+    "seit" : 1797316218,
+    "text" : "NaCl networking and cryptography library",
+    "version" : "1.0.22"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/libvorbis",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "libvorbis",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 2785280,
+        "pfad" : "/usr/local/Cellar/libvorbis"
+      }
+    ],
+    "p" : 2785280,
+    "seit" : 1798870282,
+    "text" : "Vorbis General Audio Compression Codec",
+    "version" : "1.3.7"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/llvm@18",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "llvm@18",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 1849884672,
+        "pfad" : "/usr/local/Cellar/llvm@18"
+      }
+    ],
+    "p" : 1849884672,
+    "seit" : 1797317786,
+    "text" : "Next-gen compiler infrastructure",
+    "version" : "18.1.8"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/maven",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "maven",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 11063296,
+        "pfad" : "/usr/local/Cellar/maven"
+      }
+    ],
+    "p" : 11063296,
+    "seit" : 1797317850,
+    "text" : "Java-based project management",
+    "version" : "3.9.16"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/ninja",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "ninja",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 454656,
+        "pfad" : "/usr/local/Cellar/ninja"
+      }
+    ],
+    "p" : 454656,
+    "seit" : 1797317635,
+    "text" : "Small build system for use with gyp or CMake",
+    "version" : "1.13.2"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/node@22",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "node@22",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 60903424,
+        "pfad" : "/usr/local/Cellar/node@22"
+      }
+    ],
+    "p" : 60903424,
+    "seit" : 1797310968,
+    "text" : "Open-source, cross-platform JavaScript runtime environment",
+    "version" : "22.23.2_1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/openssl@1.1",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "openssl@1.1",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 21385216,
+        "pfad" : "/usr/local/Cellar/openssl@1.1"
+      }
+    ],
+    "p" : 21385216,
+    "seit" : 1797310676,
+    "text" : "Cryptography and SSL/TLS Toolkit",
+    "version" : "1.1.1w"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/openssl@3",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "openssl@3",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 41701376,
+        "pfad" : "/usr/local/Cellar/openssl@3"
+      }
+    ],
+    "p" : 41701376,
+    "seit" : 1797310015,
+    "text" : "Cryptography and SSL/TLS Toolkit",
+    "version" : "3.6.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/p7zip",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "p7zip",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 10022912,
+        "pfad" : "/usr/local/Cellar/p7zip"
+      }
+    ],
+    "p" : 10022912,
+    "seit" : 1797317594,
+    "text" : "7-Zip (high compression file archiver) implementation",
+    "version" : "17.06"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/packer",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "packer",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 107675648,
+        "pfad" : "/usr/local/Cellar/packer"
+      }
+    ],
+    "p" : 107675648,
+    "seit" : 1797317602,
+    "text" : "Packer",
+    "version" : "1.16.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/perl",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "perl",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 78295040,
+        "pfad" : "/usr/local/Cellar/perl"
+      }
+    ],
+    "p" : 78295040,
+    "seit" : 1797317613,
+    "text" : "Highly capable, feature-rich programming language",
+    "version" : "5.44.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/php",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "php",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 128311296,
+        "pfad" : "/usr/local/Cellar/php"
+      }
+    ],
+    "p" : 128311296,
+    "seit" : 1797318310,
+    "text" : "General-purpose scripting language",
+    "version" : "8.5.10"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/pipx",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "pipx",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4591616,
+        "pfad" : "/usr/local/Cellar/pipx"
+      }
+    ],
+    "p" : 4591616,
+    "seit" : 1797310658,
+    "text" : "Execute binaries from Python packages in isolated environments",
+    "version" : "1.17.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/pkgconf",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "pkgconf",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 671744,
+        "pfad" : "/usr/local/Cellar/pkgconf"
+      }
+    ],
+    "p" : 671744,
+    "seit" : 1797316196,
+    "text" : "Package compiler and linker metadata toolkit",
+    "version" : "3.0.6"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/python@3.14",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "python@3.14",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 87351296,
+        "pfad" : "/usr/local/Cellar/python@3.14"
+      }
+    ],
+    "p" : 87351296,
+    "seit" : 1797310642,
+    "text" : "Interpreted, interactive, object-oriented programming language",
+    "version" : "3.14.7"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/ruby@3.3",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "ruby@3.3",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 114946048,
+        "pfad" : "/usr/local/Cellar/ruby@3.3"
+      }
+    ],
+    "p" : 114946048,
+    "seit" : 1797310699,
+    "text" : "Powerful, clean, object-oriented scripting language",
+    "version" : "3.3.12"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/rustup",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "rustup",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 13361152,
+        "pfad" : "/usr/local/Cellar/rustup"
+      }
+    ],
+    "p" : 13361152,
+    "seit" : 1797319248,
+    "text" : "Rust toolchain installer",
+    "version" : "1.29.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/selenium-server",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "selenium-server",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 55721984,
+        "pfad" : "/usr/local/Cellar/selenium-server"
+      }
+    ],
+    "p" : 55721984,
+    "seit" : 1797319720,
+    "text" : "Browser automation for testing purposes",
+    "version" : "4.48.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/simdjson",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "simdjson",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 8163328,
+        "pfad" : "/usr/local/Cellar/simdjson"
+      }
+    ],
+    "p" : 8163328,
+    "seit" : 1797310937,
+    "text" : "SIMD-accelerated C++ JSON parser",
+    "version" : "4.6.8"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/swiftformat",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "swiftformat",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 5214208,
+        "pfad" : "/usr/local/Cellar/swiftformat"
+      }
+    ],
+    "p" : 5214208,
+    "seit" : 1797317623,
+    "text" : "Formatting tool for reformatting Swift code",
+    "version" : "0.62.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/swiftlint",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "swiftlint",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 44675072,
+        "pfad" : "/usr/local/Cellar/swiftlint"
+      }
+    ],
+    "p" : 44675072,
+    "seit" : 1797317805,
+    "text" : "Tool to enforce Swift style and conventions",
+    "version" : "0.65.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/tcl-tk@8",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "tcl-tk@8",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 41852928,
+        "pfad" : "/usr/local/Cellar/tcl-tk@8"
+      }
+    ],
+    "p" : 41852928,
+    "seit" : 1797310198,
+    "text" : "Tool Command Language",
+    "version" : "8.6.18"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/unxip",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "unxip",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 630784,
+        "pfad" : "/usr/local/Cellar/unxip"
+      }
+    ],
+    "p" : 630784,
+    "seit" : 1797317649,
+    "text" : "Fast Xcode unarchiver",
+    "version" : "3.3"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/wget",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "wget",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 4907008,
+        "pfad" : "/usr/local/Cellar/wget"
+      }
+    ],
+    "p" : 4907008,
+    "seit" : 1797310086,
+    "text" : "Internet file retriever",
+    "version" : "1.25.0"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/xcbeautify",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "xcbeautify",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3399680,
+        "pfad" : "/usr/local/Cellar/xcbeautify"
+      }
+    ],
+    "p" : 3399680,
+    "seit" : 1797317655,
+    "text" : "Little beautifier tool for xcodebuild",
+    "version" : "3.2.1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/yq",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "yq",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 14327808,
+        "pfad" : "/usr/local/Cellar/yq"
+      }
+    ],
+    "p" : 14327808,
+    "seit" : 1797317643,
+    "text" : "Process YAML, JSON, XML, CSV and properties documents from the CLI",
+    "version" : "4.53.6"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar/zstd",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "zstd",
+    "orte" : [
+      {
+        "art" : "Programm",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 2523136,
+        "pfad" : "/usr/local/Cellar/zstd"
+      }
+    ],
+    "p" : 2523136,
+    "seit" : 1797310054,
+    "text" : "Zstandard is a real-time compression algorithm",
+    "version" : "1.5.7_1"
+  },
+  {
+    "auto" : false,
+    "benutzt" : 0,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "i",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "brew",
+    "id" : "/usr/local/Cellar",
+    "kat" : "terminal",
+    "kennung" : "",
+    "name" : "Homebrew-Bausteine",
+    "orte" : [
+      {
+        "art" : "Sammelordner",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 3086659584,
+        "pfad" : "/usr/local/Cellar"
+      }
+    ],
+    "p" : 3086659584,
+    "seit" : 0,
+    "text" : "92 Bausteine, die andere Terminal-Programme mitgebracht haben",
+    "version" : ""
+  },
+  {
+    "auto" : false,
+    "benutzt" : 1790000000,
+    "bild" : "",
+    "c" : 0,
+    "chip" : "",
+    "d" : 0,
+    "dienst" : false,
+    "firma" : "",
+    "her" : "steam",
+    "id" : "steam:4711:/Users/runner/Library/Application Support/Steam/steamapps",
+    "kat" : "spiele",
+    "kennung" : "",
+    "name" : "Pilzretter \"Zwei\"",
+    "orte" : [
+      {
+        "art" : "Spielordner",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 12582912,
+        "pfad" : "/Users/runner/Library/Application Support/Steam/steamapps/common/Pilzretter"
+      },
+      {
+        "art" : "Spielstände",
+        "gesperrt" : false,
+        "geteilt" : false,
+        "groesse" : 0,
+        "pfad" : "/Users/runner/Library/Application Support/Steam/userdata/7/4711"
+      }
+    ],
+    "p" : 12582912,
+    "seit" : 1798870258.9648864,
+    "text" : "Spiel aus deiner Steam-Bibliothek",
+    "version" : "Build 99"
+  }
+]

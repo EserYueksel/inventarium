@@ -1,0 +1,94 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+x86_64 arm64
+/Applications/Zwilling Eins.app: replacing existing signature
+/Applications/Zwilling Zwei.app: replacing existing signature
+Regeln in Ordnung: 34 verboten, 12 erlaubt
+
+real	0m59.643s
+user	0m3.396s
+sys	1m12.211s
+146 Einträge Counter({'macos': 62, 'brew': 59, 'direkt': 24, 'steam': 1}) Counter({'terminal': 55, 'werkzeuge': 25, 'entwicklung': 20, 'buero': 13, 'system': 10, 'internet': 8, 'medien': 5, 'bildung': 4, 'sonstiges': 3, 'spiele': 2, 'grafik': 1})
+LAUF 0: [false,false,1650,"regal"]  Fenster sichtbar: true
+LAUF 1: [false,false,5343,"suche"]  Fenster sichtbar: true
+LAUF 2: [false,false,6591,"suche"]  Fenster sichtbar: true
+LAUF 3: [false,false,64454,"regal"]  Fenster sichtbar: true
+LAUF 4: [false,true,67826,"regal"]  Fenster sichtbar: true
+LAUF 5: [false,true,295,"liste"]  Fenster sichtbar: true
+LAUF 6: [false,true,349,"liste"]  Fenster sichtbar: true
+LAUF 7: [false,true,246,"liste"]  Fenster sichtbar: true
+LAUF 8: [false,true,242,"liste"]  Fenster sichtbar: true
+LAUF 9: [false,true,200,"liste"]  Fenster sichtbar: true
+LAUF 10: [false,true,301,"liste"]  Fenster sichtbar: true
+LAUF 11: [false,true,148,"liste"]  Fenster sichtbar: true
+LAUF 12: [false,true,121,"liste"]  Fenster sichtbar: true
+LAUF 13: [false,true,242,"liste"]  Fenster sichtbar: true
+LAUF 14: [false,true,122,"liste"]  Fenster sichtbar: true
+LAUF 15: [false,true,205,"liste"]  Fenster sichtbar: true
+LAUF 16: [false,true,110,"liste"]  Fenster sichtbar: true
+LAUF 17: [false,true,151,"spuren"]  Fenster sichtbar: true
+LAUF 18: [false,true,76,"spuren"]  Fenster sichtbar: true
+LAUF 19: [false,true,67,"spuren"]  Fenster sichtbar: true
+LAUF 20: [false,true,82,"spuren"]  Fenster sichtbar: true
+LAUF 21: [false,false,4287,"chronik"]  Fenster sichtbar: true
+LAUF 22: [false,false,6742,"chronik"]  Fenster sichtbar: true
+LAUF 23: [false,false,10972,"chronik"]  Fenster sichtbar: true
+LAUF 24: [false,false,17242,"chronik"]  Fenster sichtbar: true
+LAUF 25: [false,false,24523,"chronik"]  Fenster sichtbar: true
+LAUF 26: [false,false,54869,"chronik"]  Fenster sichtbar: true
+total 49760
+drwxr-xr-x  33 runner  staff     1056 Jan  2 06:19 .
+drwxr-xr-x  17 runner  staff      544 Jan  2 06:08 ..
+-rw-r--r--   1 runner  staff   179378 Jan  2 06:14 0.png
+-rw-r--r--   1 runner  staff   196239 Jan  2 06:14 1.png
+-rw-r--r--   1 runner  staff  1120651 Jan  2 06:15 10.png
+-rw-r--r--   1 runner  staff   947577 Jan  2 06:15 11.png
+-rw-r--r--   1 runner  staff   781183 Jan  2 06:15 12.png
+-rw-r--r--   1 runner  staff   894571 Jan  2 06:15 13.png
+-rw-r--r--   1 runner  staff   759963 Jan  2 06:16 14.png
+-rw-r--r--   1 runner  staff   895171 Jan  2 06:16 15.png
+-rw-r--r--   1 runner  staff   756163 Jan  2 06:16 16.png
+-rw-r--r--   1 runner  staff  1045093 Jan  2 06:17 17.png
+-rw-r--r--   1 runner  staff   729887 Jan  2 06:17 18.png
+-rw-r--r--   1 runner  staff  1051871 Jan  2 06:18 19.png
+-rw-r--r--   1 runner  staff  1026443 Jan  2 06:15 2.png
+-rw-r--r--   1 runner  staff  1018932 Jan  2 06:18 20.png
+-rw-r--r--   1 runner  staff  1202537 Jan  2 06:18 21.png
+-rw-r--r--   1 runner  staff   743201 Jan  2 06:18 22.png
+-rw-r--r--   1 runner  staff   939794 Jan  2 06:18 23.png
+-rw-r--r--   1 runner  staff   941112 Jan  2 06:18 24.png
+-rw-r--r--   1 runner  staff   738685 Jan  2 06:19 25.png
+-rw-r--r--   1 runner  staff  1014994 Jan  2 06:19 26.png
+-rw-r--r--   1 runner  staff  1026443 Jan  2 06:15 3.png
+-rw-r--r--   1 runner  staff  1026446 Jan  2 06:15 4.png
+-rw-r--r--   1 runner  staff  1310479 Jan  2 06:15 5.png
+-rw-r--r--   1 runner  staff  1304602 Jan  2 06:15 6.png
+-rw-r--r--   1 runner  staff  1294874 Jan  2 06:15 7.png
+-rw-r--r--   1 runner  staff  1295753 Jan  2 06:15 8.png
+-rw-r--r--   1 runner  staff  1047682 Jan  2 06:15 9.png
+-rw-r--r--   1 runner  staff     1908 Jan  2 06:17 funde.json
+-rw-r--r--   1 runner  staff    31539 Jan  2 06:12 library.txt
+-rw-r--r--   1 runner  staff     2230 Jan  2 06:19 protokoll.txt
+-rw-r--r--   1 runner  staff    96466 Jan  2 06:13 scan.json
+mac/pruefen.sh: line 51: 14564 Terminated: 15          ( sleep 700; kill $P ) > /dev/null 2>&1
+FUND sicher  x 921 KB Cache Caches/com.verschwunden.altapp | Das Programm dazu gibt es hier nicht mehr
+FUND sicher  - 307 KB Daten Application Support/com.verschwunden.altapp | Das Programm dazu gibt es hier nicht mehr
+FUND sicher  x 307 KB Fensterzustand Saved Application State/com.verschwunden.altapp.savedState | Das Programm dazu gibt es hier nicht mehr
+FUND sicher  x 4 KB Hintergrunddienst LaunchAgents/com.verschwunden.altapp.plist | Startet etwas, das fehlt
+FUND sicher  x 4 KB Einstellungen Preferences/com.verschwunden.altapp.plist | Das Programm dazu gibt es hier nicht mehr
+FUND unsicher - 307 KB Cache Caches/com.google.Irgendwas | Vom selben Hersteller ist noch ein Programm da
+FUND unsicher - 307 KB Daten Application Support/Fotokiste | Nur am Namen erkannt
+/Applications/Inventarium.app: replacing existing signature
+GITHUB: 0.5.0
+LAUF 0: [false,false,501,"regal"]  Fenster sichtbar: true
+LAUF 1: [false,false,4810,"regal"]  Fenster sichtbar: true
+LAUF 2: [false,false,8091,"regal"]  Fenster sichtbar: true
+LAUF 3: [false,false,20338,"regal"]  Fenster sichtbar: true
+LAUF 0: [false,false,506,"regal"]  Fenster sichtbar: true
+LAUF 1: [false,false,4800,"regal"]  Fenster sichtbar: true
+LAUF 2: [false,false,7999,"regal"]  Fenster sichtbar: true
+LAUF 3: [false,false,20286,"regal"]  Fenster sichtbar: true
+nach dem Update: 1.3.0
+24058 /Applications/Inventarium.app/Contents/MacOS/Inventarium
