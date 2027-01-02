@@ -183,13 +183,21 @@ Apps, App Store, Homebrew und Steam stehen in **einer gemeinsamen Übersicht**, 
 
 Gescannt wird einmal. Danach öffnet sich die App direkt im Regal, und neu gescannt wird in den Einstellungen.
 
-Die Mac-Fassung ist eine **Vorabversion**. Sie **liest nur** und löscht noch nichts.
+**Spurensuche:** Wer eine App in den Papierkorb zieht, lässt ihre Ordner meist zurück. Inventarium findet sie und sagt dazu, wie sicher es ist. Zweifelhaftes ist nie vorausgewählt.
+
+<p align="center"><img src="docs/bilder/mac-spuren.png" alt="Die Spurensuche auf dem Mac: Reste nach Programm sortiert, mit Größe, Ort und der Einschätzung Sicher oder Unsicher" width="100%"></p>
+
+**Entfernen:** Auch hier gibt es erst die Vorschau mit drei Stufen. Alles wandert in den Papierkorb, nur Homebrew löscht seine Programme selbst. Was zu macOS gehört oder mehrere Programme nutzen, bleibt.
+
+<p align="center"><img src="docs/bilder/mac-vorschau.png" alt="Die Vorschau auf dem Mac: was geht, was es hinterlassen würde und was bleibt" width="100%"></p>
+
+Die Mac-Fassung ist eine **Vorabversion**.
 
 1. `Inventarium-mac-….zip` aus den [Veröffentlichungen](https://github.com/EserYueksel/inventarium/releases) laden und öffnen.
 2. `Inventarium.app` in den Programme-Ordner ziehen und starten.
 3. macOS warnt beim ersten Mal, weil die App nicht bei Apple beglaubigt ist. Dann: Systemeinstellungen, „Datenschutz & Sicherheit“, ganz unten „Dennoch öffnen“.
 
-Ab macOS 13, für Apple-Chip und Intel. Mit dem Festplattenvollzugriff werden alle Größen genau, nötig ist er nicht. Der Mac-Teil liegt in `mac/` und ist in Swift geschrieben.
+Ab macOS 13, für Apple-Chip und Intel. Mit dem Festplattenvollzugriff werden alle Größen genau und die Spurensuche findet mehr, nötig ist er nicht. Der Mac-Teil liegt in `mac/` und ist in Swift geschrieben.
 
 <h2 id="quelltext"><img src="docs/bilder/kristall-werkzeuge.png" height="24" alt=""> Unter der Haube</h2>
 
