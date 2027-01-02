@@ -48,7 +48,7 @@ function szene(art, i) {
 }
 let kern;
 function kernbild(i, n) {                                    // Speicherkern des Macs: Kristall wechselt durch die Kategorien
-  if (!kern) { kern = new Speicherkern(flaeche(1280, 460), true); kern.setzen(.62, .36); kern.ist = .62; kern.istP = .36; kern.tempo = 2; kern.dreh = 0; }
+  if (!kern) { kern = new Speicherkern(flaeche(1280, 460), true); kern.platz = .5; kern.setzen(.62, .36); kern.ist = .62; kern.istP = .36; kern.tempo = 2; kern.dreh = 0; }
   let z = 99 + i * 7; Math.random = () => (z = (z * 16807) % 2147483647) / 2147483647;
   const k = Object.keys(KAT).slice(1); kern.wahl = k[Math.floor(i / n * 7) % 7]; Buehne.an = true; kern.malen(i / 10 + 1); Buehne.an = false; return daten(kern.c);
 }
@@ -102,7 +102,7 @@ def main():
             gif("schritt-stoebern", "szene('ruhe',#i)", 99, 2)
             gif("schritt-aufraeumen", "szene('besen',#i)", 57, 2)
             gif("schritt-freuen", "szene('jubel',#i)", 40, 2)
-            gif("mac-kern", "kernbild(#i,#n)", 84, 1)
+            gif("mac-kern", "kernbild(#i,#n)", 84, 3)
             for name, text, breite, an in (("knopf-laden", "Herunterladen", 98, 1), ("knopf-ueben", "Gefahrlos üben", 88, 0), ("knopf-sprache", "English", 56, 0),
                                            ("knopf-laden-en", "Download", 80, 1), ("knopf-ueben-en", "Try it safely", 80, 0), ("knopf-sprache-en", "Deutsch", 56, 0)):
                 png(name, f"knopf({text!r},{breite},{an})", 1)

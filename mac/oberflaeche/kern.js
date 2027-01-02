@@ -22,7 +22,7 @@ class Speicherkern {
     const r = this.c.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return false;
     const f = Math.max(2, Math.floor(Math.min(r.width / (this.gross ? 200 : 88), r.height / (this.gross ? 150 : 84)))), b = Math.ceil(r.width / f), h = Math.ceil(r.height / f);
     if (this.b === b && this.h === h) return true; Object.assign(this, { b, h }); this.c.width = b; this.c.height = h;
-    const mx = this.mx = this.gross ? Math.round(b * .27) : b >> 1, tb = this.gross ? 34 : Math.min(25, b * .29 | 0), oben = this.gross ? 34 : 17, unten = h - (this.gross ? 36 : 19);
+    const mx = this.mx = this.gross ? Math.round(b * (this.platz || .27)) : b >> 1, tb = this.gross ? 34 : Math.min(25, b * .29 | 0), oben = this.gross ? 34 : 17, unten = h - (this.gross ? 36 : 19);
     Object.assign(this, { tb, oben, unten });
     const s = this.still = leinwand(b, h), g = s.getContext("2d"), q = (f, x, y, w, k) => { g.fillStyle = f; g.fillRect(x | 0, y | 0, w | 0, k | 0); }, z = zufall(31);
     // Wand aus genieteten Blechen
