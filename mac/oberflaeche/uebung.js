@@ -102,10 +102,10 @@ const Uebung = {
     if (a.was === "start") return { version: "Übung", quellen, heim: "/Users/du", eigenes: { notizen: {}, kategorien: {}, farbe: "mitternacht", ton: false, voll: true }, letzter: location.hash.includes("stand") ? { zeit: 1, anzahl: 49 } : null };
     if (a.was === "scan") { for (let nr = 0; nr < quellen.length; nr++) { ereignis("scan", { nr, stand: "sucht" }); await warte(260); ereignis("scan", { nr, stand: "fertig", anzahl: [36, 7, 5, 142, 49][nr] }); } return alles(); }
     if (a.was === "laden") return alles();
-    if (a.was === "plan") return this.plan(a.id);
-    if (a.was === "programm_beenden") { this.beendet = true; return this.plan(a.id); }
+    if (a.was === "plan") return this.plan(a.programm);
+    if (a.was === "programm_beenden") { this.beendet = true; return this.plan(a.programm); }
     if (a.was === "spuren") { await warte(500); return { funde: this.geputzt ? [] : this.funde(), vollzugriff: !location.hash.includes("ohne") }; }
-    if (a.was === "entfernen") { const p = this.letzter = this.plan(a.id || Z.wahl), dran = [...p.haupt, ...a.auswahl.map(i => p.reste[i])]; for (const x of dran) { ereignis("arbeit", { zeile: x.pfad.split("/").pop() }); await warte(450); } this.fort.add(p.app); const g = dran.reduce((s, x) => s + x.groesse, 0); return { ...alles(), befreit: p.brew.length ? g : 0, papierkorb: p.brew.length ? 0 : g, fehler: [] }; }
+    if (a.was === "entfernen") { const p = this.letzter = this.plan(Z.wahl), dran = [...p.haupt, ...a.auswahl.map(i => p.reste[i])]; for (const x of dran) { ereignis("arbeit", { zeile: x.pfad.split("/").pop() }); await warte(450); } this.fort.add(p.app); const g = dran.reduce((s, x) => s + x.groesse, 0); return { ...alles(), befreit: p.brew.length ? g : 0, papierkorb: p.brew.length ? 0 : g, fehler: [] }; }
     if (a.was === "spuren_weg") { const l = this.funde().filter((_, i) => a.auswahl.includes(i)); for (const x of l) { ereignis("arbeit", { zeile: x.pfad.split("/").pop() }); await warte(300); } this.geputzt = true; return { ...alles(), befreit: 0, papierkorb: l.reduce((s, x) => s + x.groesse, 0), fehler: [] }; }
     return {};
   },

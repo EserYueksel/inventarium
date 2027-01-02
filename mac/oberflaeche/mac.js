@@ -189,7 +189,7 @@ const STUFEN = { programm: ["Nur Programm", "Einstellungen bleiben", []], normal
 async function vorschau(a, beenden) {
   if (vorschau.laeuft) return;
   vorschau.laeuft = true; hilfe(`Ich prüfe, was an ${a.name} alles hängt …`); let p;
-  try { p = await frag(beenden ? "programm_beenden" : "plan", { id: a.id }); } catch (f) { meldung("Das hat nicht geklappt", f.message); return; } finally { vorschau.laeuft = false; }
+  try { p = await frag(beenden ? "programm_beenden" : "plan", { programm: a.id }); } catch (f) { meldung("Das hat nicht geklappt", f.message); return; } finally { vorschau.laeuft = false; }
   hilfe(a.text || a.name); Ton.spiel(p.sperre ? "nein" : "gut");
   const kopf = el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, symbol(a, 48)), el("div", {}, el("h2", {}, a.name + " entfernen"), el("small", {}, HERKUNFT[a.her][0] + (a.version ? ", Version " + a.version : ""))));
   const ab = el("button", { klasse: "knopf fokus", onclick: schliessen }, "Abbrechen");
@@ -268,7 +268,7 @@ function zugriff() {
     el("p", { klasse: "hinweis" }, "Das ist freiwillig. Inventarium schickt nichts weg und entfernt nur, was du in einer Vorschau bestätigst."),
     el("div", { klasse: "reihe" }, el("button", { klasse: "knopf", onclick: schliessen }, "Später"), el("button", { klasse: "knopf aktiv", onclick: () => { frag("vollzugriff"); schliessen(); } }, "Einstellungen öffnen")));
 }
-function waehleName(n) { const a = APPS.find(x => x.name === n); if (a) { Z.wahl = a.id; liste({}); } }
+function waehleName(n) { const a = APPS.find(x => x.name === n); if (a) { Z.wahl = a.id; liste({ her: "", kat: "alle", blick: "" }); } }
 async function start() {
   const r = await frag("start"); eigenes = { ...eigenes, ...r.eigenes }; quellen = r.quellen; Z.heim = r.heim; anwenden();
   if (r.letzter && r.letzter.anzahl) { oeffnen(await frag("laden")); return; }      // schon gescannt: direkt ins Regal

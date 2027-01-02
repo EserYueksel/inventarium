@@ -102,7 +102,7 @@ final class Auftraege {
             DispatchQueue.main.async { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: p)]) }
             return [:]
         case "plan", "programm_beenden":
-            guard let id = a["id"] as? String, let app = inventar?.apps.first(where: { $0.id == id }) else { throw Fehler(text: "Dieses Programm kennt das Inventar nicht mehr. Scanne am besten neu.") }
+            guard let id = a["programm"] as? String, let app = inventar?.apps.first(where: { $0.id == id }) else { throw Fehler(text: "Dieses Programm kennt das Inventar nicht mehr. Scanne am besten neu.") }
             if a["was"] as? String == "programm_beenden" { try beenden(app) }
             let p = planen(app, vollzugriff: hatVollzugriff())
             plan = p
