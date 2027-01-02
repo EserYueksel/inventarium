@@ -333,8 +333,8 @@ const Buehne = {
   dazu(s) { this.szenen.add(s); s.malen(performance.now() / 1000); },
   weg(s) { this.szenen.delete(s); },
   lauf(ms) {
+    requestAnimationFrame(Buehne.lauf);      // zuerst: ein Fehler in einer Szene hält die anderen nicht an
     if (Buehne.an && !document.hidden && ms - Buehne.letzte > 48) { Buehne.letzte = ms; Buehne.szenen.forEach(s => s.malen(ms / 1000)); }
-    requestAnimationFrame(Buehne.lauf);
   },
 };
 requestAnimationFrame(Buehne.lauf);

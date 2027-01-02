@@ -13,7 +13,8 @@ final class Probe {
         f.fenster.setContentSize(NSSize(width: 1440, height: 812))
         DispatchQueue.global().async {
             for (i, (js, warten)) in schritte.enumerated() {
-                DispatchQueue.main.sync { self.f.web.evaluateJavaScript(js) { _, e in if let e = e { print("JS-FEHLER \(i): \(e)") } } }
+                DispatchQueue.main.sync { self.f.web.evaluateJavaScript(js) { _, e in if let e = e { print("JS-FEHLER \(i): \(e)") } }
+                    self.f.web.evaluateJavaScript("window.__f=window.__f||[];window.onerror=(m,q,z)=>__f.push(m+' '+z);JSON.stringify([document.hidden,Buehne.an,Math.round(Buehne.letzte),Math.round(performance.now()),Buehne.szenen.size,__f])") { w, _ in print("LAUF \(i): \(w ?? "") sichtbar: \(self.f.fenster.occlusionState.contains(.visible))") } }
                 Thread.sleep(forTimeInterval: i == 2 ? 1 : warten)
                 if i == 2 {      // auf das Ende des Scans warten
                     for _ in 0..<Int(warten * 4) {
