@@ -16,5 +16,7 @@
 	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
 	<key>NSHighResolutionCapable</key><true/>
 	<key>NSHumanReadableCopyright</key><string>© 2027 Eser Yüksel, MIT-Lizenz</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Manche Programme darf nur der Finder in den Papierkorb legen. Inventarium bittet ihn darum, und er fragt dich nach deinem Passwort.</string>
 </dict>
 </plist>

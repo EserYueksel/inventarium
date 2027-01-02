@@ -69,6 +69,23 @@ function uebungsSymbol(a) {
   return symbole[a.id];
 }
 const Uebung = {
+  fort: new Set(), papier: 0, geputzt: false,
+  funde() {
+    const jetzt = Date.now() / 1000, f = (titel, art, pfad, mb, tage, sicher, text, mehr) => ({ gruppe: titel, titel, art, pfad: "/Users/du/Library/" + pfad, groesse: mb * 1e6, zuletzt: jetzt - tage * 86400, sicher, an: sicher && !/Daten/.test(art), text, brew: [], ...mehr });
+    const weg = "Das Programm dazu gibt es hier nicht mehr", vage = "Vom selben Hersteller ist noch ein Programm da";
+    return [f("Mondkamera", "Daten", "Application Support/Mondkamera", 6400, 720, true, weg), f("Mondkamera", "Cache", "Caches/de.beispiel.mondkamera", 1900, 720, true, weg), f("Mondkamera", "Einstellungen", "Preferences/de.beispiel.mondkamera.plist", .02, 720, true, weg),
+      f("Notizfuchs", "Cache", "Caches/de.beispiel.notizfuchs", 830, 410, true, weg), f("Notizfuchs", "Hintergrunddienst", "LaunchAgents/de.beispiel.notizfuchs.plist", .01, 410, true, "Startet etwas, das fehlt"), f("Notizfuchs", "Fensterzustand", "Saved Application State/de.beispiel.notizfuchs.savedState", .3, 410, true, weg),
+      f("Homebrew", "Bausteine", "", 212, 0, true, "Braucht kein Programm mehr: teekanne, zahnrad, alter-filter. Homebrew löscht sie ohne Papierkorb", { an: false, brew: ["x"], zuletzt: 0 }),
+      f("Skizzenblock", "Daten", "Application Support/Skizzenblock", 540, 300, false, "Nur am Namen erkannt"), f("Druckvorlagen", "Daten", "Application Support/de.beispiel.druckvorlagen", 95, 980, false, vage)];
+  },
+  plan(id) {
+    const a = this.apps().find(x => x.id === id), rest = (art, pfad, groesse, stufe, grund = "") => ({ art, pfad, groesse, stufe, grund }), haupt = a.orte.filter(o => /Programm|Spielordner/.test(o.art)), brew = a.her === "brew";
+    const reste = a.orte.filter(o => !haupt.includes(o)).map(o => rest(o.art, o.pfad, o.groesse, o.art === "Daten" ? "alles" : "normal"));
+    if (!brew) reste.push(rest("Einstellungen", "~/Library/Preferences/" + a.kennung + ".plist", 24e3, "normal"));
+    if (a.dienst) reste.push(rest("Hintergrunddienst", "~/Library/LaunchAgents/" + a.kennung + ".plist", 4e3, "normal"));
+    if (a.firma === "Federkiel") reste.push(rest("Gruppendaten", "~/Library/Group Containers/FEDERKIEL.office", 31e6, "bleibt", "Nutzen auch andere Programme"));
+    return { id: "plan", app: id, haupt: haupt.map(o => rest(o.art, o.pfad, o.groesse, "normal")), reste, hinweise: brew ? ["Das Programm entfernt Homebrew selbst, also ohne Papierkorb."] : [], sperre: "", laeuft: location.hash.includes("laeuft") && !this.beendet, brew: brew ? ["x"] : [], brewPfad: "" };
+  },
   apps() {
     const jetzt = Date.now() / 1000;
     return ROH.split("\n").map((z, i) => {
@@ -77,7 +94,7 @@ const Uebung = {
       const orte = [her === "brew" ? ort("Programm", "/opt/homebrew/Cellar/" + name.toLowerCase(), p) : her === "steam" ? ort("Spielordner", "~/Library/Application Support/Steam/steamapps/common/" + name, p) : ort("Programm", `/Applications/${name}.app`, p)];
       if (d) orte.push(ort("Daten", "~/Library/Application Support/" + name, d)); if (c) orte.push(ort("Cache", "~/Library/Caches/" + kennung, c));
       return { id: "uebung" + i, name, kat, her, p, d, c, benutzt: +nutzung < 0 ? 0 : jetzt - nutzung * 86400 - 60, seit: jetzt - da * 86400, chip, auto: extra.includes("a"), dienst: extra.includes("d"), version, firma, text, kennung, orte, bild: uebungsSymbol({ id: i, kat }) };
-    });
+    }).filter(a => !this.fort.has(a.id));
   },
   async antworte(a) {
     const warte = ms => new Promise(f => setTimeout(f, ms)), quellen = ["Programme-Ordner", "Homebrew", "Steam-Spiele", "Ordner zuordnen", "Symbole"];
@@ -85,6 +102,11 @@ const Uebung = {
     if (a.was === "start") return { version: "Übung", quellen, heim: "/Users/du", eigenes: { notizen: {}, kategorien: {}, farbe: "mitternacht", ton: false, voll: true }, letzter: location.hash.includes("stand") ? { zeit: 1, anzahl: 49 } : null };
     if (a.was === "scan") { for (let nr = 0; nr < quellen.length; nr++) { ereignis("scan", { nr, stand: "sucht" }); await warte(260); ereignis("scan", { nr, stand: "fertig", anzahl: [36, 7, 5, 142, 49][nr] }); } return alles(); }
     if (a.was === "laden") return alles();
+    if (a.was === "plan") return this.plan(a.id);
+    if (a.was === "programm_beenden") { this.beendet = true; return this.plan(a.id); }
+    if (a.was === "spuren") { await warte(500); return { funde: this.geputzt ? [] : this.funde(), vollzugriff: !location.hash.includes("ohne") }; }
+    if (a.was === "entfernen") { const p = this.letzter = this.plan(a.id || Z.wahl), dran = [...p.haupt, ...a.auswahl.map(i => p.reste[i])]; for (const x of dran) { ereignis("arbeit", { zeile: x.pfad.split("/").pop() }); await warte(450); } this.fort.add(p.app); const g = dran.reduce((s, x) => s + x.groesse, 0); return { ...alles(), befreit: p.brew.length ? g : 0, papierkorb: p.brew.length ? 0 : g, fehler: [] }; }
+    if (a.was === "spuren_weg") { const l = this.funde().filter((_, i) => a.auswahl.includes(i)); for (const x of l) { ereignis("arbeit", { zeile: x.pfad.split("/").pop() }); await warte(300); } this.geputzt = true; return { ...alles(), befreit: 0, papierkorb: l.reduce((s, x) => s + x.groesse, 0), fehler: [] }; }
     return {};
   },
 };

@@ -3,10 +3,10 @@ import AppKit
 import CoreServices
 import Security
 
-private let caches = library + "/Caches", support = library + "/Application Support"
+let caches = library + "/Caches", support = library + "/Application Support"
 
 /// Ordner, die anders heißen als ihr Programm: Anfang der Kennung -> [(Art, Pfad)]
-private let eigeneOrdner: [(String, [(String, String)])] = [
+let eigeneOrdner: [(String, [(String, String)])] = [
     ("com.google.Chrome", [("Daten", support + "/Google/Chrome"), ("Cache", caches + "/Google/Chrome")]),
     ("com.brave.Browser", [("Daten", support + "/BraveSoftware/Brave-Browser"), ("Cache", caches + "/BraveSoftware/Brave-Browser")]),
     ("org.mozilla.firefox", [("Daten", support + "/Firefox"), ("Cache", caches + "/Firefox")]),
@@ -18,7 +18,7 @@ private let eigeneOrdner: [(String, [(String, String)])] = [
     ("com.valvesoftware.steam", [("Daten", support + "/Steam")]),
 ]
 /// Namen, unter denen in „Application Support“ Gemeinsames liegt
-private let zuAllgemein: Set<String> = ["google", "microsoft", "adobe", "apple", "mozilla", "app", "application", "electron", "launcher", "steam", "crashreporter", "com.apple.tcc", "update", "updater", "helper"]
+let zuAllgemein: Set<String> = ["google", "microsoft", "adobe", "apple", "mozilla", "app", "application", "electron", "launcher", "steam", "crashreporter", "com.apple.tcc", "update", "updater", "helper"]
 
 /// Alle .app-Bündel unter einem Ordner, ohne in Bündel hineinzusehen
 func buendel(_ ordner: String, tiefe: Int) -> [String] {

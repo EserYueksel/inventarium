@@ -72,3 +72,15 @@ body.ruhig *{animation:none}
 @media(max-height:720px){.links .kern{display:none}.links{grid-template-rows:minmax(0,1fr)}.kerntext{font-size:20px;line-height:1}.blick small{font-size:17px}}
 /* Klarere Schrift, wo Programmnamen und Kategorien stehen */
 .k-kopf h3,.karte .kopf h2,.blicke h2,.scanfenster h2,#dialog h2{font-family:Jersey,sans-serif;font-weight:400}.k-kopf h3{font-size:27px}.karte .kopf h2{font-size:29px}.blicke h2,.scanfenster h2,#dialog h2{font-size:29px}
+
+/* Entfernen und Spurensuche */
+.karte .weg{position:sticky;bottom:-2px;margin-top:auto;padding-top:10px;background:linear-gradient(#0000,var(--tief,#070a3c) 30%)}.karte .weg .knopf{width:100%}
+#dialog.breit{width:min(820px,100%)}#dialog>.rolle{align-content:start}
+.fest{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:4px 8px;line-height:1.12}.fest span{min-width:0}.fest small{display:block;color:var(--leise);font-size:18px;overflow-wrap:anywhere}.fest em{display:block;font-style:normal;color:#b7c3d9;font-size:18px}.fest b{font-weight:400;white-space:nowrap}.fest.zu span{opacity:.75}
+.laeuft{display:flex;gap:12px;align-items:center;justify-content:space-between}.knopf:disabled{filter:grayscale(1);opacity:.5;cursor:default}.leise{color:var(--leise)}
+.spurenseite{grid-template-columns:minmax(0,1fr) 300px}.erklaert{display:flex;flex-direction:column;gap:12px;padding:14px 18px;overflow-y:auto;line-height:1.2}.erklaert h2{font:400 29px Jersey}.erklaert p{color:var(--leise);font-size:20px}.erklaert b{display:block;font-weight:400;font-size:22px}
+.klar{color:#86efa0}.vage{color:#ffd66b}.chip.klar,.chip.vage{font-size:18px;padding:0 9px}
+.spurenseite .rolle{display:flex;flex-direction:column;gap:10px;padding-right:8px}.spur{background:#05071f6b;border-radius:7px;padding:7px 8px 6px;flex:none}.spur header{display:flex;gap:11px;align-items:center;padding:0 8px 4px;border-bottom:2px solid #ffffff1c;margin-bottom:3px}.spur h3{font:400 25px Jersey;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spur header b{margin-left:auto;font-weight:400;color:var(--gold);white-space:nowrap}.spur header canvas{flex:none}
+.spurzeile{display:flex;align-items:center}.spurzeile .haken{flex:1;min-width:0}.spurzeile em{color:var(--leise)}.lupe{flex:none;padding:3px 10px;border-radius:5px;color:var(--label);font-size:18px}.lupe:hover,.lupe:focus-visible{background:#ffffff1c}
+.spurenseite .zugriff{margin:0;flex:none}
+@media(max-width:1180px){.spurenseite{grid-template-columns:minmax(0,1fr) 250px}.oben nav button{padding:5px 10px;font-size:20px}.oben nav button.an{padding-left:32px}}

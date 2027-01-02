@@ -76,6 +76,9 @@ final class Fenster: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScript
     }
 }
 
+#if PROBE
+if CommandLine.arguments.contains("--regeln") { regelnPruefen(); exit(0) }
+#endif
 if CommandLine.arguments.contains("--json") {
     let i = allesScannen { _, _ in }
     let k = JSONEncoder()

@@ -1,4 +1,4 @@
-// Alles, was die Oberfläche auslösen darf. Diese Fassung liest nur und löscht nichts.
+// Alles, was die Oberfläche auslösen darf. Entfernt wird nur, was vorher in einer Vorschau stand.
 import AppKit
 
 final class Ablage {
@@ -39,6 +39,8 @@ final class Auftraege {
     var inventar: Inventar?
     var eigenes: Eigenes
     let schloss = NSLock()
+    var plan: Plan?
+    var funde: [Fund] = []
     let ereignis: (String, [String: Any]) -> Void
 
     init(ereignis: @escaping (String, [String: Any]) -> Void) {
@@ -57,6 +59,21 @@ final class Auftraege {
         ["apps": json(inventar?.apps ?? []), "zeit": inventar?.zeit ?? 0, "vollzugriff": inventar?.vollzugriff ?? false, "platte": platte()]
     }
 
+    /// Nach dem Entfernen: nur wirklich Verschwundenes austragen und die Summen neu bilden
+    func aufraeumenImInventar(weg id: String) {
+        guard var i = inventar else { return }
+        i.apps.removeAll { a in a.id == id && !a.orte.contains { ["Programm", "Spielordner"].contains($0.art) && gibtEs($0.pfad) } }
+        for n in i.apps.indices {
+            i.apps[n].orte.removeAll { !["Programm", "Spielordner", "Sammelordner"].contains($0.art) && !gibtEs($0.pfad) }
+            for m in i.apps[n].orte.indices { i.apps[n].orte[m].geteilt = false }
+            i.apps[n].d = 0
+            i.apps[n].c = 0
+        }
+        zuordnen(&i.apps)
+        inventar = i
+        ablage.schreiben("inventar", i)
+    }
+
     func ausfuehren(_ a: [String: Any]) throws -> [String: Any] {
         switch a["was"] as? String ?? "" {
         case "start":
@@ -65,7 +82,7 @@ final class Auftraege {
             if let i = inventar { d["letzter"] = ["zeit": i.zeit, "anzahl": i.apps.filter { $0.her != "macos" }.count] }
             return d
         case "scan":
-            guard schloss.try() else { throw Fehler(text: "Es läuft schon ein Scan.") }
+            guard schloss.try() else { throw Fehler(text: "Es läuft noch ein anderer Vorgang.") }
             defer { schloss.unlock() }
             let neu = allesScannen { nr, n in ereignis("scan", ["nr": nr, "stand": n == nil ? "sucht" : "fertig", "anzahl": n ?? 0]) }
             inventar = neu
@@ -80,9 +97,39 @@ final class Auftraege {
             return [:]
         case "zeigen":
             // Nur Orte aus dem Inventar, und nur anzeigen: nie etwas starten
-            guard let p = a["pfad"] as? String, inventar?.apps.contains(where: { $0.orte.contains { $0.pfad == p } }) == true else { throw Fehler(text: "Diesen Ort kennt das Inventar nicht.") }
+            guard let p = a["pfad"] as? String, inventar?.apps.contains(where: { $0.orte.contains { $0.pfad == p } }) == true || funde.contains(where: { $0.pfad == p }) else { throw Fehler(text: "Diesen Ort kennt das Inventar nicht.") }
             guard gibtEs(p) else { throw Fehler(text: "Diesen Ort gibt es nicht mehr. Scanne am besten neu.") }
             DispatchQueue.main.async { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: p)]) }
+            return [:]
+        case "plan", "programm_beenden":
+            guard let id = a["id"] as? String, let app = inventar?.apps.first(where: { $0.id == id }) else { throw Fehler(text: "Dieses Programm kennt das Inventar nicht mehr. Scanne am besten neu.") }
+            if a["was"] as? String == "programm_beenden" { try beenden(app) }
+            let p = planen(app, vollzugriff: hatVollzugriff())
+            plan = p
+            return json(p) as? [String: Any] ?? [:]
+        case "entfernen":
+            guard schloss.try() else { throw Fehler(text: "Es läuft noch ein anderer Vorgang.") }
+            defer { schloss.unlock() }
+            guard let p = plan, p.id == a["plan"] as? String, let app = inventar?.apps.first(where: { $0.id == p.app }) else { throw Fehler(text: "Die Vorschau ist veraltet. Öffne sie bitte noch einmal.") }
+            plan = nil
+            let e = try entfernen(app, p, auswahl: Set(a["auswahl"] as? [Int] ?? [])) { ereignis("arbeit", ["zeile": $0]) }
+            aufraeumenImInventar(weg: app.id)
+            return uebersicht().merging(json(e) as? [String: Any] ?? [:]) { $1 }
+        case "spuren":
+            guard schloss.try() else { throw Fehler(text: "Es läuft noch ein anderer Vorgang.") }
+            defer { schloss.unlock() }
+            let voll = hatVollzugriff()
+            funde = spurenSuchen(vollzugriff: voll)
+            return ["funde": json(funde), "vollzugriff": voll]
+        case "spuren_weg":
+            guard schloss.try() else { throw Fehler(text: "Es läuft noch ein anderer Vorgang.") }
+            defer { schloss.unlock() }
+            let wahl = Set(a["auswahl"] as? [Int] ?? []), dran = funde.enumerated().filter { wahl.contains($0.offset) }.map { $0.element }
+            funde = []
+            let e = spurenEntfernen(dran) { ereignis("arbeit", ["zeile": $0]) }
+            return uebersicht().merging(json(e) as? [String: Any] ?? [:]) { $1 }
+        case "papierkorb":
+            DispatchQueue.main.async { NSWorkspace.shared.open(URL(fileURLWithPath: heim + "/.Trash")) }
             return [:]
         case "vollzugriff":
             DispatchQueue.main.async { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!) }

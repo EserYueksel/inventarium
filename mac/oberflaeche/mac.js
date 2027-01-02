@@ -21,7 +21,7 @@ function el(tag, eig = {}, ...kinder) {
 }
 function gr(b) { const e = ["B", "KB", "MB", "GB", "TB"]; let i = 0; while (b >= 1000 && i < 4) { b /= 1000; i++; } return b ? b.toLocaleString("de-DE", { maximumFractionDigits: b < 10 && i > 2 ? 1 : 0 }) + " " + e[i] : "–"; }
 const mehrzahl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
-function vorZeit(t) { return t < 0 ? "unbekannt" : t === 0 ? "heute" : t === 1 ? "gestern" : t < 14 ? `vor ${t} Tagen` : t < 60 ? `vor ${Math.round(t / 7)} Wochen` : t < 365 ? `vor ${Math.round(t / 30)} Monaten` : t < 700 ? "vor über 1 Jahr" : `vor ${Math.floor(t / 365)} Jahren`; }
+function vorZeit(t) { return t < 0 ? "unbekannt" : t === 0 ? "heute" : t === 1 ? "gestern" : t < 14 ? `vor ${t} Tagen` : t < 60 ? `vor ${Math.round(t / 7)} Wochen` : t < 365 ? `vor ${Math.round(t / 30)} Monaten` : t < 700 ? "vor über 1 Jahr" : `vor ${Math.round(t / 365)} Jahren`; }
 const kurz = p => Z.heim && p.startsWith(Z.heim + "/") ? "~" + p.slice(Z.heim.length) : p;
 const datum = s => new Date(s * 1000).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" });
 const summe = l => l.reduce((s, a) => s + a.summe, 0);
@@ -115,13 +115,14 @@ function liste(neu) {
     const notiz = el("textarea", { rows: 2, placeholder: "Zum Beispiel: brauche ich für die Arbeit", "aria-label": "Notiz", oninput: ev => { const t = ev.target.value.trim(); if (t) eigenes.notizen[a.id] = t; else delete eigenes.notizen[a.id]; merken(); }, onchange: zeichne }); notiz.value = eigenes.notizen[a.id] || "";
     const wahl = el("select", { "aria-label": "Kategorie ändern", onchange: ev => { a.kat = eigenes.kategorien[a.id] = ev.target.value; merken(); if (Z.kat !== "alle") Z.kat = a.kat; Ton.spiel("gut"); werte(); zeichne(); } }, Object.entries(KAT).slice(1).map(([k, [t]]) => el("option", { value: k, selected: k === a.kat }, t)));
     const abschnitt = (t, ...k) => el("section", {}, el("h3", {}, t), ...k), paar = l => el("dl", { klasse: "angaben" }, l.flatMap(([x, y]) => [el("dt", {}, x), el("dd", {}, y)]));
-    karte.replaceChildren(
+    karte.replaceChildren(...[
       el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, symbol(a, 64)), el("div", {}, el("h2", { klasse: a.name.split(" ").some(w => w.length > 11) ? "lang" : "" }, a.name), el("small", {}, a.firma || HERKUNFT[a.her][0]))),
       abschnitt("Speicher", el("div", { klasse: "gesamt" }, gr(a.summe)), balken(a), el("div", { klasse: "legende" }, [["p", "Programm"], ["d", "Daten"], ["c", "Cache"]].map(([k, t]) => el("span", {}, el("i", { klasse: "s-" + k }), t, el("b", {}, gr(a[k])))))),
       abschnitt("Angaben", paar([["Herkunft", HERKUNFT[a.her][0]], ["Version", a.version || "–"], ["Installiert", a.seit ? datum(a.seit) : "unbekannt"], ["Zuletzt benutzt", vorZeit(a.nutzung)], ["Gebaut für", SCHNELL[a.chip]], ["Autostart", a.auto ? "ja" : "nicht erkannt"], ["Dienst", a.dienst ? "ja" : "nein"]])),
       abschnitt("Kategorie", wahl),
       abschnitt("Liegt in", a.orte.map(o => el("button", { klasse: "ort", title: "Im Finder zeigen", onclick: () => zeigen(o.pfad) }, el("b", {}, o.art, el("i", {}, o.gesperrt ? "verschlossen" : o.groesse ? gr(o.groesse) : "")), el("span", {}, kurz(o.pfad)), o.geteilt && el("em", {}, "Teilt es sich mit anderen Programmen, zählt hier nicht mit"))), a.kennung && el("div", { klasse: "kennung" }, a.kennung)),
-      abschnitt("Deine Notiz", notiz));
+      abschnitt("Deine Notiz", notiz),
+      a.her !== "macos" && el("div", { klasse: "weg" }, el("button", { klasse: "knopf los", onclick: () => vorschau(a) }, "Entfernen …"))].filter(Boolean));
   }
   liste.taste = ev => {
     if (ev.target.matches("textarea,select")) { if (ev.key === "Escape") ev.target.blur(); return; }
@@ -129,6 +130,7 @@ function liste(neu) {
     if (s && l.length) { waehl(l[Math.max(0, Math.min(l.length - 1, i + s))].id); return true; }
     if (ev.key === "Escape") { if (Z.suche) { Z.suche = feld.value = ""; zeichne(); } else { Ton.spiel("zurueck"); regal(); } return true; }
     if (ev.target === feld) return;
+    if (ev.key === "Delete" && i >= 0 && l[i].her !== "macos") { vorschau(l[i]); return true; }
     if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { Z.kat = k[(k.indexOf(Z.kat) + (ev.key === "ArrowLeft" ? 11 : 1)) % 12]; Ton.spiel("gut"); zeichne(); return true; }
     if (ev.key === "/") { feld.focus(); return true; }
   };
@@ -140,7 +142,7 @@ function liste(neu) {
 /* ---------- Rahmen ---------- */
 function kopf() {
   const k = (t, an, tun) => el("button", { klasse: an ? "an" : "", "aria-current": an ? "page" : false, onclick: () => { Ton.spiel("gut"); tun(); } }, t);
-  $("#tabs").replaceChildren(k("Regal", Z.ort === "regal", regal), k("Liste", Z.ort === "liste", () => liste({})));
+  $("#tabs").replaceChildren(k("Regal", Z.ort === "regal", regal), k("Liste", Z.ort === "liste", () => liste({})), k("Spurensuche", Z.ort === "spuren", spuren));
   $("#knoepfe").replaceChildren(el("button", { onclick: einstellungen }, "Einstellungen"));
 }
 function anwenden() { document.documentElement.dataset.farbe = FARBEN_F.includes(eigenes.farbe) ? eigenes.farbe : "mitternacht"; Ton.stellen(eigenes.ton); }
@@ -150,11 +152,12 @@ function werte() {
   kernText.replaceChildren(el("b", {}, gr(platte.frei) + " frei"), el("span", {}, `${Math.round(belegt / platte.gesamt * 100)} % belegt`), el("span", { klasse: "nur-regal" }, el("i", { stil: `background:${kern.saft()[0]}` }), "Programme", el("em", {}, gr(apps))), el("span", { klasse: "nur-regal" }, el("i", { stil: `background:${kern.saft()[1]}` }), "Übriges", el("em", {}, gr(Math.max(0, belegt - apps)))));
 }
 addEventListener("keydown", ev => {
-  if (!$("#schleier").hidden) { if (ev.key === "Escape") schliessen(); return; }
+  if (!$("#schleier").hidden) { if (ev.key === "Escape" && zuMachen) zuMachen(); return; }
   if (!$("#titel").hidden) { const k = [...document.querySelectorAll("#titelmenue button:not(:disabled)")], s = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (s) { k[(k.indexOf(document.activeElement) + s + k.length) % k.length].focus(); Ton.spiel("zeiger"); ev.preventDefault(); } return; }
   if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
   if (Z.ort === "suche") return;
   if (Z.ort === "liste") { if (liste.taste(ev)) ev.preventDefault(); return; }
+  if (Z.ort === "spuren") { if (ev.key === "Escape") { Ton.spiel("zurueck"); regal(); ev.preventDefault(); } return; }
   const k = [...document.querySelectorAll(".kachel,.blick")], i = k.indexOf(document.activeElement), sp = getComputedStyle($(".kacheln")).gridTemplateColumns.split(" ").length;
   const s = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: i >= 12 ? 1 : sp, ArrowUp: i > 12 ? -1 : -sp }[ev.key];
   if (s) { k[Math.max(0, Math.min(k.length - 1, i < 0 ? 0 : i + s))].focus(); Ton.spiel("zeiger"); ev.preventDefault(); } else if (ev.key === "/") { liste({}); $("input").focus(); ev.preventDefault(); }
@@ -171,8 +174,84 @@ async function scannen() {
   hoerer.scan = d => { z[d.nr].offsetWidth; z[d.nr].className = "balken " + (d.stand === "sucht" ? "laeuft" : "fertig"); scankern.wahl = bunt[d.nr % 5]; scankern.belegt = (d.nr + (d.stand === "sucht" ? .3 : 1)) / quellen.length * .78; scankern.programme = scankern.belegt * .5; if (d.stand === "fertig") { z[d.nr].lastChild.textContent = d.anzahl; if (d.anzahl) Ton.spiel("fund"); } };
   try { const r = await frag("scan"); await new Promise(f => setTimeout(f, 400)); oeffnen(r); } catch (f) { if (APPS.length) { zeig("haupt"); regal(); hilfe(f.message); } else { zeig("titel"); $("#titelhinweis").textContent = f.message; } }
 }
-function dialog(...k) { $("#dialog").replaceChildren(...k); $("#schleier").hidden = false; const b = $("#dialog .knopf"); if (b) b.focus(); }
-function schliessen() { $("#schleier").hidden = true; Ton.spiel("zurueck"); }
+let arbeitsbild = null, zuMachen = null;      // zuMachen: was Escape tut; null, solange gearbeitet wird
+function dialog(...k) { if (arbeitsbild) { Buehne.weg(arbeitsbild); arbeitsbild = null; } zuMachen = schliessen; $("#dialog").className = "fenster"; $("#dialog").replaceChildren(...k.filter(Boolean)); $("#schleier").hidden = false; const b = $("#dialog .fokus") || $("#dialog .knopf"); if (b) b.focus(); }
+function schliessen() { if (arbeitsbild) { Buehne.weg(arbeitsbild); arbeitsbild = null; } $("#schleier").hidden = true; Ton.spiel("zurueck"); }
+function meldung(titel, text) { Ton.spiel("nein"); dialog(el("h2", {}, titel), el("p", {}, text), el("div", { klasse: "reihe" }, el("button", { klasse: "knopf fokus", onclick: schliessen }, "Schließen"))); }
+
+/* ---------- Entfernen: erst die Vorschau, dann die Arbeit ---------- */
+function haken(an, kopf, klein, rechts, gold, tun) {
+  const k = el("button", { klasse: "haken", role: "checkbox", "aria-checked": String(an), onclick: () => { const n = k.getAttribute("aria-checked") !== "true"; k.setAttribute("aria-checked", n); Ton.spiel("zeiger"); tun(n); } },
+    el("span", { klasse: "kasten" }), el("span", { klasse: "text" }, kopf, klein && el("small", {}, klein), gold && el("em", {}, gold)), el("span", { klasse: "gr" }, rechts));
+  return k;
+}
+const STUFEN = { programm: ["Nur Programm", "Einstellungen bleiben", []], normal: ["Gründlich", "mit Cache und Einstellungen", ["normal"]], alles: ["Restlos", "auch persönliche Daten", ["normal", "alles"]] };
+async function vorschau(a, beenden) {
+  if (vorschau.laeuft) return;
+  vorschau.laeuft = true; hilfe(`Ich prüfe, was an ${a.name} alles hängt …`); let p;
+  try { p = await frag(beenden ? "programm_beenden" : "plan", { id: a.id }); } catch (f) { meldung("Das hat nicht geklappt", f.message); return; } finally { vorschau.laeuft = false; }
+  hilfe(a.text || a.name); Ton.spiel(p.sperre ? "nein" : "gut");
+  const kopf = el("div", { klasse: "kopf" }, el("div", { klasse: "bild" }, symbol(a, 48)), el("div", {}, el("h2", {}, a.name + " entfernen"), el("small", {}, HERKUNFT[a.her][0] + (a.version ? ", Version " + a.version : ""))));
+  const ab = el("button", { klasse: "knopf fokus", onclick: schliessen }, "Abbrechen");
+  if (p.sperre) { dialog(kopf, el("div", { klasse: "hinweis stopp" }, p.sperre), el("div", { klasse: "reihe" }, ab)); return; }
+  const wahl = new Set(), mit = p.reste.map((r, i) => [r, i]).filter(([r]) => r.stufe !== "bleibt"), bleibt = p.reste.filter(r => r.stufe === "bleibt"); let stufe = "normal";
+  const fest = p.haupt.reduce((s, x) => s + x.groesse, 0), gesamt = el("div", { klasse: "summe" }), passt = k => mit.every(([r, i]) => wahl.has(i) === STUFEN[k][2].includes(r.stufe));
+  const zeilen = mit.map(([r, i]) => haken(false, r.art, kurz(r.pfad), r.groesse ? gr(r.groesse) : "", r.stufe === "alles" ? "Kann Persönliches enthalten" : "", n => { n ? wahl.add(i) : wahl.delete(i); rechne(); }));
+  const stufen = Object.entries(STUFEN).map(([k, [t, u]]) => el("button", { klasse: "knopf", onclick: () => { setze(k); Ton.spiel("gut"); } }, t, el("small", {}, u)));
+  function setze(k) { stufe = k; wahl.clear(); mit.forEach(([r, i]) => { if (STUFEN[k][2].includes(r.stufe)) wahl.add(i); }); rechne(); }
+  function rechne() { zeilen.forEach((z, n) => z.setAttribute("aria-checked", wahl.has(mit[n][1]))); stufen.forEach((s, n) => { const k = Object.keys(STUFEN)[n]; s.classList.toggle("aktiv", k === stufe && passt(k)); }); gesamt.replaceChildren("Zusammen ", el("b", {}, gr(fest + [...wahl].reduce((s, i) => s + p.reste[i].groesse, 0)))); }
+  const titel = t => el("div", { klasse: "zwischen" }, t);
+  dialog(kopf, mit.length > 0 && el("div", { klasse: "stufen" }, stufen),
+    el("div", { klasse: "rolle" },
+      p.laeuft && el("div", { klasse: "hinweis warn laeuft" }, el("span", {}, `${a.name} läuft gerade.`), el("button", { klasse: "knopf", onclick: () => vorschau(a, true) }, "Jetzt beenden")),
+      p.hinweise.map(h => el("div", { klasse: "hinweis" }, h)),
+      el("div", {}, titel("Das geht"), p.haupt.map(x => el("div", { klasse: "fest" }, el("span", {}, x.art, el("small", {}, kurz(x.pfad))), el("b", {}, x.groesse ? gr(x.groesse) : "")))),
+      zeilen.length > 0 && el("div", {}, titel("Was es hinterlassen würde"), zeilen),
+      bleibt.length > 0 && el("div", {}, titel("Das bleibt"), bleibt.map(x => el("div", { klasse: "fest zu" }, el("span", {}, x.art, el("small", {}, kurz(x.pfad)), el("em", {}, x.grund))))) ),
+    el("div", { klasse: "reihe" }, gesamt, ab, el("button", { klasse: "knopf los", disabled: p.laeuft, onclick: () => entfernen(a, p, [...wahl]) }, p.brew.length ? "Entfernen" : "In den Papierkorb")));
+  $("#dialog").className = "fenster breit"; setze("normal");
+}
+/* Der Speicherkern im Dialog startet beim jetzigen Füllstand */
+function tank(c, tempo) { const k = new Speicherkern(c); Object.assign(k, { ist: kern.belegt, istP: kern.programme, belegt: kern.belegt, programme: kern.programme, tempo }); return k; }
+function arbeiten(titel) {
+  const c = el("canvas", { klasse: "arbeit" }), prot = el("div", { klasse: "protokoll" });
+  dialog(el("h2", {}, titel), c, prot); zuMachen = null; arbeitsbild = tank(c, 5); arbeitsbild.wahl = "spiele"; Buehne.dazu(arbeitsbild);
+  hoerer.arbeit = d => { prot.append(el("div", {}, d.zeile)); while (prot.children.length > 5) prot.firstChild.remove(); Ton.spiel("besen"); };
+}
+function ergebnis(titel, r, danach) {
+  const c = el("canvas", { klasse: "arbeit" }), fertig = () => { schliessen(); danach(); }, belegt = platte.gesamt - platte.frei, ohne = Math.max(0, belegt - r.papierkorb);
+  Ton.spiel("geschafft");
+  dialog(el("h2", { klasse: "sieg" }, titel), c,
+    el("div", { klasse: "beute" }, r.befreit > 0 && [el("span", {}, "Platz befreit"), el("b", { klasse: "gold" }, gr(r.befreit))], r.papierkorb > 0 && [el("span", {}, "Im Papierkorb"), el("b", { klasse: "gold" }, gr(r.papierkorb))]),
+    r.papierkorb > 0 && el("p", { klasse: "leise" }, "Der Platz wird frei, sobald du den Papierkorb leerst. Bis dahin kannst du alles zurückholen."),
+    r.fehler.length > 0 && el("div", { klasse: "hinweis warn" }, "Nicht entfernt: " + r.fehler.join(" · ")),
+    el("div", { klasse: "reihe" }, r.papierkorb > 0 && el("button", { klasse: "knopf", onclick: () => frag("papierkorb") }, "Papierkorb öffnen"), el("button", { klasse: "knopf fokus", onclick: fertig }, "Weiter")));
+  zuMachen = fertig; arbeitsbild = tank(c, 2); arbeitsbild.setzen(ohne / platte.gesamt, Math.min(ohne, summe(APPS)) / platte.gesamt); arbeitsbild.wahl = "terminal"; Buehne.dazu(arbeitsbild);
+}
+async function entfernen(a, p, auswahl) {
+  arbeiten(`${a.name} wird entfernt`);
+  try { const r = await frag("entfernen", { plan: p.id, auswahl }); uebernehmen(r); werte(); delete eigenes.notizen[a.id]; delete eigenes.kategorien[a.id]; merken(); ergebnis(a.name + " ist weg", r, () => liste({})); }
+  catch (f) { meldung("Nicht entfernt", f.message); }
+}
+
+/* ---------- Spurensuche ---------- */
+async function spuren() {
+  Z.ort = "spuren"; kopf(); kern.wahl = ""; hilfe("Überbleibsel von Programmen, die längst weg sind.");
+  const rolle = el("div", { klasse: "rolle" }, el("div", { klasse: "leer" }, "Ich suche in allen Ecken deiner Library …")), fuss = el("div", { klasse: "reihe" });
+  $("#buehne").className = "spurenseite"; $("#buehne").replaceChildren(el("section", { klasse: "fenster seite" }, el("h2", {}, "Spurensuche"), rolle, fuss), el("div", { klasse: "rechts" }, kernFenster, el("aside", { klasse: "fenster erklaert" },
+    el("h2", {}, "Gut zu wissen"), el("p", {}, el("b", { klasse: "klar" }, "Sicher"), "Das Programm dazu gibt es hier nicht mehr. Gefahrloses ist schon angehakt."), el("p", {}, el("b", { klasse: "vage" }, "Unsicher"), "Könnte noch zu etwas gehören. Sieh lieber erst nach."), el("p", {}, "Alles wandert in den Papierkorb und lässt sich zurückholen. Nur Bausteine von Homebrew löscht Homebrew sofort."))));
+  let r; try { r = await frag("spuren"); } catch (f) { rolle.replaceChildren(el("div", { klasse: "leer" }, f.message)); return; }
+  if (!rolle.isConnected) return;
+  const funde = r.funde, wahl = new Set(), gesamt = el("div", { klasse: "summe" }), tage = t => Math.max(0, Math.floor((Date.now() / 1000 - t) / 86400));
+  const los = el("button", { klasse: "knopf los", onclick: async () => { arbeiten("Die Spuren werden entfernt"); try { const e = await frag("spuren_weg", { auswahl: [...wahl] }); uebernehmen(e); werte(); ergebnis("Blitzblank!", e, spuren); } catch (f) { meldung("Das hat nicht geklappt", f.message); } } }, "Aufräumen");
+  const rechne = () => { los.disabled = !wahl.size; gesamt.replaceChildren(`${wahl.size} von ${funde.length} gewählt, `, el("b", {}, wahl.size ? gr([...wahl].reduce((s, i) => s + funde[i].groesse, 0)) : "0 MB")); };
+  const gruppen = new Map(); funde.forEach((f, i) => { if (!gruppen.has(f.gruppe)) gruppen.set(f.gruppe, []); gruppen.get(f.gruppe).push([f, i]); });
+  const bloecke = [...gruppen.values()].map(l => { const sicher = l.some(([f]) => f.sicher);
+    return el("section", { klasse: "spur" }, el("header", {}, stein(sicher ? "#86efa0" : "#ffd66b", 1.5), el("h3", {}, l[0][0].titel), el("span", { klasse: "chip " + (sicher ? "klar" : "vage") }, sicher ? "Sicher" : "Unsicher"), el("b", {}, gr(l.reduce((s, [f]) => s + f.groesse, 0)))),
+      l.map(([f, i]) => { if (f.an) wahl.add(i); return el("div", { klasse: "spurzeile" }, haken(f.an, f.art, f.brew.length ? "" : kurz(f.pfad), f.groesse ? gr(f.groesse) : "", [!/^Das Programm dazu/.test(f.text) && f.text, ["Daten", "Gruppendaten"].includes(f.art) && "Kann Persönliches enthalten", f.zuletzt > 0 && "zuletzt geändert " + vorZeit(tage(f.zuletzt))].filter(Boolean).join(" · "), n => { n ? wahl.add(i) : wahl.delete(i); rechne(); }), !f.brew.length && el("button", { klasse: "lupe", title: "Im Finder zeigen", "aria-label": "Im Finder zeigen", onclick: () => zeigen(f.pfad) }, "Zeigen")); })); });
+  rolle.replaceChildren(...[!r.vollzugriff && el("button", { klasse: "hinweis warn zugriff", onclick: zugriff }, "In verschlossene Ordner kann ich noch nicht sehen.", el("small", {}, "Hier klicken, dann findet die Spurensuche mehr")), ...bloecke, !funde.length && el("div", { klasse: "leer" }, "Keine Spuren. Alles sauber!")].filter(Boolean));
+  if (funde.length) { fuss.append(gesamt, los); rechne(); }
+}
 function einstellungen() {
   Ton.spiel("gut"); const neu = () => { merken(); anwenden(); einstellungen(); }, zeile = (t, u, ...k) => el("div", { klasse: "wahl" }, el("div", {}, t, el("small", {}, u)), ...k);
   const namen = { mitternacht: ["Mitternacht", "#1b2fa8", "#04062b"], minze: ["Minze", "#12705a", "#021713"], rubin: ["Rubin", "#8d1f46", "#1d030e"], amethyst: ["Amethyst", "#5a2aa6", "#100425"], schiefer: ["Schiefer", "#4a5468", "#0c0e14"] };
@@ -184,9 +263,9 @@ function einstellungen() {
     el("div", { klasse: "reihe" }, el("button", { klasse: "knopf", onclick: schliessen }, "Fertig")));
 }
 function zugriff() {
-  dialog(el("h2", {}, "Verschlossene Ordner öffnen"), el("p", {}, "macOS hält manche Datenordner verschlossen, vor allem die von App-Store-Programmen. Inventarium sieht sie, darf aber nicht messen, was darin liegt. Mit dem Festplattenvollzugriff werden die Größen genau."),
+  dialog(el("h2", {}, "Verschlossene Ordner öffnen"), el("p", {}, "macOS hält manche Datenordner verschlossen, vor allem die von App-Store-Programmen. Inventarium sieht sie, darf aber nicht messen, was darin liegt. Mit dem Festplattenvollzugriff werden die Größen genau, und die Spurensuche findet mehr."),
     el("ol", {}, el("li", {}, "Einstellungen öffnen und Inventarium einschalten. Fehlt es in der Liste, füge es mit dem Plus hinzu."), el("li", {}, "Inventarium beenden und neu starten."), el("li", {}, "Neu scannen.")),
-    el("p", { klasse: "hinweis" }, "Das ist freiwillig. Inventarium liest nur, löscht nichts und schickt nichts weg."),
+    el("p", { klasse: "hinweis" }, "Das ist freiwillig. Inventarium schickt nichts weg und entfernt nur, was du in einer Vorschau bestätigst."),
     el("div", { klasse: "reihe" }, el("button", { klasse: "knopf", onclick: schliessen }, "Später"), el("button", { klasse: "knopf aktiv", onclick: () => { frag("vollzugriff"); schliessen(); } }, "Einstellungen öffnen")));
 }
 function waehleName(n) { const a = APPS.find(x => x.name === n); if (a) { Z.wahl = a.id; liste({}); } }
