@@ -1,12 +1,14 @@
 <p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: eine Stadt bei Nacht, ein Luftschiff vor dem Mond und ein leuchtender Kristall auf einer Dachterrasse" width="100%"></p>
 
-<p align="center"><b>Scannen, stöbern, aufräumen:<br>Sieh nach, was auf deinem Linux Mint wohnt, und verabschiede, was weg kann.<br>Jetzt auch als Vorschau für den Mac.</b></p>
+<p align="center"><b>Scannen, stöbern, aufräumen:<br>Sieh nach, was auf deinem Rechner wohnt, und verabschiede, was weg kann.<br>Für Linux Mint, und als Vorabversion für den Mac.</b></p>
 
 <p align="center">
 <a href="https://github.com/EserYueksel/inventarium/releases/latest"><img src="docs/bilder/knopf-laden.png" height="40" alt="Herunterladen"></a>
 <a href="#ueben"><img src="docs/bilder/knopf-ueben.png" height="40" alt="Gefahrlos üben"></a>
 <a href="README.en.md"><img src="docs/bilder/knopf-sprache.png" height="40" alt="English"></a>
 </p>
+
+<p align="center"><sub>„Herunterladen“ führt zur Fassung für Linux Mint. <a href="#mac">Hier geht es zum Mac.</a></sub></p>
 
 Irgendwann weiß niemand mehr, was alles auf dem Rechner liegt. Ein Spiel, das du einmal gestartet hast. Ein Programm, das nur für ein einziges Bild gebraucht wurde. Und dazwischen Ordner von Sachen, die es längst nicht mehr gibt.
 
@@ -116,7 +118,7 @@ Und weil man später doch gern nachsieht, was man da eigentlich gelöscht hat, s
 - **Dein Passwort:** Danach fragt Mint selbst, nicht Inventarium.
 - **Deine Daten im Netz:** Die App schickt nichts über dich weg. Sie fragt nur bei GitHub, ob es etwas Neues gibt, und auch das lässt sich abschalten.
 
-Einstellungen und Daten landen im **Papierkorb** und lassen sich zurückholen. Sofort gelöscht werden Pakete, Zwischenspeicher und die Dateien von Steam-Spielen, denn die gibt es jederzeit neu. Wer möchte, löscht auf Wunsch alles endgültig.
+Unter Linux landen Einstellungen und Daten im **Papierkorb** und lassen sich zurückholen. Sofort gelöscht werden Pakete, Zwischenspeicher und die Dateien von Steam-Spielen, denn die gibt es jederzeit neu. Wer möchte, löscht auf Wunsch alles endgültig. Auf dem Mac kommt alles in den Papierkorb, außer was Homebrew verwaltet.
 
 <h2 id="farben"><img src="docs/bilder/kristall-medien.png" height="24" alt=""> Fünf Fensterfarben</h2>
 
@@ -193,7 +195,7 @@ Gescannt wird einmal. Danach öffnet sich die App direkt im Regal, und neu gesca
 
 **Chronik und Update:** Die Chronik merkt sich, was wann ging und wo es lag. Neue Versionen holt sich die App selbst und prüft sie vor dem Tausch.
 
-Die Mac-Fassung ist eine **Vorabversion**.
+Die Mac-Fassung ist eine **Vorabversion**. Erprobt sind direkt geladene Programme, Homebrew und die Spurensuche, App-Store-Programme und Steam-Spiele beim Entfernen noch nicht. Lies die Vorschau, bevor du bestätigst.
 
 1. `Inventarium-mac-….zip` aus den [Veröffentlichungen](https://github.com/EserYueksel/inventarium/releases) laden und öffnen.
 2. `Inventarium.app` in den Programme-Ordner ziehen und starten.

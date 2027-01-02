@@ -1,12 +1,14 @@
-<p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: a city at night, an airship, in front of the moon and a glowing crystal on a roof terrace" width="100%"></p>
+<p align="center"><img src="docs/bilder/kopf.gif" alt="Inventarium: a city at night, an airship in front of the moon and a glowing crystal on a roof terrace" width="100%"></p>
 
-<p align="center"><b>Scan, browse, tidy up:<br>See what lives on your Linux Mint, and say goodbye to what can go.</b></p>
+<p align="center"><b>Scan, browse, tidy up:<br>See what lives on your computer, and say goodbye to what can go.<br>For Linux Mint, with a pre-release for the Mac.</b></p>
 
 <p align="center">
 <a href="https://github.com/EserYueksel/inventarium/releases/latest"><img src="docs/bilder/knopf-laden-en.png" height="40" alt="Download"></a>
 <a href="#practice"><img src="docs/bilder/knopf-ueben-en.png" height="40" alt="Try it safely"></a>
 <a href="README.md"><img src="docs/bilder/knopf-sprache-en.png" height="40" alt="Deutsch"></a>
 </p>
+
+<p align="center"><sub>“Download” leads to the Linux Mint version. <a href="#mac">The Mac version is here.</a></sub></p>
 
 Sooner or later nobody remembers what is on the computer. A game you started once. A program you needed for a single picture. And in between, folders of things that are long gone.
 
@@ -64,7 +66,7 @@ The **Spurensuche** finds traces of programs that left long ago, and the **Chron
 - **Anything you have not seen:** only what the preview showed is removed. If packages changed in the meantime, Inventarium stops.
 - **Your privacy:** the app sends nothing about you. It only asks GitHub for updates, and you can switch that off.
 
-Settings and data go to the **trash**, so you can bring them back. Packages, caches and Steam game files are deleted right away, because you can always get them again.
+On Linux, settings and data go to the **trash**, so you can bring them back. Packages, caches and Steam game files are deleted right away, because you can always get them again. On the Mac everything goes to the Trash, except what Homebrew manages.
 
 <h2><img src="docs/bilder/kristall-medien.png" height="24" alt=""> Five window colours</h2>
 
@@ -94,6 +96,6 @@ The same storage core, with an even more detailed overview.
 
 Apps, App Store, Homebrew and Steam share **one overview**: a shelf of categories, a list you can search and filter, and a card with size, folders, chip and your own notes. You scan once, and from then on the app opens straight on the shelf.
 
-This is a **preview** for macOS 13 and later. It lists everything, removes programs after a preview and finds leftovers of apps that are long gone. Everything goes to the Trash; only Homebrew deletes its own programs directly. A history shows what went and where it was, and the app updates itself. Get `Inventarium-mac-….zip` from the [releases](https://github.com/EserYueksel/inventarium/releases). It is not notarised by Apple, so the first start needs System Settings, Privacy & Security, "Open Anyway".
+This is a **pre-release** for macOS 13 and later. It lists everything, removes programs after a preview and finds leftovers of apps that are long gone. Everything goes to the Trash; only Homebrew deletes its own programs directly. A history shows what went and where it was, and the app updates itself. Removing App Store apps and Steam games has not been tried for real yet, so read the preview before you confirm. Get `Inventarium-mac-….zip` from the [releases](https://github.com/EserYueksel/inventarium/releases). It is not notarised by Apple, so the first start needs System Settings, Privacy & Security, "Open Anyway".
 
 <p align="center"><sub>By Eser Yüksel, built with Claude. MIT licence, fonts Pixelify Sans and Jersey 15 under the SIL Open Font License.<br>Inventarium is an independent project and not part of Linux Mint.</sub></p>
