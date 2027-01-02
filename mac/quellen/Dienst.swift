@@ -18,6 +18,7 @@ struct Eigenes: Codable {
     var ton = false
     var voll = true
     var bewegung = true
+    var updates = true
 
     init() {}
     /// Fehlende Felder aus älteren Fassungen behalten ihren Vorgabewert, Notizen gehen so nie verloren
@@ -28,9 +29,13 @@ struct Eigenes: Codable {
         farbe = (try? c.decode(String.self, forKey: .farbe)) ?? "mitternacht"
         ton = (try? c.decode(Bool.self, forKey: .ton)) ?? false
         voll = (try? c.decode(Bool.self, forKey: .voll)) ?? true
+        updates = (try? c.decode(Bool.self, forKey: .updates)) ?? true
         bewegung = (try? c.decode(Bool.self, forKey: .bewegung)) ?? true
     }
 }
+
+/// Ein Eintrag der Chronik: was wann gegangen ist und wo es lag
+struct Eintrag: Codable { var zeit: Double; var name: String; var papierkorb: Int64; var befreit: Int64; var orte: [String] }
 
 struct Fehler: Error { var text: String }
 
@@ -41,6 +46,7 @@ final class Auftraege {
     let schloss = NSLock()
     var plan: Plan?
     var funde: [Fund] = []
+    var neues: Neues?
     let ereignis: (String, [String: Any]) -> Void
 
     init(ereignis: @escaping (String, [String: Any]) -> Void) {
@@ -57,6 +63,12 @@ final class Auftraege {
 
     func uebersicht() -> [String: Any] {
         ["apps": json(inventar?.apps ?? []), "zeit": inventar?.zeit ?? 0, "vollzugriff": inventar?.vollzugriff ?? false, "platte": platte()]
+    }
+
+    func notieren(_ name: String, _ e: Ergebnis) {
+        guard !e.weg.isEmpty else { return }
+        let alt = ablage.lesen("chronik", [Eintrag].self) ?? []
+        ablage.schreiben("chronik", Array(([Eintrag(zeit: Date().timeIntervalSince1970, name: name, papierkorb: e.papierkorb, befreit: e.befreit, orte: e.weg)] + alt).prefix(500)))
     }
 
     /// Nach dem Entfernen: nur wirklich Verschwundenes austragen und die Summen neu bilden
@@ -113,6 +125,7 @@ final class Auftraege {
             guard let p = plan, p.id == a["plan"] as? String, let app = inventar?.apps.first(where: { $0.id == p.app }) else { throw Fehler(text: "Die Vorschau ist veraltet. Öffne sie bitte noch einmal.") }
             plan = nil
             let e = try entfernen(app, p, auswahl: Set(a["auswahl"] as? [Int] ?? [])) { ereignis("arbeit", ["zeile": $0]) }
+            notieren(app.name, e)
             aufraeumenImInventar(weg: app.id)
             return uebersicht().merging(json(e) as? [String: Any] ?? [:]) { $1 }
         case "spuren":
@@ -127,7 +140,23 @@ final class Auftraege {
             let wahl = Set(a["auswahl"] as? [Int] ?? []), dran = funde.enumerated().filter { wahl.contains($0.offset) }.map { $0.element }
             funde = []
             let e = spurenEntfernen(dran) { ereignis("arbeit", ["zeile": $0]) }
+            notieren("Spurensuche", e)
             return uebersicht().merging(json(e) as? [String: Any] ?? [:]) { $1 }
+        case "chronik":
+            return ["chronik": json(ablage.lesen("chronik", [Eintrag].self) ?? [])]
+        case "update_suchen":
+            neues = try updateSuchen()
+            return ["neu": neues != nil, "version": neues?.version ?? eigeneVersion, "notizen": neues?.notizen ?? ""]
+        case "update_einspielen":
+            guard schloss.try() else { throw Fehler(text: "Es läuft noch ein anderer Vorgang.") }
+            defer { schloss.unlock() }
+            guard let n = neues else { throw Fehler(text: "Es gibt gerade kein Update.") }
+            try updateEinspielen(n) { ereignis("arbeit", ["zeile": $0]) }
+            neues = nil
+            return [:]
+        case "neustart":
+            neuStarten()
+            return [:]
         case "papierkorb":
             DispatchQueue.main.async { NSWorkspace.shared.open(URL(fileURLWithPath: heim + "/.Trash")) }
             return [:]

@@ -9,7 +9,9 @@ final class Probe {
     init(_ f: Fenster) { self.f = f }
 
     func los() {
-        let schritte: [(String, Double)] = [("1", 3), ("scannen();1", 1), ("1", 60), ("regal();1", 3), ("document.body.classList.remove('ruhig');Buehne.an=true;1", 3), ("liste({});1", 1), ("waehleName('Google Chrome');1", 1), ("eigenes.voll=false;liste({her:'brew'});1", 1), ("eigenes.voll=true;liste({her:'macos'});1", 1), ("einstellungen();1", 1),
+        // Zweiter Durchgang: nur das Update, aus einer vorbereiteten Datei
+        let update: [(String, Double)] = [("1", 4), ("updateDialog();1", 3), ("document.querySelector('#dialog .aktiv').click();1", 12), ("document.querySelector('#dialog .fokus').click();1", 20)]
+        let schritte: [(String, Double)] = ProcessInfo.processInfo.environment["PROBE_UPDATE"] != nil ? update : [("1", 3), ("scannen();1", 1), ("1", 60), ("regal();1", 3), ("document.body.classList.remove('ruhig');Buehne.an=true;1", 3), ("liste({});1", 1), ("waehleName('Google Chrome');1", 1), ("eigenes.voll=false;liste({her:'brew'});1", 1), ("eigenes.voll=true;liste({her:'macos'});1", 1), ("einstellungen();1", 1),
             ("schliessen();waehleName('Testling');vorschau(APPS.find(a=>a.name==='Testling'));1", 4),            // 10: läuft noch
             ("document.querySelector('#dialog .laeuft .knopf').click();1", 5),                                     // 11: beendet
             ("document.querySelectorAll('.stufen .knopf')[2].click();document.querySelector('#dialog .los').click();1", 6),
@@ -19,15 +21,15 @@ final class Probe {
             ("B&&document.querySelector('#dialog .los').click();1", 25),
             ("zuMachen&&zuMachen();spuren();1", 45),                                                               // 17: Spurensuche
             ("window.F=document.querySelectorAll('.spurzeile').length;document.querySelector('.seite .los').click();1", 10),
-            ("zuMachen();1", 40), ("location.reload();1", 4)]
+            ("zuMachen();1", 40), ("location.reload();1", 4), ("chronik();1", 2)]
         f.fenster.setContentSize(NSSize(width: 1440, height: 812))
         DispatchQueue.global().async {
             for (i, (js, warten)) in schritte.enumerated() {
                 DispatchQueue.main.sync { self.f.web.evaluateJavaScript(js) { _, e in if let e = e { print("JS-FEHLER \(i): \(e)") } }
                     self.f.web.evaluateJavaScript("JSON.stringify([document.hidden,Buehne.an,Math.round(performance.now()-Buehne.letzte),Z.ort])") { w, _ in print("LAUF \(i): \(w ?? "")  Fenster sichtbar: \(self.f.fenster.occlusionState.contains(.visible))") } }
-                Thread.sleep(forTimeInterval: i == 2 ? 1 : warten)
+                Thread.sleep(forTimeInterval: i == 2 && schritte.count > 4 ? 1 : warten)
                 if i == 17, let d = try? JSONEncoder().encode(self.f.auftraege.funde) { try? d.write(to: URL(fileURLWithPath: self.ziel + "/funde.json")) }
-                if i == 2 {      // auf das Ende des Scans warten
+                if i == 2 && schritte.count > 4 {      // auf das Ende des Scans warten
                     for _ in 0..<Int(warten * 4) {
                         var fertig = false
                         DispatchQueue.main.sync { fertig = self.f.auftraege.inventar != nil }

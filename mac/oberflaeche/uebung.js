@@ -69,7 +69,7 @@ function uebungsSymbol(a) {
   return symbole[a.id];
 }
 const Uebung = {
-  fort: new Set(), papier: 0, geputzt: false,
+  fort: new Set(), buch: [["Mondkamera", 40, 212e6, 0, ["/Applications/Mondkamera.app"]], ["teekanne", 75, 0, 18e6, ["/opt/homebrew/Cellar/teekanne"]], ["Spurensuche", 76, 3.1e9, 0, ["/Users/du/Library/Caches/de.beispiel.altbau", "/Users/du/Library/Logs/de.beispiel.altbau"]]].map(([name, t, papierkorb, befreit, orte]) => ({ name, zeit: Date.now() / 1000 - t * 86400, papierkorb, befreit, orte })), papier: 0, geputzt: false,
   funde() {
     const jetzt = Date.now() / 1000, f = (titel, art, pfad, mb, tage, sicher, text, mehr) => ({ gruppe: titel, titel, art, pfad: "/Users/du/Library/" + pfad, groesse: mb * 1e6, zuletzt: jetzt - tage * 86400, sicher, an: sicher && !/Daten/.test(art), text, brew: [], ...mehr });
     const weg = "Das Programm dazu gibt es hier nicht mehr", vage = "Vom selben Hersteller ist noch ein Programm da";
@@ -102,6 +102,10 @@ const Uebung = {
     if (a.was === "start") return { version: "Übung", quellen, heim: "/Users/du", eigenes: { notizen: {}, kategorien: {}, farbe: "mitternacht", ton: false, voll: true }, letzter: location.hash.includes("stand") ? { zeit: 1, anzahl: 49 } : null };
     if (a.was === "scan") { for (let nr = 0; nr < quellen.length; nr++) { ereignis("scan", { nr, stand: "sucht" }); await warte(260); ereignis("scan", { nr, stand: "fertig", anzahl: [36, 7, 5, 142, 49][nr] }); } return alles(); }
     if (a.was === "laden") return alles();
+    if (a.was === "chronik") return { chronik: this.buch };
+    if (a.was === "update_suchen") return location.hash.includes("update") ? { neu: true, version: "9.9.9", notizen: "- **Neu:** Ein Beispiel-Update aus dem Übungsmodus.\n- Noch ein Punkt." } : { neu: false };
+    if (a.was === "update_einspielen") { for (const zeile of ["Lade Version 9.9.9", "Prüfe die Datei", "Tausche die App"]) { ereignis("arbeit", { zeile }); await warte(400); } return {}; }
+    if (a.was === "neustart") { location.reload(); return {}; }
     if (a.was === "plan") return this.plan(a.programm);
     if (a.was === "programm_beenden") { this.beendet = true; return this.plan(a.programm); }
     if (a.was === "spuren") { await warte(500); return { funde: this.geputzt ? [] : this.funde(), vollzugriff: !location.hash.includes("ohne") }; }

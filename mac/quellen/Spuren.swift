@@ -185,8 +185,8 @@ func spurenEntfernen(_ funde: [Fund], _ melden: (String) -> Void) -> Ergebnis {
         melden(f.brew.isEmpty ? (f.pfad as NSString).lastPathComponent : "Homebrew-Bausteine")
         if !f.brew.isEmpty {
             let r = befehl((f.pfad as NSString).deletingLastPathComponent + "/bin/brew", ["uninstall", "--formula"] + f.brew, zeit: 600)
-            if r.code == 0 { e.befreit += f.groesse } else { e.fehler.append("Homebrew: " + String(r.text.suffix(200))) }
-        } else if let grund = inPapierkorb(f.pfad) { e.fehler.append("\((f.pfad as NSString).lastPathComponent): \(grund)") } else { e.papierkorb += f.groesse }
+            if r.code == 0 { e.befreit += f.groesse; e.weg += f.brew.map { f.pfad + "/" + $0 } } else { e.fehler.append("Homebrew: " + String(r.text.suffix(200))) }
+        } else if let grund = inPapierkorb(f.pfad) { e.fehler.append("\((f.pfad as NSString).lastPathComponent): \(grund)") } else { e.papierkorb += f.groesse; e.weg.append(f.pfad) }
     }
     return e
 }

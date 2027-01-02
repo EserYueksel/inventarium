@@ -47,7 +47,7 @@ PROBE_ZIEL="$PWD/pruefung" dist/Probe.app/Contents/MacOS/Inventarium & P=$!
 wait $P || true
 pkill -P $W; kill $W 2>/dev/null || true
 ls -la pruefung
-[ -s pruefung/20.png ]
+[ -s pruefung/21.png ]
 weg() { for x in "$@"; do [ ! -e "$x" ] || { echo "NOCH DA: $x"; F=1; }; done; }
 da() { for x in "$@"; do [ -e "$x" ] || { echo "FEHLT: $x"; F=1; }; done; }
 F=0
@@ -65,4 +65,18 @@ assert n["com.verschwunden.altapp"] and all(x["sicher"] for x in f if "verschwun
 assert not n["Fotokiste"]["sicher"] and not n["com.google.Irgendwas"]["an"] and not n["com.google.Irgendwas"]["sicher"]
 for k in ["com.google.Chrome.helper.test", "Firefox", "com.apple.Irgendwas", "Homebrew"]: assert k not in n, k
 P
+# Update: eine alte 0.0.1 tauscht sich gegen die frisch gebaute App. Zuerst mit falscher Prüfsumme, das muss scheitern.
+I=/Applications/Inventarium.app; V=$(cat mac/VERSION)
+nummer() { /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$I/Contents/Info.plist"; }
+cp -R dist/Probe.app "$I"; /usr/libexec/PlistBuddy -c "Set CFBundleShortVersionString 0.0.1" "$I/Contents/Info.plist"; codesign --force --deep -s - "$I"
+"$I/Contents/MacOS/Inventarium" --suchen
+schein() { printf '[{"tag_name":"v9","assets":[{"name":"inventarium_9.9.9_all.deb"}]},{"body":"- **Probe**","assets":[{"name":"Inventarium-mac-%s.zip","browser_download_url":"file://%s","digest":"sha256:%s"}]}]' "$V" "$PWD/dist/Inventarium-mac-$V.zip" "$1" > dist/update.json; }
+probe() { mkdir -p "$1"; PROBE_UPDATE="file://$PWD/dist/update.json" PROBE_ZIEL="$1" perl -e 'alarm 120; exec @ARGV' "$I/Contents/MacOS/Inventarium" || true; }
+schein 0000000000000000000000000000000000000000000000000000000000000000; probe "$PWD/dist/falsch"; cp dist/falsch/2.png pruefung/update-falsch.png
+[ "$(nummer)" = 0.0.1 ] || { echo "FALSCHE PRÜFSUMME ANGENOMMEN"; F=1; }
+schein "$(shasum -a 256 "dist/Inventarium-mac-$V.zip" | cut -d" " -f1)"; probe "$PWD/dist/richtig"; cp dist/richtig/1.png pruefung/update-1.png; cp dist/richtig/2.png pruefung/update-2.png || true
+sleep 4; echo "nach dem Update: $(nummer)"; [ "$(nummer)" = "$V" ] || F=1
+codesign --verify --deep --strict "$I" || F=1
+pgrep -fl "$I/Contents/MacOS/Inventarium" || { echo "NICHT NEU GESTARTET"; F=1; }
+pkill -f "$I/Contents/MacOS/Inventarium" || true
 [ $F = 0 ]

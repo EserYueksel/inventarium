@@ -78,6 +78,7 @@ final class Fenster: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScript
 
 #if PROBE
 if CommandLine.arguments.contains("--regeln") { regelnPruefen(); exit(0) }
+if CommandLine.arguments.contains("--suchen") { do { print("GITHUB:", try updateSuchen()?.version ?? "nichts Neueres als \(eigeneVersion)") } catch { print("GITHUB-FEHLER:", (error as? Fehler)?.text ?? "\(error)") }; exit(0) }
 #endif
 if CommandLine.arguments.contains("--json") {
     let i = allesScannen { _, _ in }

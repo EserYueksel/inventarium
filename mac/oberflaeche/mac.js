@@ -29,7 +29,7 @@ const summe = l => l.reduce((s, a) => s + a.summe, 0);
 /* ---------- Zustand ---------- */
 const HERKUNFT = { store: ["App Store", "#8fd0ff"], direkt: ["Direkt geladen", "#ffe08f"], brew: ["Homebrew", "#ffb27a"], steam: ["Steam", "#b9c8ff"], macos: ["Von macOS", "#d9ddec"] };
 const SCHNELL = { a: "Apple-Chip", u: "Apple-Chip und Intel", i: "Intel, läuft übersetzt", "": "nicht erkennbar" };
-let ALLE = [], APPS = [], MACOS = [], platte = { gesamt: 1, frei: 1 }, eigenes = { notizen: {}, kategorien: {}, farbe: "mitternacht", ton: false, voll: true };
+let ALLE = [], APPS = [], MACOS = [], platte = { gesamt: 1, frei: 1 }, eigenes = { notizen: {}, kategorien: {}, farbe: "mitternacht", ton: false, voll: true, updates: true };
 let merkUhr = 0;
 function merken() { clearTimeout(merkUhr); merkUhr = setTimeout(() => frag("merken", { wert: eigenes }).catch(() => hilfe("Das ließ sich gerade nicht speichern.")), 300); }
 function uebernehmen(r) {
@@ -142,8 +142,38 @@ function liste(neu) {
 /* ---------- Rahmen ---------- */
 function kopf() {
   const k = (t, an, tun) => el("button", { klasse: an ? "an" : "", "aria-current": an ? "page" : false, onclick: () => { Ton.spiel("gut"); tun(); } }, t);
-  $("#tabs").replaceChildren(k("Regal", Z.ort === "regal", regal), k("Liste", Z.ort === "liste", () => liste({})), k("Spurensuche", Z.ort === "spuren", spuren));
-  $("#knoepfe").replaceChildren(el("button", { onclick: einstellungen }, "Einstellungen"));
+  $("#tabs").replaceChildren(k("Regal", Z.ort === "regal", regal), k("Liste", Z.ort === "liste", () => liste({})), k("Spurensuche", Z.ort === "spuren", spuren), k("Chronik", Z.ort === "chronik", chronik));
+  $("#knoepfe").replaceChildren(...(Z.update && Z.update.neu ? [el("button", { klasse: "neu", onclick: updateDialog }, "Update da!")] : []), el("button", { onclick: einstellungen }, "Einstellungen"));
+}
+/* ---------- Chronik ---------- */
+async function chronik() {
+  Z.ort = "chronik"; kopf(); kern.wahl = ""; hilfe("Was du entfernt hast und wo es lag.");
+  const rolle = el("div", { klasse: "rolle" }); $("#buehne").className = "spurenseite";
+  const karte = el("aside", { klasse: "fenster erklaert" }); $("#buehne").replaceChildren(el("section", { klasse: "fenster seite" }, el("h2", {}, "Chronik"), rolle), el("div", { klasse: "rechts" }, kernFenster, karte));
+  const { chronik: c } = await frag("chronik"); if (!rolle.isConnected) return;
+  const wann = t => new Date(t * 1000).toLocaleString("de-DE", { dateStyle: "long", timeStyle: "short" }), zusammen = c.reduce((s, x) => s + x.papierkorb + x.befreit, 0);
+  rolle.replaceChildren(...c.map(x => el("section", { klasse: "spur" }, el("header", {}, stein("#8fd0ff", 1.5), el("h3", {}, x.name), el("small", {}, wann(x.zeit)), el("b", {}, gr(x.papierkorb + x.befreit))),
+    el("div", { klasse: "fest" }, el("span", {}, x.papierkorb > 0 || !x.befreit ? "In den Papierkorb gelegt" : "Von Homebrew gelöscht", x.orte.map(o => el("small", {}, kurz(o))))))));
+  if (!c.length) rolle.append(el("div", { klasse: "leer" }, "Noch ist die Chronik leer."));
+  karte.replaceChildren(el("h2", {}, "Etwas zurückholen"), el("p", {}, "Solange der Papierkorb nicht geleert ist, liegt es noch dort. Zieh es einfach an den Ort zurück, der hier steht."), el("button", { klasse: "knopf", onclick: () => frag("papierkorb") }, "Papierkorb öffnen"), c.length > 0 && el("p", {}, "Insgesamt aufgeräumt: ", el("b", { klasse: "gold" }, gr(zusammen))) || "");
+}
+
+/* ---------- Update ---------- */
+async function updateDialog() {
+  const text = el("div", { klasse: "rolle" }, "Ich frage bei GitHub nach …"), reihe = el("div", { klasse: "reihe" }, el("button", { klasse: "knopf fokus", onclick: schliessen }, "Schließen")); Ton.spiel("gut");
+  dialog(el("h2", {}, "Update"), text, reihe);
+  let u; try { u = Z.update = await frag("update_suchen"); } catch (f) { u = { fehler: f.message }; }
+  if (!text.isConnected) return;
+  if (!u.neu) { text.textContent = u.fehler || `Du hast die neueste Version (${Z.version}).`; return; }
+  kopf(); text.replaceChildren(el("div", { klasse: "gold" }, `Version ${u.version} ist da. Du hast ${Z.version}.`), el("div", { klasse: "notizen" }, u.notizen.replace(/\*\*/g, "").replace(/^- /gm, "· ")));
+  reihe.append(el("button", { klasse: "knopf aktiv", onclick: einspielen }, "Installieren"));
+}
+async function einspielen() {
+  arbeiten("Inventarium wird aktualisiert"); arbeitsbild.wahl = "internet";
+  try { await frag("update_einspielen"); } catch (f) { meldung("Das Update hat nicht geklappt", f.message); return; }
+  const neu = () => frag("neustart"); Ton.spiel("geschafft");
+  dialog(el("h2", { klasse: "sieg" }, "Update installiert"), el("p", {}, "Inventarium startet jetzt neu."), el("p", { klasse: "leise" }, "Fehlen danach Größen in verschlossenen Ordnern, schalte den Festplattenvollzugriff einmal aus und wieder ein."), el("div", { klasse: "reihe" }, el("button", { klasse: "knopf fokus", onclick: neu }, "Neu starten")));
+  zuMachen = neu;
 }
 function anwenden() { document.documentElement.dataset.farbe = FARBEN_F.includes(eigenes.farbe) ? eigenes.farbe : "mitternacht"; Ton.stellen(eigenes.ton); }
 const kern = new Speicherkern(el("canvas")), kernText = el("div", { klasse: "kerntext" }), kernFenster = el("section", { klasse: "fenster kern", "aria-label": "Speicher" }, kern.c, kernText);
@@ -157,7 +187,7 @@ addEventListener("keydown", ev => {
   if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
   if (Z.ort === "suche") return;
   if (Z.ort === "liste") { if (liste.taste(ev)) ev.preventDefault(); return; }
-  if (Z.ort === "spuren") { if (ev.key === "Escape") { Ton.spiel("zurueck"); regal(); ev.preventDefault(); } return; }
+  if (Z.ort === "spuren" || Z.ort === "chronik") { if (ev.key === "Escape") { Ton.spiel("zurueck"); regal(); ev.preventDefault(); } return; }
   const k = [...document.querySelectorAll(".kachel,.blick")], i = k.indexOf(document.activeElement), sp = getComputedStyle($(".kacheln")).gridTemplateColumns.split(" ").length;
   const s = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: i >= 12 ? 1 : sp, ArrowUp: i > 12 ? -1 : -sp }[ev.key];
   if (s) { k[Math.max(0, Math.min(k.length - 1, i < 0 ? 0 : i + s))].focus(); Ton.spiel("zeiger"); ev.preventDefault(); } else if (ev.key === "/") { liste({}); $("input").focus(); ev.preventDefault(); }
@@ -260,6 +290,7 @@ function einstellungen() {
     zeile("Fensterfarbe", (namen[eigenes.farbe] || namen.mitternacht)[0], ...Object.entries(namen).map(([k, [n, a, b]]) => el("button", { klasse: "farbe" + (eigenes.farbe === k ? " aktiv" : ""), title: n, "aria-label": n, stil: `background:linear-gradient(150deg,${a},${b})`, onclick: () => { eigenes.farbe = k; neu(); } }))),
     zeile("Töne", "Kleine Klänge beim Auswählen", ...[["An", true], ["Aus", false]].map(([n, w]) => el("button", { klasse: "knopf" + (eigenes.ton === w ? " aktiv" : ""), "aria-pressed": String(eigenes.ton === w), onclick: () => { eigenes.ton = w; neu(); } }, n))),
     zeile("Festplattenvollzugriff", Z.vollzugriff ? "Erteilt, alle Größen sind genau" : "Fehlt, manche Ordner bleiben ungemessen", !Z.vollzugriff && el("button", { klasse: "knopf", onclick: zugriff }, "So geht es")),
+    zeile("Nach Updates sehen", "Version " + Z.version + ". Fragt beim Start kurz bei GitHub nach", el("button", { klasse: "knopf", onclick: updateDialog }, "Jetzt"), ...[["An", true], ["Aus", false]].map(([n, w]) => el("button", { klasse: "knopf" + (eigenes.updates === w ? " aktiv" : ""), "aria-pressed": String(eigenes.updates === w), onclick: () => { eigenes.updates = w; neu(); } }, n))),
     el("div", { klasse: "reihe" }, el("button", { klasse: "knopf", onclick: schliessen }, "Fertig")));
 }
 function zugriff() {
@@ -270,7 +301,8 @@ function zugriff() {
 }
 function waehleName(n) { const a = APPS.find(x => x.name === n); if (a) { Z.wahl = a.id; liste({ her: "", kat: "alle", blick: "" }); } }
 async function start() {
-  const r = await frag("start"); eigenes = { ...eigenes, ...r.eigenes }; quellen = r.quellen; Z.heim = r.heim; anwenden();
+  const r = await frag("start"); eigenes = { ...eigenes, ...r.eigenes }; quellen = r.quellen; Z.heim = r.heim; Z.version = r.version; anwenden();
+  if (eigenes.updates) frag("update_suchen").then(u => { Z.update = u; if (u.neu && !$("#haupt").hidden) kopf(); }).catch(() => {});
   if (r.letzter && r.letzter.anzahl) { oeffnen(await frag("laden")); return; }      // schon gescannt: direkt ins Regal
   zeig("titel"); $("#version").textContent = draht ? "Version " + r.version : "Übungsmodus";
   const k = (t, tun) => el("button", { onclick: () => { Ton.spiel("gut"); tun(); }, onmouseenter: ev => ev.target.focus(), onfocus: ev => { document.querySelectorAll("#titelmenue .an").forEach(x => x.classList.remove("an")); ev.target.classList.add("an"); } }, t);

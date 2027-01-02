@@ -26,6 +26,7 @@ struct Ergebnis: Codable {
     var befreit: Int64 = 0
     var papierkorb: Int64 = 0
     var fehler: [String] = []
+    var weg: [String] = []     // Orte, die wirklich verschwunden sind
 }
 
 // MARK: - Was überhaupt angefasst werden darf
@@ -201,17 +202,18 @@ func entfernen(_ a: Programm, _ p: Plan, auswahl: Set<Int>, _ melden: (String) -
             throw Fehler(text: sudo ? "Homebrew braucht dafür dein Passwort. Gib im Terminal ein: brew " + p.brew.joined(separator: " ") : "Homebrew meldet: " + String(text.suffix(300)))
         }
         e.befreit += p.haupt.reduce(0) { $0 + $1.groesse }
+        e.weg += p.haupt.map { $0.pfad }
     } else {
         for (i, h) in p.haupt.enumerated() {
             if let grund = inPapierkorb(h.pfad) {
                 if i == 0 { throw Fehler(text: grund == "abgebrochen" ? "Abgebrochen. Es wurde nichts entfernt." : "\(a.name) ließ sich nicht entfernen: \(grund)") }
                 e.fehler.append("\(h.art): \(grund)")
-            } else { e.papierkorb += h.groesse }
+            } else { e.papierkorb += h.groesse; e.weg.append(h.pfad) }
         }
     }
     for (i, r) in p.reste.enumerated() where auswahl.contains(i) && r.stufe != "bleibt" {
         melden((r.pfad as NSString).lastPathComponent)
-        if let grund = inPapierkorb(r.pfad) { e.fehler.append("\((r.pfad as NSString).lastPathComponent): \(grund)") } else { e.papierkorb += r.groesse }
+        if let grund = inPapierkorb(r.pfad) { e.fehler.append("\((r.pfad as NSString).lastPathComponent): \(grund)") } else { e.papierkorb += r.groesse; e.weg.append(r.pfad) }
     }
     return e
 }

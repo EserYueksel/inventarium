@@ -94,6 +94,6 @@ The same storage core, with an even more detailed overview.
 
 Apps, App Store, Homebrew and Steam share **one overview**: a shelf of categories, a list you can search and filter, and a card with size, folders, chip and your own notes. You scan once, and from then on the app opens straight on the shelf.
 
-This is a **preview** for macOS 13 and later. It lists everything, removes programs after a preview and finds leftovers of apps that are long gone. Everything goes to the Trash; only Homebrew deletes its own programs directly. Get `Inventarium-mac-….zip` from the [releases](https://github.com/EserYueksel/inventarium/releases). It is not notarised by Apple, so the first start needs System Settings, Privacy & Security, "Open Anyway".
+This is a **preview** for macOS 13 and later. It lists everything, removes programs after a preview and finds leftovers of apps that are long gone. Everything goes to the Trash; only Homebrew deletes its own programs directly. A history shows what went and where it was, and the app updates itself. Get `Inventarium-mac-….zip` from the [releases](https://github.com/EserYueksel/inventarium/releases). It is not notarised by Apple, so the first start needs System Settings, Privacy & Security, "Open Anyway".
 
 <p align="center"><sub>By Eser Yüksel, built with Claude. MIT licence, fonts Pixelify Sans and Jersey 15 under the SIL Open Font License.<br>Inventarium is an independent project and not part of Linux Mint.</sub></p>

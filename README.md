@@ -191,6 +191,8 @@ Gescannt wird einmal. Danach öffnet sich die App direkt im Regal, und neu gesca
 
 <p align="center"><img src="docs/bilder/mac-vorschau.png" alt="Die Vorschau auf dem Mac: was geht, was es hinterlassen würde und was bleibt" width="100%"></p>
 
+**Chronik und Update:** Die Chronik merkt sich, was wann ging und wo es lag. Neue Versionen holt sich die App selbst und prüft sie vor dem Tausch.
+
 Die Mac-Fassung ist eine **Vorabversion**.
 
 1. `Inventarium-mac-….zip` aus den [Veröffentlichungen](https://github.com/EserYueksel/inventarium/releases) laden und öffnen.

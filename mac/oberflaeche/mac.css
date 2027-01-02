@@ -85,3 +85,6 @@ body.ruhig *{animation:none}
 .spurenseite .zugriff{margin:0;flex:none}
 @media(max-width:1180px){.spurenseite{grid-template-columns:minmax(0,1fr) 250px}.oben nav button{padding:5px 10px;font-size:20px}.oben nav button.an{padding-left:32px}}
 @media(max-width:1180px){.listenseite{grid-template-columns:204px minmax(0,1fr) 284px}}
+
+/* Chronik und Update */
+.oben .neu{color:var(--gold)}.spur header small{color:var(--leise);font-size:18px;white-space:nowrap}.erklaert .gold{color:var(--gold)}.notizen{white-space:pre-wrap;line-height:1.25}
